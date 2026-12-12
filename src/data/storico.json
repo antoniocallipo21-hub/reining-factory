@@ -98,9 +98,21 @@
   {
     "Categoria": "nrha",
     "Sottocategoria": "open",
+    "Anno": "2026",
+    "Cavaliere": "Luca Fappani",
+    "Cavallo": "RM Cowboy Gunnachic",
+    "Score": "227.5",
+    "Evento": "",
+    "Luogo": "",
+    "LinkDoc": "https://nrhafuturity.com/a-championship-written-in-the-bloodlines-luca-fappani-and-rm-cowboy-gunnachic-win-nrha-level-4-open-futurity/",
+    "LinkCavallo": ""
+  },
+  {
+    "Categoria": "nrha",
+    "Sottocategoria": "open",
     "Anno": "2025",
     "Cavaliere": "Casey Deary",
-    "Cavallo": "Bellissimo",
+    "Cavallo": "Belissimo",
     "Score": "231.5",
     "Evento": "",
     "Luogo": "",
@@ -165,6 +177,30 @@
     "Evento": "",
     "Luogo": "",
     "LinkDoc": "",
+    "LinkCavallo": ""
+  },
+  {
+    "Categoria": "nrha",
+    "Sottocategoria": "nonpro",
+    "Anno": "2026",
+    "Cavaliere": "Gina Schumacher",
+    "Cavallo": "CS Sippin Moonshine",
+    "Score": "222.5",
+    "Evento": "",
+    "Luogo": "",
+    "LinkDoc": "https://horseandrider.com/performance-report/reining/2026-nrha-non-pro-futurity-schumacher-muehlstaetter-tie/",
+    "LinkCavallo": ""
+  },
+  {
+    "Categoria": "nrha",
+    "Sottocategoria": "nonpro",
+    "Anno": "2026",
+    "Cavaliere": "Kim Muehlstaetter",
+    "Cavallo": "TR The Goat",
+    "Score": "222.5",
+    "Evento": "",
+    "Luogo": "",
+    "LinkDoc": "https://horseandrider.com/performance-report/reining/2026-nrha-non-pro-futurity-schumacher-muehlstaetter-tie/",
     "LinkCavallo": ""
   },
   {
@@ -254,6 +290,18 @@
   {
     "Categoria": "irha",
     "Sottocategoria": "open",
+    "Anno": "2026",
+    "Cavaliere": "Arnaud Girinon",
+    "Cavallo": "GP Sunrise At Six",
+    "Score": "230.5",
+    "Evento": "",
+    "Luogo": "",
+    "LinkDoc": "https://futurity.it/2026/11/15/il-880000-added-irha-irhba-nrha-futurity-presented-by-foals-r-us-si-chiude-con-girinon-campione-e-con-sicuro-che-raggiunge-il-traguardo-di-nrha-million-dollar-rider/",
+    "LinkCavallo": ""
+  },
+  {
+    "Categoria": "irha",
+    "Sottocategoria": "open",
     "Anno": "2025",
     "Cavaliere": "Bernard Fonck",
     "Cavallo": "Dg Andy Crash",
@@ -321,6 +369,18 @@
     "Evento": "",
     "Luogo": "",
     "LinkDoc": "",
+    "LinkCavallo": ""
+  },
+  {
+    "Categoria": "irha",
+    "Sottocategoria": "nonpro",
+    "Anno": "2026",
+    "Cavaliere": "Anna-Maria Zehetbauer",
+    "Cavallo": "SS Ice Breaker",
+    "Score": "218",
+    "Evento": "",
+    "Luogo": "",
+    "LinkDoc": "https://futurity.it/en/2026/11/14/zehetbauer-claims-the-187200-added-gd-performance-horses-3-year-old-non-pro-futurity-ann-fonck-wins-the-82368-added-arcese-4-year-old-open-futurity/",
     "LinkCavallo": ""
   },
   {
@@ -429,6 +489,18 @@
     "Evento": "IRHA Derby Champion",
     "Luogo": "EU",
     "LinkDoc": "",
+    "LinkCavallo": ""
+  },
+  {
+    "Categoria": "over230",
+    "Sottocategoria": "",
+    "Anno": "2026",
+    "Cavaliere": "Arnaud Girinon",
+    "Cavallo": "GP Sunrise At Six",
+    "Score": "230.5",
+    "Evento": "IRHA Futurity Open Champion",
+    "Luogo": "EU",
+    "LinkDoc": "https://futurity.it/2026/11/15/il-880000-added-irha-irhba-nrha-futurity-presented-by-foals-r-us-si-chiude-con-girinon-campione-e-con-sicuro-che-raggiunge-il-traguardo-di-nrha-million-dollar-rider/",
     "LinkCavallo": ""
   },
   {
@@ -904,7 +976,7 @@
     "Sottocategoria": "",
     "Anno": "2025",
     "Cavaliere": "Casey Deary",
-    "Cavallo": "Bellissimo",
+    "Cavallo": "Belissimo",
     "Score": "231.5",
     "Evento": "NRHA Futurity Open Champion",
     "Luogo": "USA",

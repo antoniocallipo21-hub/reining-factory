@@ -1,0 +1,215 @@
+---
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { useTranslations } from '../../../i18n/utils';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft);
+  return posts.map((post) => ({
+    params: { lang: post.data.lang, slug: post.data.slug },
+    props: { post, hasOther: posts.some((o) => o.data.slug === post.data.slug && o.data.lang !== post.data.lang) },
+  }));
+}
+
+const { post, hasOther } = Astro.props;
+const { lang } = Astro.params as { lang: 'it' | 'en' };
+const t = useTranslations(lang);
+const d = post.data;
+const { Content } = await render(post);
+
+const locale = lang === 'en' ? 'en-US' : 'it-IT';
+const dateLabel = d.date.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const otherLang = lang === 'it' ? 'en' : 'it';
+const otherHref = `/${otherLang}/blog/${d.slug}`;
+
+// Related horses: only those that actually have a page.
+const typeLabel = {
+  stalloni: lang === 'en' ? 'Stallion' : 'Stallone',
+  fattrici: lang === 'en' ? 'Mare' : 'Fattrice',
+} as const;
+const horses = (
+  await Promise.all(
+    d.relatedHorses.map(async (ref) => {
+      const [collection, slug] = ref.split('/') as ['stalloni' | 'fattrici', string];
+      if (collection !== 'stalloni' && collection !== 'fattrici') return null;
+      const entry = await getEntry(collection, slug);
+      if (!entry) return null;
+      return { name: entry.data.name, href: `/${lang}/${collection}/${slug}`, type: typeLabel[collection] };
+    }),
+  )
+).filter((h): h is NonNullable<typeof h> => h !== null);
+---
+
+<BlogLayout
+  title={d.title}
+  description={d.subtitle}
+  ogImage={d.ogImage ?? d.cover}
+  ogType="article"
+  publishedTime={d.date.toISOString()}
+>
+  <article>
+    <header class="b-wrap ba-head">
+      <h1 class="b-display ba-title">{d.title}</h1>
+      <p class="ba-sub">{d.subtitle.split(' × ').map((part, i) => <>{i > 0 && <span class="b-x"> × </span>}{part}</>)}</p>
+      <p class="b-label b-meta ba-date">
+        <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel}</time>
+        {hasOther && <a class="b-lang" href={otherHref} hreflang={otherLang}>{t('blog.otherLang')}</a>}
+      </p>
+    </header>
+
+    <figure class="b-wrap b-photo ba-cover">
+      <img src={d.cover} alt={d.coverAlt ?? d.title} loading="eager" fetchpriority="high" />
+      <figcaption class="b-credit"><span>{d.coverCredit}</span></figcaption>
+    </figure>
+
+    {d.highlights.length > 0 && (
+      <dl class="b-wrap ba-stats">
+        {d.highlights.map((h) => (
+          <div class="ba-stat">
+            <dt class="b-display b-gold ba-stat-value">{h.value}</dt>
+            <dd class="b-label ba-stat-label">{h.label}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <div class="b-prose">
+      <Content />
+    </div>
+
+    <div class="b-prose ba-foot">
+      {d.dataNote && <p class="ba-note">{d.dataNote}</p>}
+
+      {horses.length > 0 && (
+        <section class="ba-block">
+          <h2 class="b-label ba-block-title">{t('blog.horses')}</h2>
+          <ul class="ba-horses">
+            {horses.map((h) => (
+              <li>
+                <a href={h.href}>
+                  <span class="b-display ba-horse-name">{h.name}</span>
+                  <span class="b-label">{h.type}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {d.sources.length > 0 && (
+        <section class="ba-block">
+          <h2 class="b-label ba-block-title">{t('blog.sources')}</h2>
+          <ol class="ba-sources">
+            {d.sources.map((s) => (
+              <li>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.label}</a> : s.label}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <p class="b-label b-meta ba-end">
+        <a href={`/${lang}/blog`}>{t('blog.back')}</a>
+        {hasOther && <a class="b-lang" href={otherHref} hreflang={otherLang}>{t('blog.otherLang')}</a>}
+      </p>
+    </div>
+  </article>
+</BlogLayout>
+
+<style>
+  /* header and cover share the 840px column, centred like the text */
+  .ba-head, .ba-cover { width: min(var(--b-wide), 100% - 2 * var(--b-pad)); }
+  .ba-head { padding-bottom: 32px; }
+  .ba-title {
+    font-size: clamp(40px, 5.2vw, 72px);
+    margin: 0 0 18px -0.02em;
+    max-width: none;
+    line-height: 1;
+  }
+  .ba-sub {
+    max-width: 640px;
+    font-size: clamp(18px, 0.6vw + 13px, 21px);
+    line-height: 1.35;
+    color: var(--b-cream);
+  }
+  .ba-date { margin-top: 20px; }
+
+  .ba-cover img { display: block; width: 100%; height: auto; }
+  .ba-cover { margin-bottom: clamp(40px, 4vw, 56px); }
+
+  .ba-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 72px;
+  }
+  .ba-stat {
+    padding: 22px 20px 22px 0;
+    border-top: 1px solid var(--b-cream);
+    border-bottom: 1px solid var(--b-line);
+  }
+  .ba-stat + .ba-stat { padding-left: 20px; border-left: 1px solid var(--b-line); }
+  .ba-stat-value { font-size: clamp(64px, 8vw, 128px); }
+  .ba-stat-label { margin-top: 14px; line-height: 1.45; }
+
+  .ba-foot { margin-top: 64px; font-size: 15px; line-height: 1.5; }
+  .ba-note { color: var(--b-muted); padding-top: 24px; border-top: 1px solid var(--b-line); }
+  .ba-block { margin-top: 48px; }
+  .ba-block-title {
+    margin: 0 0 12px;
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--b-muted);
+  }
+  .ba-horses { list-style: none; border-bottom: 1px solid var(--b-line); }
+  .ba-horses a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--b-line);
+    text-decoration: none;
+    color: var(--b-cream);
+  }
+  .ba-horse-name { font-size: 20px; }
+  .ba-horses a:hover .ba-horse-name { color: var(--b-gold); }
+  .ba-sources {
+    list-style: none;
+    counter-reset: src;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--b-muted);
+  }
+  .ba-sources li {
+    counter-increment: src;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    padding: 6px 0;
+    border-top: 1px solid var(--b-hair);
+  }
+  .ba-sources li::before {
+    content: counter(src, decimal-leading-zero);
+    font-stretch: 125%;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding-top: 1px;
+  }
+  .b-prose .ba-sources a { color: var(--b-muted); text-decoration-color: var(--b-line); overflow-wrap: anywhere; }
+  .b-prose .ba-sources a:hover { color: var(--b-cream); }
+  .ba-end { margin-top: 56px; }
+  .b-prose .ba-end a { color: inherit; text-decoration: none; }
+  .b-prose .ba-end a.b-lang { color: var(--b-gold); }
+
+  @media (max-width: 860px) {
+    .ba-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 auto 56px; }
+    .ba-stat + .ba-stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .ba-stat:nth-child(odd) { padding-right: 14px; }
+    .ba-stat + .ba-stat:nth-child(even) { padding-left: 14px; }
+    .ba-stat-value { font-size: clamp(48px, 15vw, 72px); }
+    .ba-stat:nth-child(n+3) { border-top: 0; }
+    .ba-stat-label { font-size: 11px; }
+  }
+</style>

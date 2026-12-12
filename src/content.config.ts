@@ -108,7 +108,38 @@ const fattrici = defineCollection({
   schema: horseSchema,
 });
 
+// Blog: one Markdown file per language, src/content/blog/<lang>/<slug>.md.
+// The id keeps the language folder (e.g. "it/one-cross-multiple-champions"),
+// so the IT and EN versions don't collide on the shared slug.
+const blog = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "src/content/blog",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    date: z.coerce.date(),
+    lang: z.enum(['it', 'en']),
+    slug: z.string(),
+    cover: z.string(),
+    coverAlt: z.string().optional(),
+    coverCredit: z.string(),
+    ogImage: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    // "stalloni/<slug>" or "fattrici/<slug>"
+    relatedHorses: z.array(z.string()).default([]),
+    // Big numbers shown under the cover, score-card style
+    highlights: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    dataNote: z.string().optional(),
+    sources: z.array(z.object({ label: z.string(), url: z.string().optional() })).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   'stalloni': stalloni,
   'fattrici': fattrici,
+  'blog': blog,
 };

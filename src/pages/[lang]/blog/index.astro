@@ -1,0 +1,142 @@
+---
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'it' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: 'it' | 'en' };
+const t = useTranslations(lang);
+const locale = lang === 'en' ? 'en-US' : 'it-IT';
+const fmt = (d: Date) => d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const posts = (await getCollection('blog', (p) => p.data.lang === lang && (import.meta.env.DEV || !p.data.draft)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const [featured, ...rest] = posts;
+// running number, oldest = 01 (like an issue number)
+const num = (i: number) => String(posts.length - i).padStart(2, '0');
+const href = (slug: string) => `/${lang}/blog/${slug}`;
+---
+
+<BlogLayout title={t('blog.title')} description={t('blog.intro')} ogImage={featured?.data.ogImage ?? featured?.data.cover}>
+  <header class="b-wrap bi-head">
+    <h1 class="b-display bi-title">{t('blog.title')}</h1>
+  </header>
+
+  {!featured && <p class="b-wrap b-label">{t('blog.empty')}</p>}
+
+  {featured && (
+    <article class="b-wrap bi-featured">
+      <a class="bi-feat-photo" href={href(featured.data.slug)} aria-hidden="true" tabindex="-1">
+        <img src={featured.data.cover} alt={featured.data.coverAlt ?? ''} loading="eager" />
+      </a>
+      <p class="b-credit bi-feat-credit"><span>{featured.data.coverCredit}</span></p>
+      <div class="bi-feat-text">
+        <span class="b-display b-gold bi-num">{num(0)}</span>
+        <p class="b-label b-meta">
+          <time datetime={featured.data.date.toISOString().slice(0, 10)}>{fmt(featured.data.date)}</time>
+        </p>
+        <h2 class="b-display bi-feat-title"><a href={href(featured.data.slug)}>{featured.data.title}</a></h2>
+        <p class="bi-feat-sub">{featured.data.subtitle.split(' × ').map((part, i) => <>{i > 0 && <span class="b-x"> × </span>}{part}</>)}</p>
+        <a class="b-label b-gold bi-read" href={href(featured.data.slug)}>{t('blog.read')}</a>
+      </div>
+    </article>
+  )}
+
+  {rest.length > 0 && (
+    <ol class="b-wrap bi-list">
+      {rest.map((p) => (
+        <li>
+          <a href={href(p.data.slug)} class="bi-row">
+            <time class="b-display b-gold bi-row-date" datetime={p.data.date.toISOString().slice(0, 10)}>{p.data.date.getUTCFullYear()}</time>
+            <span class="bi-row-main">
+              <span class="b-display bi-row-title">{p.data.title}</span>
+              <span class="bi-row-sub">{p.data.subtitle}</span>
+            </span>
+            <span class="b-label bi-row-tags">{fmt(p.data.date)}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )}
+</BlogLayout>
+
+<style>
+  .bi-head, .bi-featured, .bi-list { width: min(1100px, 100% - 2 * var(--b-pad)); }
+  .bi-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 420px);
+    justify-content: space-between;
+    align-items: end;
+    column-gap: 40px;
+    padding-bottom: 28px;
+  }
+  .bi-num { display: block; font-size: clamp(56px, 6vw, 88px); line-height: 0.85; margin-bottom: 18px; }
+  .bi-title {
+    font-size: clamp(56px, 7.5vw, 104px);
+    margin-left: -0.02em;
+  }
+  .bi-intro {
+    max-width: 560px;
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--b-muted);
+  }
+
+  .bi-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 40px;
+    align-items: center;
+    border-top: 1px solid var(--b-cream);
+    padding-top: 32px;
+  }
+  .bi-feat-photo { grid-column: 1; grid-row: 1; display: block; }
+  .bi-feat-photo img { display: block; width: 100%; height: auto; }
+  .bi-feat-credit { grid-column: 1; grid-row: 2; }
+  .bi-feat-text { grid-column: 2; grid-row: 1; padding-bottom: 4px; }
+  .bi-feat-title { font-size: clamp(30px, 3vw, 44px); line-height: 1; margin: 12px 0 14px; }
+  .bi-feat-title a { text-decoration: none; }
+  .bi-feat-title a:hover { color: var(--b-gold); }
+  .bi-feat-sub { font-size: 17px; line-height: 1.5; color: var(--b-cream); }
+  .bi-read {
+    display: inline-block;
+    margin-top: 18px;
+    padding-bottom: 4px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--b-gold);
+  }
+
+  .bi-list { list-style: none; margin-top: 48px; border-bottom: 1px solid var(--b-line); }
+  .bi-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) minmax(0, 260px);
+    gap: 24px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-top: 1px solid var(--b-line);
+    text-decoration: none;
+  }
+  .bi-row-date { font-size: 26px; }
+  .bi-row-title { display: block; font-size: 26px; }
+  .bi-row:hover .bi-row-title { color: var(--b-gold); }
+  .bi-row-sub { display: block; margin-top: 8px; color: var(--b-muted); font-size: 16px; line-height: 1.45; }
+  .bi-row-tags { text-align: right; }
+
+  @media (max-width: 860px) {
+    .bi-head { grid-template-columns: 1fr; }
+    .bi-intro { margin-top: 12px; }
+    .bi-featured { grid-template-columns: 1fr; padding-top: 20px; }
+    .bi-num { font-size: 48px; margin-bottom: 12px; }
+    .bi-feat-photo, .bi-feat-credit, .bi-feat-text { grid-column: 1; grid-row: auto; }
+    .bi-feat-text { padding-top: 24px; }
+    .bi-feat-title { margin: 14px 0 16px; }
+    .bi-row { grid-template-columns: 72px minmax(0, 1fr); }
+    .bi-row-date { font-size: 22px; }
+    .bi-row-title { font-size: 22px; }
+    .bi-row-tags { grid-column: 2; text-align: left; }
+  }
+</style>
