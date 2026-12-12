@@ -200,20 +200,45 @@ const langPrefix = '/' + lang;
     .form-privacy-group {
       margin-top: 0.5rem;
     }
-    .privacy-label {
+    .form-group .privacy-label {
       display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
+      align-items: center;
+      gap: 0.8rem;
       cursor: pointer;
-      font-size: 0.85rem;
-      color: var(--cream);
-      opacity: 0.85;
+      margin: 0;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: rgba(245,240,232,0.85);
     }
+    /* custom checkbox: big enough to see on the dark background */
     .privacy-label input[type="checkbox"] {
-      margin-top: 0.15em;
-      accent-color: var(--gold);
+      appearance: none;
+      -webkit-appearance: none;
       flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
     }
+    .privacy-label input[type="checkbox"]::after {
+      content: '';
+      width: 6px;
+      height: 11px;
+      border: solid var(--dark);
+      border-width: 0 2.5px 2.5px 0;
+      transform: translateY(-1px) rotate(45deg);
+      opacity: 0;
+    }
+    .privacy-label input[type="checkbox"]:checked { background: var(--gold); }
+    .privacy-label input[type="checkbox"]:checked::after { opacity: 1; }
+    .privacy-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
     .privacy-label a {
       color: var(--gold);
       text-decoration: underline;
