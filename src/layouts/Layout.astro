@@ -178,7 +178,6 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
       </svg>
     </button>
-    <a href={langPrefix} onclick="closeNav()">{t('nav.home')}</a>
     <a href={langPrefix + "/reining"} onclick="closeNav()">{t('nav.reining')}</a>
     <span class="mobile-label">{t('nav.cavalli')}</span>
     <div class="mobile-sub">
@@ -218,7 +217,6 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       <img src="/immagini/logo.png" alt="Reining Factory" class="logo-img"/>
     </a>
     <ul class="nav-links">
-      <li><a href={langPrefix}>{t('nav.home')}</a></li>
       <li><a href={langPrefix + "/reining"}>{t('nav.reining')}</a></li>
       <li>
         <a href="#">{t('nav.cavalli')} <span class="arr">▼</span></a>
