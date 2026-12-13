@@ -52,7 +52,7 @@ pedigree:
   granddam_sire: "KATIE GUN"
   grandsire_dam: "TOPSAIL WHIZ"
   granddam_dam: "BLONDE AT THE BAR"
-pedigreeUrl: "https://beta.allbreedpedigree.com/ifwhizsweredollars"
+pedigreeUrl: "https://beta.allbreedpedigree.com/ifwhizswereguns"
 offspringUrl: ""
 
 videoUrl: "https://youtu.be/vFazR0aS6vU?si=imrFW06qBk65TJCQ"

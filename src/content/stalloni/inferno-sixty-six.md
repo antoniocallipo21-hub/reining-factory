@@ -70,7 +70,7 @@ achievements:
     title: "NRHA Open Futurity Reserve Champion"
 
 offspring:
-  - name: "The Fireman"
+  - name: "The Firemen"
     earnings: "$465,623+"
   - name: "Inferno Thirty Five"
     earnings: "$280,358+"

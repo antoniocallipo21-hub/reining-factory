@@ -1,5 +1,5 @@
 ---
-name: "THE FIREMAN"
+name: "THE FIREMEN"
 nickname: "Thiago"
 yearOfBirth: 2021
 breed: "AQHA/APHA"
@@ -21,8 +21,8 @@ badge_card_en: "NRHA FUTURITY OPEN L4 & L3 CHAMPION"
 badge_hero: "2024 NRHA OPEN FUTURITY L4 & L3 CHAMPION"
 badge_hero_en: "2024 NRHA OPEN FUTURITY L4 & L3 CHAMPION"
 
-description_it: "THE FIREMAN non è solo un cavallo; è un record vivente. Nel 2024, sotto la guida di Kaci O'Rourke, ha conquistato il titolo di NRHA Open Futurity Level 4 & Level 3 Champion, scrivendo una pagina di storia come il cavallo di 3 anni più vincente di tutti i tempi in qualsiasi disciplina Western Performance, con vincite che superano i $465.623. Figlio del fenomenale Inferno Sixty Six e della fattrice elite Redhot Walla (da Walla Walla Whiz), THE FIREMAN combina un'atleticità straordinaria con un cuore immenso e una manovrabilità che ha lasciato a bocca aperta il pubblico di Oklahoma City."
-description_en: "THE FIREMAN is not just a horse; he is a living record. In 2024, ridden by Kaci O'Rourke, he claimed the NRHA Open Futurity Level 4 & Level 3 Championship, making history as the highest-earning 3-year-old Western Performance horse of all time, with earnings exceeding $465,623. By the phenomenal Inferno Sixty Six and out of the elite mare Redhot Walla (by Walla Walla Whiz), THE FIREMAN combines extraordinary athleticism with immense heart and a maneuverability that stunned the audience in Oklahoma City."
+description_it: "THE FIREMEN non è solo un cavallo; è un record vivente. Nel 2024, sotto la guida di Kaci O'Rourke, ha conquistato il titolo di NRHA Open Futurity Level 4 & Level 3 Champion, scrivendo una pagina di storia come il cavallo di 3 anni più vincente di tutti i tempi in qualsiasi disciplina Western Performance, con vincite che superano i $465.623. Figlio del fenomenale Inferno Sixty Six e della fattrice elite Redhot Walla (da Walla Walla Whiz), THE FIREMEN combina un'atleticità straordinaria con un cuore immenso e una manovrabilità che ha lasciato a bocca aperta il pubblico di Oklahoma City."
+description_en: "THE FIREMEN is not just a horse; he is a living record. In 2024, ridden by Kaci O'Rourke, he claimed the NRHA Open Futurity Level 4 & Level 3 Championship, making history as the highest-earning 3-year-old Western Performance horse of all time, with earnings exceeding $465,623. By the phenomenal Inferno Sixty Six and out of the elite mare Redhot Walla (by Walla Walla Whiz), THE FIREMEN combines extraordinary athleticism with immense heart and a maneuverability that stunned the audience in Oklahoma City."
 
 stats:
   earnings: "$465,623+"

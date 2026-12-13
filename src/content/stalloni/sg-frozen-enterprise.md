@@ -50,8 +50,8 @@ pedigree:
   granddam_sire: "SAIL ON SWEETNESS"
   grandsire_dam: "SJ ENTERPRIZE"
   granddam_dam: "PRETTY MISS ROSALENA"
-pedigreeUrl: "https://beta.allbreedpedigree.com/sg+frozen+enterprise"
-offspringUrl: "https://beta.allbreedpedigree.com/sg+frozen+enterprise/offspring"
+pedigreeUrl: "https://beta.allbreedpedigree.com/sg+frozen+enterprize"
+offspringUrl: "https://beta.allbreedpedigree.com/sg+frozen+enterprize/offspring"
 
 videoUrl: "https://youtu.be/7OGrqxCzRTI?si=yQpTxa-BDT_zMWjj" # Placeholder
 gallery:
