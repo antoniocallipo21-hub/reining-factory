@@ -18,11 +18,12 @@ const langPrefix = '/' + lang;
 
 // Configuration
 const CATEGORIES = ['sires', 'dams', 'riders', 'owners'];
+// Category names stay in English in both languages (NRHA terms).
 const TITOLI = {
-  sires:  isEn ? 'NRHA Million Dollar <em>Sires</em>' : 'NRHA Million Dollar <em>Produzioni</em>',
-  dams:   isEn ? 'NRHA Million Dollar <em>Dams</em>' : 'NRHA Million Dollar <em>Fattrici</em>',
-  riders: isEn ? 'NRHA Million Dollar <em>Riders</em>' : 'NRHA Million Dollar <em>Cavalieri</em>',
-  owners: isEn ? 'NRHA Million Dollar <em>Owners</em>' : 'NRHA Million Dollar <em>Proprietari</em>',
+  sires:  'NRHA Million Dollar <em>Sires</em>',
+  dams:   'NRHA Million Dollar <em>Dams</em>',
+  riders: 'NRHA Million Dollar <em>Riders</em>',
+  owners: 'NRHA Million Dollar <em>Owners</em>',
 };
 
 // Data Processing
@@ -184,7 +185,7 @@ CATEGORIES.forEach(cat => {
               data.milestones.map(milestone => (
                 <div class="milestone-block">
                   <div class="fascia">
-                    {milestone} {isEn ? 'Million Dollar' : 'Million Dollar'}
+                    {milestone} Million Dollar
                   </div>
                   <div class="mde-grid">
                     {data.groups[milestone].map(item => (
