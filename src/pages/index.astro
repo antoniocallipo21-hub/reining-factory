@@ -1,18 +1,12 @@
 ---
-// Auto-detect browser language and redirect
-// Defaults to English for non-Italian users
-export const partial = true;
+// The root URL redirects on the server to the localized home, so every
+// visitor and crawler (AdSense review included) lands on a real page
+// instead of an empty one that only ran a JavaScript redirect.
+// Italian browsers go to /it; everyone else, crawlers included, to /en.
+export const prerender = false;
+
+const accept = (Astro.request.headers.get('accept-language') ?? '').toLowerCase();
+const target = accept.startsWith('it') ? '/it' : '/en';
+
+return Astro.redirect(target, 302);
 ---
-<script>
-  (function() {
-    var lang = navigator.language || navigator.userLanguage;
-    if (lang && lang.toLowerCase().startsWith('it')) {
-      window.location.replace('/it');
-    } else {
-      window.location.replace('/en');
-    }
-  })();
-</script>
-<noscript>
-  <meta http-equiv="refresh" content="0;url=/en" />
-</noscript>

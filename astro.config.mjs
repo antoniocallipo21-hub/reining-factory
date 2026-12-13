@@ -10,6 +10,7 @@ export default defineConfig({
 trailingSlash: 'never',
   redirects: {
     '/reining.html': '/it/reining',
+    '/reining': '/it/reining',
   },
   integrations: [sitemap({
     filter: (page) => {
