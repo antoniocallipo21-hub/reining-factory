@@ -42,7 +42,7 @@ sources:
 
 Year-end lists usually talk about horses. This time we look at who stands behind them: the stallion that sired them, the program that bred them, the owner that put them in the show pen. The numbers come from the QData Leaderboard, the Quarter Horse pedigree and earnings database, updated through December 7. They become final in mid-March, but the season is over and the order is set.
 
-One note before the tables: QData's sire and money-earner lists include Paint Horses; owners and breeders are AQHA Quarter Horses only.
+One note before the tables: QData's sire and money-earner lists include Paint Horses; owners and breeders are AQHA Quarter Horses only. The tables below stop at the top 20: the full lists, past years included, are in our [Leaderboard](/en/leaderboard).
 
 ## Sires: Spooks Gotta Whiz, then everyone else
 
@@ -194,3 +194,5 @@ Beyond Italy, Europe's names in the top 50 owners include Zeidelhof Reining Hors
 - **Owners:** the top two each won with a single horse.
 - **In the saddle:** the Fappanis, father and son, rode four of the ten top earners, including the Open Futurity and Open Derby champions.
 - **Italy:** Quarter Dream is in the world's top 10 owners.
+
+Every 2026 list, and those of past years, is in the [Reining Factory Leaderboard](/en/leaderboard), with QData data.

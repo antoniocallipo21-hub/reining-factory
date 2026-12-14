@@ -42,7 +42,7 @@ sources:
 
 Le classifiche di fine anno di solito raccontano i cavalli. Questa volta guardiamo chi c'è dietro: lo stallone che li ha generati, l'allevamento in cui sono nati, il proprietario che li ha portati in gara. I numeri sono quelli della QData Leaderboard, il database di pedigree e vincite dei Quarter Horse, aggiornati al 7 dicembre. Diventano definitivi a metà marzo, ma la stagione è chiusa e la classifica ormai è questa.
 
-Una nota per leggere le tabelle: nei sires e nei singoli cavalli QData conta anche i Paint; owners e breeders comprendono solo i Quarter Horse registrati AQHA.
+Una nota per leggere le tabelle: nei sires e nei singoli cavalli QData conta anche i Paint; owners e breeders comprendono solo i Quarter Horse registrati AQHA. Qui ci fermiamo ai primi 20: le classifiche complete, anche degli anni passati, sono nella nostra [Leaderboard](/it/leaderboard).
 
 ## Sires: Spooks Gotta Whiz, e poi tutti gli altri
 
@@ -194,3 +194,5 @@ In Europa, oltre all'Italia, nella top 50 dei proprietari ci sono Zeidelhof Rein
 - **Owners:** i primi due hanno vinto con un solo cavallo ciascuno.
 - **In sella:** i Fappani, padre e figlio, montano quattro dei dieci cavalli che hanno vinto di più, tra cui i campioni dell'Open Futurity e dell'Open Derby.
 - **Italia:** Quarter Dream è nella top 10 mondiale dei proprietari.
+
+Tutte le classifiche del 2026, e quelle degli anni precedenti, sono nella [Leaderboard di Reining Factory](/it/leaderboard), con i dati QData.
