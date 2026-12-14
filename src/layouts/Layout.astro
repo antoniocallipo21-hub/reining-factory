@@ -191,6 +191,7 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     </div>
     <a href={langPrefix + "/calendario"} onclick="closeNav()">{t('nav.calendario')}</a>
     <a href={langPrefix + "/storico"} onclick="closeNav()">{t('nav.storico')}</a>
+    <a href={langPrefix + "/leaderboard"} onclick="closeNav()">Leaderboard</a>
     <a href={langPrefix + "/blog"} onclick="closeNav()">{t('nav.blog')}</a>
     <a href={langPrefix + "/contatti"} onclick="closeNav()">{t('nav.contatti')}</a>
     
@@ -234,6 +235,7 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </li>
       <li><a href={langPrefix + "/calendario"}>{t('nav.calendario')}</a></li>
       <li><a href={langPrefix + "/storico"}>{t('nav.storico')}</a></li>
+      <li><a href={langPrefix + "/leaderboard"}>Leaderboard</a></li>
       <li><a href={langPrefix + "/blog"}>{t('nav.blog')}</a></li>
       <li><a href={langPrefix + "/contatti"}>{t('nav.contatti')}</a></li>
     </ul>
@@ -326,6 +328,7 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <ul>
           <li><a href={langPrefix + "/hall-of-fame"}>Hall of Fame</a></li>
           <li><a href={langPrefix + "/million-dollar-earners"}>Million Dollar Earners</a></li>
+          <li><a href={langPrefix + "/leaderboard"}>Leaderboard</a></li>
         </ul>
       </div>
     </div>

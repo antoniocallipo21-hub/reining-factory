@@ -1,0 +1,190 @@
+---
+// Reining leaderboards from QData (qstallions.com/leaders), reining only.
+// Data: src/data/leaderboard.json, refreshed with `node scripts/update-leaderboard.mjs`.
+// URLs: /it/leaderboard (current year, sires) and /it/leaderboard/<2026|…|all-time>/<list>
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import { LISTS, PERIODS, CURRENT, NAMES, periodSlug, periodLabel, rowsFor, horseIndex, usd, texts, lb, type ListId, type Lang } from '../../../lib/leaderboard';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const lang of ['it', 'en']) {
+    paths.push({ params: { lang, path: undefined }, props: { period: String(lb.currentYear), list: 'sires' } });
+    for (const period of lb.periods) {
+      for (const list of lb.lists) {
+        paths.push({ params: { lang, path: `${period === 'AllTime' ? 'all-time' : period}/${list}` }, props: { period, list } });
+      }
+    }
+  }
+  return paths;
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const { period, list } = Astro.props as { period: string; list: ListId };
+const T = texts(lang);
+const find = await horseIndex(lang);
+const rows = rowsFor(period, list);
+const base = `/${lang}/leaderboard`;
+const href = (p: string, l: string) => `${base}/${periodSlug(p)}/${l}`;
+const isPeople = list === 'owners' || list === 'breeders';
+const horse = (name?: string | null) => (name ? find(name) : undefined);
+
+const H = T.isEn
+  ? { name: list === 'earners' ? 'Horse' : isPeople ? 'Name' : list === 'dams' ? 'Mare' : 'Stallion', parents: 'Sire × dam', owner: 'Owner', topDaughter: 'Best daughter', topSon: 'Best son' }
+  : { name: list === 'earners' ? 'Cavallo' : isPeople ? 'Nome' : list === 'dams' ? 'Fattrice' : 'Stallone', parents: 'Padre × madre', owner: 'Proprietario', topDaughter: 'Figlia migliore', topSon: 'Figlio migliore' };
+const extraHead = list === 'earners' ? H.parents : list === 'bmsires' ? H.topDaughter : list === 'grandsires' ? H.topSon : T.top;
+const countHead = list === 'earners' ? H.owner : T.count(list).replace(/^./, (c) => c.toUpperCase());
+
+const notes = [NAMES[list].aqhaOnly ? T.aqha : NAMES[list].paint ? T.paint : '', period === CURRENT ? T.provisional : ''].filter(Boolean).join(' ');
+const title = `${NAMES[list].name} ${periodLabel(period)} · Reining Leaderboard`;
+const description = T.isEn
+  ? `Top 50 reining ${NAMES[list].name.toLowerCase()} ${period === 'AllTime' ? 'of all time' : 'of ' + period}. Official QData figures.`
+  : `I primi 50 ${NAMES[list].name} del reining ${period === 'AllTime' ? 'di sempre' : 'del ' + period}. Dati ufficiali QData.`;
+---
+
+<BlogLayout title={title} description={description}>
+  <header class="b-wrap lb-top">
+    <h1 class="b-display">Leaderboard</h1>
+    <p>{T.intro}</p>
+  </header>
+
+  <div class="b-wrap lb">
+    <aside class="lb-side">
+      <nav class="lb-lists" aria-label={T.list}>
+        {LISTS.map((l) => (
+          <a class={l === list ? 'on' : ''} href={href(period, l)} aria-current={l === list ? 'page' : undefined}>{NAMES[l].name}</a>
+        ))}
+      </nav>
+      <nav class="lb-years" aria-label={T.year}>
+        {PERIODS.map((p) => (
+          <a class={p === period ? 'on' : ''} href={href(p, list)} aria-current={p === period ? 'page' : undefined}>{periodLabel(p)}</a>
+        ))}
+      </nav>
+    </aside>
+
+    <section class="lb-main">
+      <header class="lb-bar">
+        <div>
+          <h2 class="b-display">{NAMES[list].name} <span class="b-gold">{periodLabel(period)}</span></h2>
+          <p>{NAMES[list][lang]}</p>
+        </div>
+        <a class="lb-qdata" href={lb.source} target="_blank" rel="noopener" title={`${T.source}: QData Leaderboards`}>
+          <img src="/leaderboard/qdata.png" alt="QData" width="470" height="146" />
+        </a>
+      </header>
+
+      {rows.length < 50 && <p class="lb-partial">{T.partial}</p>}
+
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th class="rk">#</th>
+            <th>{H.name}</th>
+            <th class="hide-s">{extraHead}</th>
+            <th class={list === 'earners' ? 'hide-m' : 'r hide-s'}>{countHead}</th>
+            <th class="r">{T.earnings}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const h = isPeople ? undefined : horse(r.name);
+            const sub = T.detail(list, r, find);
+            const topName = list === 'bmsires' ? r.topDaughter : list === 'grandsires' ? r.topSon : r.top?.name;
+            return (
+              <tr>
+                <td class="rk">{r.rank}</td>
+                <td class="nm">
+                  {h ? <a href={h.href}>{r.name}</a> : r.name}
+                  {sub && <small>{sub}</small>}
+                  <small class="only-s">{list === 'earners' ? `${r.sire} × ${r.dam}` : `${T.int(r.earners)} ${T.count(list)}`}</small>
+                </td>
+                {list === 'earners' ? (
+                  <>
+                    <td class="hide-s">
+                      {horse(r.sire) ? <a href={horse(r.sire)!.href}>{r.sire}</a> : r.sire} × {horse(r.dam) ? <a href={horse(r.dam)!.href}>{r.dam}</a> : r.dam}
+                      {r.damSire && <small>{T.by} {r.damSire}</small>}
+                    </td>
+                    <td class="hide-m">{r.owner || ''}</td>
+                  </>
+                ) : (
+                  <>
+                    <td class="hide-s">
+                      {topName ? (horse(topName) ? <a href={horse(topName)!.href}>{topName}</a> : topName) : ''}
+                      {r.top && <small>{r.top.year} · {usd(r.top.earnings)}</small>}
+                    </td>
+                    <td class="r hide-s">{T.int(r.earners)}</td>
+                  </>
+                )}
+                <td class="r mn">{usd(r.earnings)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      {notes && <p class="lb-notes">{notes}</p>}
+    </section>
+  </div>
+</BlogLayout>
+
+<style>
+  .lb-top { margin-bottom: 48px; }
+  .lb-top h1 { font-size: clamp(56px, 7vw, 96px); }
+  .lb-top p { margin: 14px 0 0; color: var(--b-muted); }
+
+  /* the navbar is 141px tall once the page scrolls */
+  .lb { --nav: 141px; --bar: 96px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
+
+  .lb-side { position: sticky; top: calc(var(--nav) + 24px); display: grid; gap: 28px; }
+  .lb-lists, .lb-years { display: grid; gap: 2px; }
+  .lb-years { grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 16px; }
+  .lb-side a { padding: 4px 0; text-decoration: none; color: var(--b-muted); font-size: 15px; transition: color 0.15s; }
+  .lb-side a:hover, .lb-side a.on { color: var(--b-cream); }
+  .lb-side a.on { font-weight: 700; }
+
+  .lb-bar { position: sticky; top: var(--nav); z-index: 2; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--b-bg); }
+  .lb-bar h2 { font-size: clamp(32px, 3.4vw, 48px); }
+  .lb-bar p { margin: 6px 0 0; color: var(--b-muted); font-size: 14px; }
+  .lb-qdata img { display: block; width: 88px; height: auto; }
+
+  .lb-partial { margin: 0 0 16px; color: var(--b-muted); font-size: 14px; }
+
+  .lb-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .lb-table th { position: sticky; top: calc(var(--nav) + var(--bar)); z-index: 1; text-align: left; font-weight: 600; font-size: 13px; color: var(--b-muted); padding: 10px 12px; background: var(--b-bg); box-shadow: inset 0 -1px 0 var(--b-line); white-space: nowrap; }
+  .lb-table td { padding: 12px; vertical-align: top; }
+  .lb-table tbody tr:nth-child(odd) td { background: rgba(28, 23, 15, 0.035); }
+  .lb-table tbody tr:hover td { background: rgba(162, 112, 28, 0.1); }
+  .lb-table .r { text-align: right; white-space: nowrap; }
+  .lb-table .rk { width: 40px; color: var(--b-muted); }
+  .lb-table .nm { font-weight: 600; }
+  .lb-table .mn { font-weight: 600; }
+  .lb-table small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--b-muted); }
+  .lb-table small.only-s { display: none; }
+  .lb-table a { text-decoration: none; }
+  .lb-table a:hover { color: var(--b-gold); }
+
+  .lb-notes { margin-top: 20px; font-size: 13px; color: var(--b-muted); }
+
+  @media (max-width: 1100px) { .hide-m { display: none; } }
+
+  /* tablet and phone: filters become two swipeable rows, fixed under the navbar with the list name */
+  @media (max-width: 900px) {
+    .lb { grid-template-columns: 1fr; gap: 0; --side: 84px; --bar: 72px; }
+    .lb-top { margin-bottom: 24px; }
+    .lb-side { top: var(--nav); z-index: 3; height: var(--side); align-content: center; gap: 6px; margin: 0 calc(-1 * var(--b-pad)); padding: 0 var(--b-pad); background: var(--b-bg); box-shadow: inset 0 -1px 0 var(--b-line); }
+    .lb-lists, .lb-years { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+    .lb-lists::-webkit-scrollbar, .lb-years::-webkit-scrollbar { display: none; }
+    .lb-side a { flex: none; font-size: 14px; }
+    .lb-bar { top: calc(var(--nav) + var(--side)); }
+    .lb-bar h2 { font-size: 30px; }
+    .lb-table th { top: calc(var(--nav) + var(--side) + var(--bar)); }
+  }
+  @media (max-width: 640px) {
+    .lb { --bar: 60px; }
+    .hide-s { display: none; }
+    .lb-bar p { display: none; }
+    .lb-qdata img { width: 64px; }
+    .lb-table { font-size: 14px; }
+    .lb-table td, .lb-table th { padding-left: 8px; padding-right: 8px; }
+    .lb-table small.only-s { display: block; }
+  }
+</style>
