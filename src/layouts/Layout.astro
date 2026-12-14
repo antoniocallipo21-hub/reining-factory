@@ -13,6 +13,7 @@ const {
 
 import { ClientRouter } from 'astro:transitions';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import Footer from '../components/Footer.astro';
 import calendarioRaw from '../data/calendario.json';
 
 type RawEvt = { dataInizio?: string; dataFine?: string; titolo?: string; linkLivestream?: string; linkSchedule?: string; linkResults?: string };
@@ -278,72 +279,7 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   <slot />
 
   <!-- FOOTER -->
-  <footer>
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="/" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;">
-          <img src="/immagini/logo.png" alt="Reining Factory" class="logo-img"/>
-        </a>
-        <p>{isEn ? "The most complete resource on the reining world. Stallions, bloodlines, events, and the history of an extraordinary sport." : "La risorsa più completa sul mondo del reining. Stalloni, linee di sangue, eventi e storia di uno sport straordinario."}</p>
-        <div class="footer-socials">
-          <a href="https://www.instagram.com/reiningfactory" target="_blank" class="footer-social" aria-label="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
-            <span>@reiningfactory</span>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61590167892858" target="_blank" class="footer-social" aria-label="Facebook">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            <span>Reining Factory</span>
-          </a>
-          <a href="https://www.tiktok.com/@reiningfactory" target="_blank" class="footer-social" aria-label="TikTok">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-              <g transform="scale(0.8) translate(3,3)">
-                <path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.22-1.15 4.31-2.92 5.56-1.74 1.25-4.04 1.65-6.07 1.07-2.11-.58-3.9-2.07-4.82-4.05-1.01-2.04-1-4.49.02-6.53 1.02-2.06 2.9-3.57 5.09-4.14.36-.1.73-.17 1.11-.21v4.06c-1.37.14-2.61.9-3.32 2.06-.7 1.15-.79 2.62-.23 3.84.55 1.22 1.71 2.06 3.01 2.22 1.34.17 2.69-.37 3.55-1.41.86-1.02 1.29-2.36 1.29-3.69-.02-5.74-.01-11.49-.01-17.23z"/>
-              </g>
-            </svg>
-            <span>@reiningfactory</span>
-          </a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>{t('nav.chi_siamo')}</h4>
-        <ul>
-          <li><a href={langPrefix + "/reining"}>{t('nav.reining')}</a></li>
-          <li><a href={langPrefix + "/storico"}>{t('nav.storico')}</a></li>
-          <li><a href={langPrefix + "/blog"}>{t('nav.blog')}</a></li>
-          <li><a href={langPrefix + "/calendario"}>{t('nav.calendario')}</a></li>
-          <li><a href={langPrefix + "/contatti"}>{t('nav.contatti')}</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>{t('nav.cavalli')}</h4>
-        <ul>
-          <li><a href={langPrefix + "/stalloni"}>{t('nav.stalloni')}</a></li>
-          <li><a href={langPrefix + "/fattrici"}>{t('nav.fattrici')}</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>{t('nav.leggende')}</h4>
-        <ul>
-          <li><a href={langPrefix + "/hall-of-fame"}>Hall of Fame</a></li>
-          <li><a href={langPrefix + "/million-dollar-earners"}>Million Dollar Earners</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 ReiningFactory.com — {isEn ? 'All rights reserved' : 'Tutti i diritti riservati'}</p>
-      <div class="footer-legal">
-        <a href="https://www.iubenda.com/privacy-policy/23923272" rel="noreferrer nofollow" target="_blank">Privacy Policy</a>
-        <a href="https://www.iubenda.com/privacy-policy/23923272/cookie-policy" rel="noreferrer nofollow" target="_blank">Cookie Policy</a>
-        <a href="#" role="button" class="iubenda-advertising-preferences-link">{isEn ? 'Advertising preferences' : 'Preferenze pubblicità'}</a>
-      </div>
-      <p class="footer-credits">
-        Photo credits: web / social — {isEn ? 'Images featured on this site are sourced online and are considered to be in the public domain. ' : 'Le immagini presenti su questo sito sono state reperite online e sono da considerarsi di pubblico dominio. '}
-        {isEn ? 'If any image is copyrighted, you can request its removal via the ' : 'Qualora un\'immagine risultasse protetta da copyright, è possibile richiederne la rimozione tramite la '}
-        <a href={langPrefix + "/contatti"}>{isEn ? 'contacts section' : 'sezione contatti'}</a> {isEn ? 'or by emailing ' : 'o scrivendo a '}
-        <a href="mailto:reiningfactory.info@gmail.com">reiningfactory.info@gmail.com</a> {isEn ? '— it will be removed promptly.' : '— sarà rimossa tempestivamente.'}
-      </p>
-    </div>
-  </footer>
+  <Footer lang={lang} />
 
   <script>
     import { inject } from '@vercel/analytics';
@@ -654,28 +590,6 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   .d4 { transition-delay: 0.4s; }
 
   /* FOOTER */
-  footer { background: #0d0b04; padding: 4rem 4rem 2rem; border-top: 1px solid var(--border); }
-  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; align-items: start; }
-  .footer-brand p { font-size: 0.88rem; color: rgba(245,240,232,0.4); line-height: 1.75; max-width: 260px; margin-bottom: 1rem; }
-  .footer-col { padding-top: 45px; }
-  .footer-socials { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
-  .footer-social { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(245,240,232,0.4); text-decoration: none; font-size: 0.82rem; font-family: 'Barlow Condensed', sans-serif; transition: color 0.3s; }
-  .footer-social:visited { color: rgba(245,240,232,0.4); }
-  .footer-social:hover { color: var(--gold); }
-  .footer-col h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1rem; }
-  .footer-col ul { list-style: none; }
-  .footer-col ul li { margin-bottom: 0.55rem; }
-  .footer-col ul a { color: rgba(245,240,232,0.4); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
-  .footer-col ul a:visited { color: rgba(245,240,232,0.4); } /* Previene link blu */
-  .footer-col ul a:hover { color: var(--gold); }
-  .footer-bottom { border-top: 1px solid rgba(201,150,58,0.04); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
-  .footer-bottom p { font-size: 0.78rem; color: rgba(245,240,232,0.4); }
-  .footer-legal { display: flex; gap: 1.5rem; }
-  .footer-legal a { font-size: 0.78rem; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s; }
-  .footer-legal a:hover { color: var(--gold); }
-  .footer-credits { width: 100%; padding-top: 0.8rem; border-top: 1px solid rgba(201,150,58,0.05); font-size: 0.72rem; color: rgba(245,240,232,0.55); line-height: 1.6; }
-  .footer-credits a { color: rgba(245,240,232,0.75); text-decoration: none; }
-  .footer-credits a:hover { color: var(--gold); }
 
   /* BACK TO TOP */
   .back-top { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; width: 48px; height: 48px; border-radius: 50%; background: transparent; border: 1px solid var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none; transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease; overflow: hidden; }
@@ -687,9 +601,6 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   /* RESPONSIVE LAYOUT */
   @media (max-width: 1024px) {
     #navbar, #navbar.scrolled { padding-left: 2rem; padding-right: 2rem; }
-    footer { padding: 3rem 2rem 1.5rem; }
-    .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-    .footer-col { padding-top: 0; }
   }
   @media (max-width: 768px) {
     #navbar { padding: 1rem 1.5rem; }
@@ -698,11 +609,6 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     .lang-switcher { display: none; } /* Lingua solo nell'hamburger */
     .hamburger { display: flex; }
     .mobile-nav { display: flex; }
-    footer { padding: 3rem 1.5rem 1.5rem; }
-    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-col { padding-top: 0; }
-    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
     .nav-logo { margin-left: 0; }
-    .footer-brand .nav-logo { margin-left: 0; }
   }
 </style>

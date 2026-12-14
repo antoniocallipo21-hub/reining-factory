@@ -1,0 +1,151 @@
+---
+// Site footer: brand + socials, four link groups, legal line.
+import { useTranslations } from '../i18n/utils';
+
+interface Props { lang: 'it' | 'en' }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const isEn = lang === 'en';
+const p = '/' + lang;
+
+const groups = [
+  { title: isEn ? 'The sport' : 'Il reining', links: [
+    [t('nav.reining'), p + '/reining'],
+    [t('nav.calendario'), p + '/calendario'],
+    [t('nav.storico'), p + '/storico'],
+  ]},
+  { title: t('nav.cavalli'), links: [
+    [t('nav.stalloni'), p + '/stalloni'],
+    [t('nav.fattrici'), p + '/fattrici'],
+  ]},
+  { title: t('nav.leggende'), links: [
+    ['Hall of Fame', p + '/hall-of-fame'],
+    ['Million Dollar Earners', p + '/million-dollar-earners'],
+  ]},
+  { title: 'Reining Factory', links: [
+    [t('nav.blog'), p + '/blog'],
+    [t('nav.contatti'), p + '/contatti'],
+  ]},
+];
+
+const socials = [
+  { name: 'Instagram', href: 'https://www.instagram.com/reiningfactory',
+    svg: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>' },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590167892858',
+    svg: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@reiningfactory',
+    svg: '<g transform="scale(0.8) translate(3,3)"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.22-1.15 4.31-2.92 5.56-1.74 1.25-4.04 1.65-6.07 1.07-2.11-.58-3.9-2.07-4.82-4.05-1.01-2.04-1-4.49.02-6.53 1.02-2.06 2.9-3.57 5.09-4.14.36-.1.73-.17 1.11-.21v4.06c-1.37.14-2.61.9-3.32 2.06-.7 1.15-.79 2.62-.23 3.84.55 1.22 1.71 2.06 3.01 2.22 1.34.17 2.69-.37 3.55-1.41.86-1.02 1.29-2.36 1.29-3.69-.02-5.74-.01-11.49-.01-17.23z"/></g>' },
+];
+
+const year = new Date().getFullYear();
+---
+<footer class="rf-foot">
+  <div class="fa">
+    <div class="fa-head">
+      <div>
+        <a href={p} class="fa-logo"><img src="/immagini/logo.png" alt="Reining Factory" /></a>
+      </div>
+      <div class="f-social">
+        {socials.map(s => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.name}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={s.svg} />
+          </a>
+        ))}
+      </div>
+    </div>
+    <nav class="fa-cols" aria-label="Footer">
+      {groups.map(g => (
+        <div>
+          <h4>{g.title}</h4>
+          <ul>{g.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+
+  <div class="f-base">
+    <p>© {year} Reining Factory</p>
+    <div class="f-legal">
+      <a href="https://www.iubenda.com/privacy-policy/23923272" rel="noreferrer nofollow" target="_blank">Privacy Policy</a>
+      <a href="https://www.iubenda.com/privacy-policy/23923272/cookie-policy" rel="noreferrer nofollow" target="_blank">Cookie Policy</a>
+      <a href="#" role="button" class="iubenda-advertising-preferences-link">{isEn ? 'Ad preferences' : 'Preferenze pubblicità'}</a>
+    </div>
+  </div>
+  <p class="f-credits">
+    {isEn
+      ? 'Photos: web and social media unless credited. If an image is yours and you want it removed, write to '
+      : 'Foto: web e social, dove non indicato. Se un’immagine è tua e vuoi che la rimuoviamo, scrivi a '}
+    <a href="mailto:reiningfactory.info@gmail.com">reiningfactory.info@gmail.com</a>.
+  </p>
+</footer>
+
+
+<style is:global>
+  .rf-foot {
+    --f-ink: rgba(245,240,232,0.92);
+    --f-soft: rgba(245,240,232,0.62);
+    --f-faint: rgba(245,240,232,0.42);
+    --f-line: rgba(245,240,232,0.09);
+    background: #0d0b04;
+    border-top: 1px solid var(--f-line);
+    padding: 64px 64px 28px;
+    color: var(--f-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  /* the logo, large and faint, tilted to the left and cut by the footer's edges */
+  .rf-foot::before {
+    content: '';
+    position: absolute;
+    right: -260px;
+    top: 50%;
+    width: 1100px;
+    aspect-ratio: 3508 / 2481;
+    /* only the logo's shape, in one faint light tone (not the brand colours) */
+    background: rgba(245,240,232,0.05);
+    -webkit-mask: url(/immagini/logo.png) center / contain no-repeat;
+    mask: url(/immagini/logo.png) center / contain no-repeat;
+    transform: translateY(-50%) rotate(-14deg);
+    pointer-events: none;
+  }
+  .rf-foot > * { position: relative; }
+  .rf-foot a { color: inherit; text-decoration: none; transition: color .2s; }
+  .rf-foot a:hover { color: var(--gold); }
+  .rf-foot img { display: block; height: auto; }
+
+
+  .rf-foot .f-social { display: flex; gap: 18px; }
+  .rf-foot .f-social a { color: var(--f-soft); display: block; }
+  .rf-foot .f-social svg { width: 20px; height: 20px; display: block; }
+
+  /* A */
+  .rf-foot .fa-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--f-line); }
+  /* logo.png has ~37% empty space above and below the mark: trim it */
+  .rf-foot .fa-logo img { width: 170px; margin: -44px 0; }
+  .rf-foot .fa-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 40px 0 48px; }
+  .rf-foot h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
+  .rf-foot ul { list-style: none; margin: 0; padding: 0; }
+  .rf-foot li + li { margin-top: 10px; }
+  .rf-foot .fa-cols a { color: var(--f-ink); font-size: 0.98rem; }
+  .rf-foot .fa-cols a:hover { color: var(--gold); }
+
+
+  /* base */
+  .rf-foot .f-base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--f-line); font-size: 0.82rem; }
+  .rf-foot .f-base p { margin: 0; }
+  .rf-foot .f-legal { display: flex; gap: 24px; flex-wrap: wrap; }
+  .rf-foot .f-credits { margin: 14px 0 0; font-size: 0.76rem; color: var(--f-faint); line-height: 1.6; }
+  .rf-foot .f-credits a { color: var(--f-soft); }
+
+  @media (max-width: 1024px) {
+    .rf-foot { padding: 56px 32px 24px; }
+  }
+  @media (max-width: 720px) {
+    .rf-foot { padding: 48px 24px 24px; }
+    .rf-foot::before { width: 760px; right: -330px; top: 38%; }
+    .rf-foot .fa-head { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 32px; }
+    .rf-foot .fa-cols { grid-template-columns: 1fr 1fr; gap: 32px 24px; padding: 32px 0 36px; }
+    .rf-foot .f-base { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .rf-foot .f-legal { gap: 8px 20px; }
+  }
+</style>
