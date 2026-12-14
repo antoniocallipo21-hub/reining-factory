@@ -63,7 +63,7 @@ const horses = (
     </figure>
 
     {d.highlights.length > 0 && (
-      <dl class="b-wrap ba-stats">
+      <dl class="b-wrap ba-stats" style={`--n: ${d.highlights.length}`}>
         {d.highlights.map((h) => (
           <div class="ba-stat">
             <dt class="b-display b-gold ba-stat-value">{h.value}</dt>
@@ -133,12 +133,13 @@ const horses = (
   }
   .ba-date { margin-top: 20px; }
 
-  .ba-cover img { display: block; width: 100%; height: auto; }
+  .ba-cover img { display: block; width: auto; max-width: 100%; height: auto; max-height: 82vh; }
   .ba-cover { margin-bottom: clamp(40px, 4vw, 56px); }
 
   .ba-stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    width: min(var(--b-wide), 100% - 2 * var(--b-pad));
     margin-bottom: 72px;
   }
   .ba-stat {
@@ -147,7 +148,7 @@ const horses = (
     border-bottom: 1px solid var(--b-line);
   }
   .ba-stat + .ba-stat { padding-left: 20px; border-left: 1px solid var(--b-line); }
-  .ba-stat-value { font-size: clamp(64px, 8vw, 128px); }
+  .ba-stat-value { font-size: clamp(44px, 5vw, 72px); }
   .ba-stat-label { margin-top: 14px; line-height: 1.45; }
 
   .ba-foot { margin-top: 64px; font-size: 15px; line-height: 1.5; }

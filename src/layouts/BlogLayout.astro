@@ -362,6 +362,47 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
   .scorecard .sc-money { font-size: 19px; }
   .scorecard .sc-row > span:nth-child(3) { color: var(--b-muted); }
 
+  /* markdown tables (wrapped in .b-table by rehype-wrap-tables):
+     full wide column on desktop, horizontal scroll on small screens */
+  .b-prose > .b-table {
+    width: min(var(--b-wide), 100vw - 2 * var(--b-pad));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 2em 0 2.4em;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--b-cream);
+    border-bottom: 1px solid var(--b-line);
+  }
+  .b-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .b-table th,
+  .b-table td {
+    padding: 10px 14px 10px 0;
+    text-align: left;
+    vertical-align: baseline;
+  }
+  .b-table th:last-child,
+  .b-table td:last-child { padding-right: 0; }
+  .b-table [align="right"],
+  .b-table [style*="right"] { text-align: right; white-space: nowrap; }
+  .b-table th {
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--b-muted);
+  }
+  .b-table td { border-top: 1px solid var(--b-line); }
+  .b-table td:first-child { color: var(--b-gold); font-weight: 600; }
+
   @media (max-width: 720px) {
     .blog { padding: 130px 0 80px; }
     .b-prose .parents { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 8px; }
@@ -383,5 +424,7 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
     .scorecard .sc-name { grid-area: n; font-size: 18px; }
     .scorecard .sc-money { grid-area: m; font-size: 18px; align-self: end; }
     .scorecard .sc-row > span:nth-child(3) { grid-area: r; font-size: 14px; }
+    .b-table table { width: max-content; min-width: 100%; font-size: 13px; }
+    .b-table th, .b-table td { white-space: nowrap; }
   }
 </style>

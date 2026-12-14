@@ -2,12 +2,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import rehypeWrapTables from './src/lib/rehype-wrap-tables.mjs';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.reiningfactory.com',
   adapter: vercel(),
 trailingSlash: 'never',
+  markdown: {
+    rehypePlugins: [rehypeWrapTables],
+  },
   redirects: {
     '/reining.html': '/it/reining',
     '/reining': '/it/reining',
