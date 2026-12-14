@@ -393,6 +393,9 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
   .b-table th { border-bottom: 1px solid var(--b-line); }
   /* alternating rows, as in the leaderboard */
   .b-table tbody tr:nth-child(odd) td { background: rgba(28, 23, 15, 0.035); }
+  /* horse names linked to their pages: quieter than links in the text */
+  .b-prose .b-table a { color: inherit; text-decoration-color: var(--b-line); }
+  .b-prose .b-table a:hover { color: var(--b-gold); text-decoration-color: currentColor; }
   .b-table td:first-child { color: var(--b-gold); font-weight: 600; }
 
   @media (max-width: 720px) {

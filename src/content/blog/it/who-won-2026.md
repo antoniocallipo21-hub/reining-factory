@@ -59,26 +59,26 @@ Due cose da notare più in basso. **Magnum Chic Dream**, nato nel 1996, è ancor
 
 | # | Stallone | Nato | Figli a premio | Vincite 2026 | Media |
 |---:|---|---:|---:|---:|---:|
-| 1 | Spooks Gotta Whiz | 2007 | 466 | $4,513,966 | $9,687 |
-| 2 | Gunnatrashya | 2006 | 399 | $2,764,751 | $6,929 |
-| 3 | Inferno Sixty Six | 2012 | 243 | $1,508,045 | $6,206 |
-| 4 | Magnum Chic Dream | 1996 | 281 | $1,211,717 | $4,312 |
-| 5 | SG Frozen Enterprize | 2009 | 264 | $1,199,588 | $4,544 |
-| 6 | Colonels Shining Gun | 2007 | 280 | $1,116,127 | $3,986 |
-| 7 | Shiners Voodoo Dr | 2007 | 239 | $988,122 | $4,134 |
-| 8 | PS Mega Shine Chic | 2013 | 104 | $911,566 | $8,765 |
-| 9 | Spooks Gotta Gun | 2002 | 77 | $779,201 | $10,119 |
-| 10 | Americasnexttopgun | 2016 | 79 | $710,892 | $8,999 |
-| 11 | A Vintage Smoke | 2015 | 108 | $703,404 | $6,513 |
-| 12 | Walla Walla Whiz | 2003 | 168 | $666,067 | $3,965 |
-| 13 | Colonels Smoking Gun | 1993 | 102 | $595,700 | $5,840 |
-| 14 | Pale Face Dunnit | 2007 | 178 | $587,581 | $3,301 |
-| 15 | Gunners Special Nite | 2004 | 195 | $570,347 | $2,925 |
-| 16 | Gunner Dun It Again | 2011 | 70 | $561,621 | $8,023 |
-| 17 | In Like Flinn | 2010 | 96 | $534,337 | $5,566 |
-| 18 | Lil Joe Cash | 2008 | 155 | $413,245 | $2,666 |
-| 19 | Tricked Out Spook | 2010 | 109 | $410,289 | $3,764 |
-| 20 | Spooks Gotta Spark | 2013 | 86 | $324,014 | $3,768 |
+| 1 | [Spooks Gotta Whiz](/it/stalloni/spooks-gotta-whiz) | 2007 | 466 | $4,513,966 | $9,687 |
+| 2 | [Gunnatrashya](/it/stalloni/gunnatrashya) | 2006 | 399 | $2,764,751 | $6,929 |
+| 3 | [Inferno Sixty Six](/it/stalloni/inferno-sixty-six) | 2012 | 243 | $1,508,045 | $6,206 |
+| 4 | [Magnum Chic Dream](/it/stalloni/magnum-chic-dream) | 1996 | 281 | $1,211,717 | $4,312 |
+| 5 | [SG Frozen Enterprize](/it/stalloni/sg-frozen-enterprise) | 2009 | 264 | $1,199,588 | $4,544 |
+| 6 | [Colonels Shining Gun](/it/stalloni/colonels-shining-gun) | 2007 | 280 | $1,116,127 | $3,986 |
+| 7 | [Shiners Voodoo Dr](/it/stalloni/shiners-voodoo-dr) | 2007 | 239 | $988,122 | $4,134 |
+| 8 | [PS Mega Shine Chic](/it/stalloni/ps-mega-shine-chic) | 2013 | 104 | $911,566 | $8,765 |
+| 9 | [Spooks Gotta Gun](/it/stalloni/spooks-gotta-gun) | 2002 | 77 | $779,201 | $10,119 |
+| 10 | [Americasnexttopgun](/it/stalloni/americannexttopgun) | 2016 | 79 | $710,892 | $8,999 |
+| 11 | [A Vintage Smoke](/it/stalloni/a-vintage-smoke) | 2015 | 108 | $703,404 | $6,513 |
+| 12 | [Walla Walla Whiz](/it/stalloni/walla-walla-whiz) | 2003 | 168 | $666,067 | $3,965 |
+| 13 | [Colonels Smoking Gun](/it/stalloni/colonels-smoking-gun) | 1993 | 102 | $595,700 | $5,840 |
+| 14 | [Pale Face Dunnit](/it/stalloni/pale-face-dunnit) | 2007 | 178 | $587,581 | $3,301 |
+| 15 | [Gunners Special Nite](/it/stalloni/gunners-special-nite) | 2004 | 195 | $570,347 | $2,925 |
+| 16 | [Gunner Dun It Again](/it/stalloni/gunner-dun-it-again) | 2011 | 70 | $561,621 | $8,023 |
+| 17 | [In Like Flinn](/it/stalloni/in-like-flinn) | 2010 | 96 | $534,337 | $5,566 |
+| 18 | [Lil Joe Cash](/it/stalloni/lil-joe-cash) | 2008 | 155 | $413,245 | $2,666 |
+| 19 | [Tricked Out Spook](/it/stalloni/tricked-out-spook) | 2010 | 109 | $410,289 | $3,764 |
+| 20 | [Spooks Gotta Spark](/it/stalloni/spooks-gotta-spark) | 2013 | 86 | $324,014 | $3,768 |
 
 ## Breeders: quanto vale un solo cavallo
 
@@ -149,16 +149,16 @@ Le tre classifiche si incrociano sempre sugli stessi nomi. Questi sono i cavalli
 
 | # | Cavallo | Nato | Padre × madre (padre della madre) | Cavaliere | Allevatore | Proprietario | Vincite 2026 |
 |---:|---|---:|---|---|---|---|---:|
-| 1 | Golden Coins | 2020 | Spooks Gotta Gun × Electric Cha Ching (Jacs Electric Spark) | Kole Price | Silver Spurs Equine | Coin Toss LLC | $625,252 |
-| 2 | RM Cowboy Gunnachic | 2023 | Gunnatrashya × Wimpys Little Chic (Wimpys Little Step) | Luca Fappani | Arcese QH USA | Villa di Roma | $369,781 |
-| 3 | Upgrayed | 2023 | Spooks Gotta Whiz × Miss Silver Gun (Colonels Smoking Gun) | Casey Deary | Tamarack Ranch | Jose Fernando Fagundes | $289,618 |
-| 4 | Alpha Viking | 2021 | Gunnatrashya × Rock It With Sass (Wimpys Little Step) | Andrea Fappani | Alpha Quarter Horses | Alpha QH e Vargo QH | $253,718 |
-| 5 | Crush Ann It | 2023 | PS Mega Shine Chic × Whiz Ann Tag (Whiz N Tag Chex) | Duane Latimer | Luke D. Gagnon | Lance Griffin | $201,975 |
-| 6 | Compadre | 2023 | Spooks Gotta Whiz × Chicsdreamofdiamonds (Magnum Chic Dream) | Casey Deary | Amy Medows | Amy Medows | $191,895 |
-| 7 | On Tour | 2023 | Spooks Gotta Whiz × Trashy Dreams (Gunnatrashya) | Luca Fappani | Neiberger Perf. Horses | Neiberger Perf. Horses | $164,087 |
-| 8 | Gunna Stand Up | 2023 | Shiners Voodoo Dr × Gunna Be Expensive (Gunnatrashya) | Andrea Fappani | Jackson o Stephanie Porath | Leslie Weibel | $154,178 |
-| 9 | Spooks Gotta Ice | 2020 | SG Frozen Enterprize × Spooks Gotta Lady (Spooks Gotta Whiz) | Gabriel Borges | Ubere Agropecuaria | Kathy M. Page | $135,844 |
-| 10 | Iced Inferno | 2023 | Inferno Sixty Six × Icing Required (Smart Chic Olena) | Leonardo Kellermann | Toyon Ranch | Leon Hostetler | $134,022 |
+| 1 | [Golden Coins](/it/stalloni/golden-coins) | 2020 | [Spooks Gotta Gun](/it/stalloni/spooks-gotta-gun) × Electric Cha Ching ([Jacs Electric Spark](/it/stalloni/jacs-electric-spark)) | Kole Price | Silver Spurs Equine | Coin Toss LLC | $625,252 |
+| 2 | RM Cowboy Gunnachic | 2023 | [Gunnatrashya](/it/stalloni/gunnatrashya) × [Wimpys Little Chic](/it/fattrici/wimpys-little-chic) ([Wimpys Little Step](/it/stalloni/wimpys-little-step)) | Luca Fappani | Arcese QH USA | Villa di Roma | $369,781 |
+| 3 | Upgrayed | 2023 | [Spooks Gotta Whiz](/it/stalloni/spooks-gotta-whiz) × Miss Silver Gun ([Colonels Smoking Gun](/it/stalloni/colonels-smoking-gun)) | Casey Deary | Tamarack Ranch | Jose Fernando Fagundes | $289,618 |
+| 4 | Alpha Viking | 2021 | [Gunnatrashya](/it/stalloni/gunnatrashya) × Rock It With Sass ([Wimpys Little Step](/it/stalloni/wimpys-little-step)) | Andrea Fappani | Alpha Quarter Horses | Alpha QH e Vargo QH | $253,718 |
+| 5 | Crush Ann It | 2023 | [PS Mega Shine Chic](/it/stalloni/ps-mega-shine-chic) × Whiz Ann Tag (Whiz N Tag Chex) | Duane Latimer | Luke D. Gagnon | Lance Griffin | $201,975 |
+| 6 | Compadre | 2023 | [Spooks Gotta Whiz](/it/stalloni/spooks-gotta-whiz) × Chicsdreamofdiamonds ([Magnum Chic Dream](/it/stalloni/magnum-chic-dream)) | Casey Deary | Amy Medows | Amy Medows | $191,895 |
+| 7 | On Tour | 2023 | [Spooks Gotta Whiz](/it/stalloni/spooks-gotta-whiz) × Trashy Dreams ([Gunnatrashya](/it/stalloni/gunnatrashya)) | Luca Fappani | Neiberger Perf. Horses | Neiberger Perf. Horses | $164,087 |
+| 8 | Gunna Stand Up | 2023 | [Shiners Voodoo Dr](/it/stalloni/shiners-voodoo-dr) × Gunna Be Expensive ([Gunnatrashya](/it/stalloni/gunnatrashya)) | Andrea Fappani | Jackson o Stephanie Porath | Leslie Weibel | $154,178 |
+| 9 | Spooks Gotta Ice | 2020 | [SG Frozen Enterprize](/it/stalloni/sg-frozen-enterprise) × Spooks Gotta Lady ([Spooks Gotta Whiz](/it/stalloni/spooks-gotta-whiz)) | Gabriel Borges | Ubere Agropecuaria | Kathy M. Page | $135,844 |
+| 10 | Iced Inferno | 2023 | [Inferno Sixty Six](/it/stalloni/inferno-sixty-six) × Icing Required ([Smart Chic Olena](/it/stalloni/smart-chic-olena)) | Leonardo Kellermann | Toyon Ranch | Leon Hostetler | $134,022 |
 
 Guardando chi era in sella, un nome torna più degli altri: **Fappani**. Luca Fappani monta RM Cowboy Gunnachic, con cui ha vinto la finale dell'Open Futurity 2026, e On Tour, quarto nella stessa finale. Andrea Fappani monta Alpha Viking, campione dell'Open Derby 2026 con 236, e Gunna Stand Up, terzo al Futurity. Padre e figlio, quattro cavalli su dieci. Casey Deary ne ha due, Upgrayed e Compadre, secondo nella finale del Futurity.
 
