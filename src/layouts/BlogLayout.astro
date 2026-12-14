@@ -1,6 +1,6 @@
 ---
 // Blog layout: keeps the site's header and footer (Layout.astro) and adds the
-// blog's own design system (Archivo variable, warm near-black, gold accent).
+// blog's own design system (Archivo variable, warm paper ground, dark ink, gold accent).
 // All blog styles live here and are scoped under .blog, so they never leak
 // into the rest of the site.
 import Layout from './Layout.astro';
@@ -45,14 +45,17 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
 </Layout>
 
 <style is:global>
+  body:has(.blog) #navbar { background: rgba(26, 20, 8, 0.97); }
   .blog {
-    --b-bg: #120e07;
-    --b-cream: #e8e0d0;
-    --b-muted: rgba(232, 224, 208, 0.55);
-    --b-line: rgba(232, 224, 208, 0.18);
-    --b-hair: rgba(232, 224, 208, 0.10);
-    --b-gold: #e0b05a;
-    --b-on-gold: #231b0c;
+    /* light "paper" ground: long texts and tables read better on it.
+       --b-cream is the ink colour (the name dates from the dark version) */
+    --b-bg: #f4efe6;
+    --b-cream: #1c170f;
+    --b-muted: rgba(28, 23, 15, 0.62);
+    --b-line: rgba(28, 23, 15, 0.16);
+    --b-hair: rgba(28, 23, 15, 0.09);
+    --b-gold: #a2701c;
+    --b-on-gold: #fff;
     --b-col: 680px;
     --b-wide: 840px;
     --b-max: 1320px;
@@ -65,19 +68,8 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
     font-family: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
     font-stretch: 100%;
     font-weight: 400;
-    padding: 180px 0 112px;
+    padding: 220px 0 112px;
     overflow-x: clip;
-  }
-  /* Grain: cream fractal noise at 9%, screen blend */
-  .blog::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.09;
-    mix-blend-mode: screen;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.91 0 0 0 0 0.88 0 0 0 0 0.82 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .blog *, .blog *::before, .blog *::after { font-style: normal; }
   .blog a { color: inherit; }
@@ -384,12 +376,10 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
   }
   .b-table th,
   .b-table td {
-    padding: 10px 14px 10px 0;
+    padding: 10px 12px;
     text-align: left;
     vertical-align: baseline;
   }
-  .b-table th:last-child,
-  .b-table td:last-child { padding-right: 0; }
   .b-table [align="right"],
   .b-table [style*="right"] { text-align: right; white-space: nowrap; }
   .b-table th {
@@ -400,11 +390,13 @@ const locale = Astro.url.pathname.startsWith('/en') ? 'en_US' : 'it_IT';
     text-transform: uppercase;
     color: var(--b-muted);
   }
-  .b-table td { border-top: 1px solid var(--b-line); }
+  .b-table th { border-bottom: 1px solid var(--b-line); }
+  /* alternating rows, as in the leaderboard */
+  .b-table tbody tr:nth-child(odd) td { background: rgba(28, 23, 15, 0.035); }
   .b-table td:first-child { color: var(--b-gold); font-weight: 600; }
 
   @media (max-width: 720px) {
-    .blog { padding: 130px 0 80px; }
+    .blog { padding: 190px 0 80px; }
     .b-prose .parents { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 8px; }
     .parents-x { font-size: 44px; }
     .parent-year { font-size: 24px; }
