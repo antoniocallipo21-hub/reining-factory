@@ -20,6 +20,12 @@ const langPrefix = '/' + lang;
 const featuredStallions = (await getCollection('stalloni', ({ data }) => {
   return data.isFeatured === true;
 })).slice(0, 4);
+
+const blogLocale = isEn ? 'en-US' : 'it-IT';
+const latestPosts = (await getCollection('blog', (p) => p.data.lang === lang && (import.meta.env.DEV || !p.data.draft)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+const fmtDate = (d: Date) => d.toLocaleDateString(blogLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout
@@ -153,6 +159,30 @@ const featuredStallions = (await getCollection('stalloni', ({ data }) => {
     </div>
   </section>
 
+  <!-- BLOG -->
+  {latestPosts.length > 0 && (
+    <section class="blog-section">
+      <div class="stalloni-header">
+        <div>
+          <p class="section-label reveal">{t('home.blog.label')}</p>
+          <h2 class="section-title reveal">{t('home.blog.title')} <em>{t('home.blog.title_em')}</em></h2>
+        </div>
+        <a href={langPrefix + "/blog"} class="btn-ghost reveal" style="color:var(--gold);">{t('blog.back')}</a>
+      </div>
+      <div class="blog-grid">
+        {latestPosts.map((p, i) => (
+          <a href={`${langPrefix}/blog/${p.data.slug}`} class={`blog-card reveal d${i + 1}`}>
+            <div class="blog-photo"><img src={p.data.cover} alt={p.data.coverAlt ?? ''} loading="lazy" /></div>
+            {p.data.tags[0] && <span class="blog-tag">{p.data.tags[0]}</span>}
+            <h3 class="blog-title">{p.data.title}</h3>
+            <p class="blog-sub">{p.data.subtitle}</p>
+            <time class="blog-date" datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
   <!-- CALENDARIO DINAMICO -->
   <section class="calendario-section">
     <p class="section-label reveal">{t('home.events.label')}</p>
@@ -263,7 +293,17 @@ const featuredStallions = (await getCollection('stalloni', ({ data }) => {
   .s-tag { display:inline-block; margin-top:0.7rem; padding:0.18rem 0.55rem; background:rgba(201,150,58,0.08); border:1px solid rgba(201,150,58,0.2); font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); }
 
   /* CALENDARIO */
-  .calendario-section { background:var(--bg2); padding:7rem 4rem; }
+  .blog-section { background:var(--bg2); padding:7rem 4rem; }
+  .blog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 2rem; }
+  .blog-card { display:flex; flex-direction:column; color:var(--cream); text-decoration:none; }
+  .blog-photo { aspect-ratio:3/2; overflow:hidden; border-radius:14px; background:var(--card); }
+  .blog-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.8s cubic-bezier(0.2,0.7,0.2,1); }
+  .blog-tag { margin-top:1.1rem; font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); }
+  .blog-title { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; line-height:1.2; margin:0.45rem 0 0.6rem; transition:color 0.3s; }
+  .blog-sub { font-size:0.92rem; line-height:1.55; color:rgba(245,240,232,0.55); }
+  .blog-date { margin-top:0.9rem; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,240,232,0.4); }
+  @media (hover:hover) { .blog-card:hover .blog-photo img { transform:scale(1.04); } .blog-card:hover .blog-title { color:var(--gold); } }
+  .calendario-section { background:var(--bg2); padding:7rem 4rem; border-top:1px solid var(--border); }
   .eventi-list { margin-top:2.5rem; border:1px solid var(--border); }
   .evento-row { display:grid; grid-template-columns:90px 1fr auto; align-items:center; padding:1.4rem 2rem; border-bottom:1px solid rgba(201,150,58,0.08); transition:background 0.3s; gap:2rem; }
   .evento-row:last-child { border-bottom:none; }
@@ -307,6 +347,8 @@ const featuredStallions = (await getCollection('stalloni', ({ data }) => {
     .stalloni-grid { grid-template-columns:repeat(2,1fr); }
     .stalloni-header { flex-direction:column; align-items:flex-start; gap:1rem; }
     .calendario-section { padding:5rem 2rem; }
+    .blog-section { padding:5rem 2rem; }
+    .blog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .stats-bar { padding:1.2rem 2rem; }
     .chisiamo-section { padding:5rem 2rem; }
   }
@@ -326,6 +368,8 @@ const featuredStallions = (await getCollection('stalloni', ({ data }) => {
     .stalloni-grid { grid-template-columns:1fr; }
     .stalloni-header { flex-direction:column; align-items:flex-start; gap:1rem; }
     .calendario-section { padding:4rem 1.5rem; }
+    .blog-section { padding:4rem 1.5rem; }
+    .blog-grid { grid-template-columns:1fr; }
     .evento-row { grid-template-columns:70px 1fr; padding:1.2rem 1rem; }
     .ev-badge { display:none; }
     .stats-bar { display:grid; grid-template-columns:1fr 1fr; padding:1.5rem; gap:1.5rem; }

@@ -109,6 +109,9 @@ export const ui = {
     'home.featured.all': 'Vedi tutti',
     'home.featured.empty': 'Seleziona gli stalloni da mostrare impostando "isFeatured: true" nei file .md',
 
+    'home.blog.label': 'Dal blog',
+    'home.blog.title': 'Ultimi',
+    'home.blog.title_em': 'articoli',
     'home.events.label': 'Prossimi appuntamenti',
     'home.events.title': 'Calendario',
     'home.events.title_em': 'eventi',
@@ -359,6 +362,9 @@ export const ui = {
     'home.featured.all': 'See all',
     'home.featured.empty': 'Select stallions to show by setting "isFeatured: true" in .md files',
 
+    'home.blog.label': 'From the blog',
+    'home.blog.title': 'Latest',
+    'home.blog.title_em': 'stories',
     'home.events.label': 'Upcoming events',
     'home.events.title': 'Event',
     'home.events.title_em': 'calendar',

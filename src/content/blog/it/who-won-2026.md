@@ -4,10 +4,10 @@ subtitle: "Stalloni, allevatori e proprietari: il 2026 del reining letto attrave
 date: 2026-12-17
 lang: it
 slug: who-won-2026
-cover: /blog/who-won-2026/cover.png
-ogImage: /blog/who-won-2026/cover.png
-coverAlt: "Who won 2026? Sires, breeders, owners"
-coverCredit: "Grafica Reining Factory · Dati QData"
+cover: /blog/who-won-2026/spooks-gotta-whiz.jpg
+ogImage: /blog/who-won-2026/og.jpg
+coverAlt: "Spooks Gotta Whiz"
+coverCredit: "Spooks Gotta Whiz · sire n. 1 del 2026"
 tags: ["Season review", "Bloodlines", "Classifiche"]
 relatedHorses:
   - stalloni/spooks-gotta-whiz
@@ -28,7 +28,8 @@ relatedHorses:
 highlights:
   - { value: "$4.51M", label: "Spooks Gotta Whiz · sire No. 1" }
   - { value: "$1.32M", label: "Silver Spurs Equine · breeder No. 1" }
-  - { value: "$625K", label: "Golden Coins · top earner" }
+  - { value: "$625K", label: "Coin Toss LLC · owner No. 1" }
+  - { value: "$625K", label: "Golden Coins · money earner No. 1" }
 dataNote: "Dati QData Leaderboard (Reining 2026) aggiornati al 7 dicembre 2026, definitivi dal 15 marzo 2027. Sires e money-earners comprendono i Paint; owners e breeders solo i Quarter Horse AQHA. Cavalieri e risultati di Futurity e Derby: ReiningStats."
 sources:
   - label: "QData Leaderboard — Reining 2026 (qstallions.com)"
@@ -46,6 +47,11 @@ Una nota per leggere le tabelle: nei sires e nei singoli cavalli QData conta anc
 ## Sires: Spooks Gotta Whiz, e poi tutti gli altri
 
 **Spooks Gotta Whiz** chiude il 2026 con **4.513.966 dollari** vinti dai suoi figli: 466 cavalli a premio, quasi diecimila dollari di media. Il secondo, **Gunnatrashya**, si ferma a 2.764.751. La distanza è del 63%, ed è il dato che dice di più sulla stagione: oggi nel reining c'è un padre dominante e un gruppo che lo insegue.
+
+<figure style="--ar: 1600/1088">
+<img src="/blog/who-won-2026/gunnatrashya.jpg" alt="Gunnatrashya" width="1600" height="1088" loading="lazy" />
+<figcaption><span>Gunnatrashya · n. 2 tra i sires 2026</span></figcaption>
+</figure>
 
 Quasi metà del totale di Spooks Gotta Whiz, 2.047.262 dollari, arriva dai tre anni: 106 cavalli nell'anno dei Futurity. Gunnatrashya segue lo stesso schema: 998.005 dollari dai tre anni, più di un terzo del totale. Sono le annate giovani a spostare i numeri.
 
@@ -77,6 +83,11 @@ Due cose da notare più in basso. **Magnum Chic Dream**, nato nel 1996, è ancor
 ## Breeders: quanto vale un solo cavallo
 
 **Silver Spurs Equine**, in Oklahoma, è il primo allevatore del 2026: 115 cavalli a premio e **1.324.338 dollari**. Quasi metà di quella cifra porta un solo nome, Golden Coins, il cavallo che ha vinto di più nell'anno.
+
+<figure style="--ar: 1600/1203">
+<img src="/blog/who-won-2026/golden-coins.jpg" alt="Golden Coins in uno sliding stop al NRHA" width="1600" height="1203" loading="lazy" />
+<figcaption><span>Golden Coins · allevato da Silver Spurs Equine</span><span>Foto: Waltenberry</span></figcaption>
+</figure>
 
 Il vero tema dei breeders però è la media. **Arcese Quarter Horses USA** è quarto per totale ma, tra i primi cinque, è quello che vince di più per cavallo: 20.156 dollari. Anche qui pesa un singolo soggetto: RM Cowboy Gunnachic, secondo money-earner dell'anno, vale da solo il 56% delle vincite dell'allevamento. Più in basso, **Luke D. Gagnon** ha la media più alta della top 20, 52.437 dollari, con appena quattro cavalli: uno è Crush Ann It, che da solo fa il 96% del totale.
 
@@ -152,6 +163,11 @@ Le tre classifiche si incrociano sempre sugli stessi nomi. Questi sono i cavalli
 Guardando chi era in sella, un nome torna più degli altri: **Fappani**. Luca Fappani monta RM Cowboy Gunnachic, con cui ha vinto la finale dell'Open Futurity 2026, e On Tour, quarto nella stessa finale. Andrea Fappani monta Alpha Viking, campione dell'Open Derby 2026 con 236, e Gunna Stand Up, terzo al Futurity. Padre e figlio, quattro cavalli su dieci. Casey Deary ne ha due, Upgrayed e Compadre, secondo nella finale del Futurity.
 
 Sette dei primi dieci sono nati nel 2023: è la classe dei Futurity di quest'anno, ed è lì che si concentrano i premi più alti. E Spooks Gotta Whiz compare tre volte come padre e una come padre della madre.
+
+<figure style="--ar: 1600/1280">
+<img src="/blog/who-won-2026/spooks-gotta-whiz-show.jpg" alt="Spooks Gotta Whiz in gara" width="1600" height="1280" loading="lazy" />
+<figcaption><span>Spooks Gotta Whiz · padre di tre dei dieci cavalli più vincenti</span><span>Foto: Waltenberry</span></figcaption>
+</figure>
 
 Un dettaglio per chi ha letto [il nostro articolo su Magnum Chic Dream × Gunna Be Custom](/it/blog/one-cross-multiple-champions): undicesimo, con 129.539 dollari, c'è Sweet Baybe James, figlio di Spooks Gotta Whiz e di **Custom Made Dunit**, la madre di Gunna Be Custom. La stessa linea materna continua a produrre cavalli che vincono.
 

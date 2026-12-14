@@ -4,10 +4,10 @@ subtitle: "Sires, breeders and owners: reining's 2026 told through the earnings"
 date: 2026-12-17
 lang: en
 slug: who-won-2026
-cover: /blog/who-won-2026/cover.png
-ogImage: /blog/who-won-2026/cover.png
-coverAlt: "Who won 2026? Sires, breeders, owners"
-coverCredit: "Grafica Reining Factory · Dati QData"
+cover: /blog/who-won-2026/spooks-gotta-whiz.jpg
+ogImage: /blog/who-won-2026/og.jpg
+coverAlt: "Spooks Gotta Whiz"
+coverCredit: "Spooks Gotta Whiz · No. 1 sire of 2026"
 tags: ["Season review", "Bloodlines", "Leaderboards"]
 relatedHorses:
   - stalloni/spooks-gotta-whiz
@@ -28,7 +28,8 @@ relatedHorses:
 highlights:
   - { value: "$4.51M", label: "Spooks Gotta Whiz · sire No. 1" }
   - { value: "$1.32M", label: "Silver Spurs Equine · breeder No. 1" }
-  - { value: "$625K", label: "Golden Coins · top earner" }
+  - { value: "$625K", label: "Coin Toss LLC · owner No. 1" }
+  - { value: "$625K", label: "Golden Coins · money earner No. 1" }
 dataNote: "QData Leaderboard data (Reining 2026) updated through December 7, 2026, final as of March 15, 2027. Sire and money-earner lists include Paint Horses; owners and breeders are AQHA Quarter Horses only. Riders and Futurity and Derby results: ReiningStats."
 sources:
   - label: "QData Leaderboard — Reining 2026 (qstallions.com)"
@@ -46,6 +47,11 @@ One note before the tables: QData's sire and money-earner lists include Paint Ho
 ## Sires: Spooks Gotta Whiz, then everyone else
 
 **Spooks Gotta Whiz** closes 2026 with **$4,513,966** earned by his offspring: 466 money-earners and close to $10,000 each on average. No. 2, **Gunnatrashya**, stops at $2,764,751. That 63% gap is the clearest read on the season: right now reining has one dominant sire and a pack chasing him.
+
+<figure style="--ar: 1600/1088">
+<img src="/blog/who-won-2026/gunnatrashya.jpg" alt="Gunnatrashya" width="1600" height="1088" loading="lazy" />
+<figcaption><span>Gunnatrashya · No. 2 sire of 2026</span></figcaption>
+</figure>
 
 Nearly half of Spooks Gotta Whiz's total, $2,047,262, came from 3-year-olds: 106 horses in their Futurity year. Gunnatrashya follows the same pattern: $998,005 from 3-year-olds, more than a third of his total. The young crops move the numbers.
 
@@ -77,6 +83,11 @@ Two things further down. **Magnum Chic Dream**, foaled in 1996, is still fourth 
 ## Breeders: what one horse is worth
 
 **Silver Spurs Equine** of Oklahoma is 2026's leading breeder: 115 money-earners and **$1,324,338**. Almost half of that carries one name, Golden Coins, the year's top earner.
+
+<figure style="--ar: 1600/1203">
+<img src="/blog/who-won-2026/golden-coins.jpg" alt="Golden Coins in a sliding stop at the NRHA" width="1600" height="1203" loading="lazy" />
+<figcaption><span>Golden Coins · bred by Silver Spurs Equine</span><span>Photo: Waltenberry</span></figcaption>
+</figure>
 
 The real story among breeders is the average. **Arcese Quarter Horses USA** ranks fourth on total but earns the most per horse of the top five: $20,156. One horse matters here too: RM Cowboy Gunnachic, the year's No. 2 money-earner, accounts for 56% of the program's earnings. Further down, **Luke D. Gagnon** has the best average in the top 20, $52,437, from just four horses; one of them, Crush Ann It, makes up 96% of the total.
 
@@ -152,6 +163,11 @@ The three lists keep crossing on the same names. These are 2026's top-earning ho
 Look at who was riding and one name keeps coming back: **Fappani**. Luca Fappani rode RM Cowboy Gunnachic to the 2026 Open Futurity title and On Tour to fourth in the same final. Andrea Fappani rode Alpha Viking to the 2026 Open Derby championship with a 236, and Gunna Stand Up to third at the Futurity. Father and son, four of the top ten horses. Casey Deary has two, Upgrayed and Compadre, the Futurity reserve.
 
 Seven of the top ten were foaled in 2023: this year's Futurity crop, where the biggest purses are. And Spooks Gotta Whiz shows up three times as sire and once as dam's sire.
+
+<figure style="--ar: 1600/1280">
+<img src="/blog/who-won-2026/spooks-gotta-whiz-show.jpg" alt="Spooks Gotta Whiz in the show pen" width="1600" height="1280" loading="lazy" />
+<figcaption><span>Spooks Gotta Whiz · sire of three of the ten top earners</span><span>Photo: Waltenberry</span></figcaption>
+</figure>
 
 One detail for readers of [our piece on Magnum Chic Dream × Gunna Be Custom](/en/blog/one-cross-multiple-champions): No. 11, with $129,539, is Sweet Baybe James, by Spooks Gotta Whiz out of **Custom Made Dunit**, the dam of Gunna Be Custom. The same female line keeps producing horses that win.
 
