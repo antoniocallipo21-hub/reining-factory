@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 
 export async function getStaticPaths() {
@@ -85,16 +86,7 @@ function pedLink(name, allSt) {
 >
 
 <!-- HERO -->
-<section class="db-hero">
-  <div class="db-hero-bg"></div>
-  <div class="db-hero-content">
-    <p class="db-eyebrow">{t('stalloni.db')}</p>
-    <h1 class="db-title">
-      <span>{t('stalloni.hero_title')} <em>{t('stalloni.hero_title_em')}</em></span>
-    </h1>
-    <p class="db-subtitle">{t('stalloni.hero_sub')}</p>
-  </div>
-</section>
+<PageHero image="/immagini/stalloni-hero.webp">{t('nav.stalloni')}</PageHero>
 
 <!-- FILTRI -->
 <div class="db-filters-wrap" id="filtersWrap">
@@ -503,14 +495,6 @@ function pedLink(name, allSt) {
     --db-gold: #C8973A; --db-gold-lt: #E8C068; --db-dark: #0D0B04; --db-dark2: #1A1610; 
     --db-dark3: #221A0A; --db-warm-gray: #9A9188; --db-border: rgba(200,151,58,0.18); --db-cream: #F5F0E8;
   }
-  .db-hero { position: relative; min-height: 60vh; display: flex; align-items: flex-start; overflow: hidden; }
-  .db-hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,11,4,0.88) 40%, rgba(107,76,42,0.35) 100%), url('/immagini/stalloni-hero.webp') center/cover no-repeat; }
-  .db-hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(200,151,58,0.07) 0%, transparent 70%); }
-  .db-hero-content { position: relative; z-index: 2; padding: 150px 4rem 3rem; max-width: 900px; }
-  .db-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--db-gold); margin-bottom: 1.5rem; }
-  .db-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 0.95; color: var(--db-cream); margin-bottom: 1.2rem; }
-  .db-title em { font-style: italic; color: var(--db-gold); display: block; }
-  .db-subtitle { font-size: 1.1rem; font-weight: 300; color: rgba(245,240,232,0.7); max-width: 600px; line-height: 1.75; }
 
   .db-filters-wrap { position: relative; z-index: 10; margin: 2rem 2rem 0; border-radius: 8px; background: rgba(26,22,10,0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--db-border); box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,151,58,0.06); overflow: hidden; }
   .db-mobile-filter-toggle { display: none; }
@@ -600,15 +584,13 @@ function pedLink(name, allSt) {
   .db-grid.view-list .db-stat-value { font-size: 0.85rem; }
 
   @media (max-width: 1280px) { .db-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 1024px) { .db-hero-content { padding: 150px 2rem 2.5rem; } .db-filters-wrap { margin: 2rem 1rem 0; } .db-grid-wrap { padding: 2.5rem 1rem 5rem; } }
+  @media (max-width: 1024px) { .db-filters-wrap { margin: 2rem 1rem 0; } .db-grid-wrap { padding: 2.5rem 1rem 5rem; } }
    @media (max-width: 768px) {
     .db-mobile-filter-toggle { display: flex; width: 100%; padding: 1.2rem 1.5rem; background: transparent; border: none; color: rgba(245,240,232,0.9); font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(245,240,232,0.05); }
     .db-mobile-arrow { width: 20px; height: 20px; transition: transform 0.3s ease; color: var(--gold); }
     .db-mobile-filter-toggle.open .db-mobile-arrow { transform: rotate(180deg); }
     .db-filters-content { display: none; }
     .db-filters-content.open { display: block; }
-    .db-hero { min-height: 60vh; } 
-    .db-hero-content { padding: 140px 1.5rem 1rem; }
     .db-filters { gap: 0.8rem; padding: 1rem 1.2rem; } 
     .db-filters-wrap { margin: 0 0.75rem 0; }
     .db-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; } 

@@ -6,6 +6,7 @@ lang: en
 slug: one-cross-multiple-champions
 cover: /blog/one-cross-multiple-champions/custom-dreams.jpg
 ogImage: /blog/one-cross-multiple-champions/og.jpg
+coverPosition: "45% 45%"
 coverAlt: "Custom Dreams in a sliding stop at the 100X Reining Classic"
 coverCredit: "Custom Dreams, 100X Reining Classic · Photo: Jen Kasper Media"
 tags: ["Bloodlines", "Breeding", "Magnum Chic Dream"]

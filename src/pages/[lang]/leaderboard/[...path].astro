@@ -3,6 +3,7 @@
 // Data: src/data/leaderboard.json, refreshed with `node scripts/update-leaderboard.mjs`.
 // URLs: /it/leaderboard (current year, sires) and /it/leaderboard/<2026|…|all-time>/<list>
 import BlogLayout from '../../../layouts/BlogLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
 import { LISTS, PERIODS, CURRENT, NAMES, periodSlug, periodLabel, rowsFor, horseIndex, usd, texts, lb, type ListId, type Lang } from '../../../lib/leaderboard';
 
 export function getStaticPaths() {
@@ -42,10 +43,9 @@ const description = T.isEn
 ---
 
 <BlogLayout title={title} description={description}>
-  <header class="b-wrap lb-top">
-    <h1 class="b-display">Leaderboard</h1>
-    <p>{T.intro}</p>
-  </header>
+  <PageHero image="/immagini/2.jpg" position="60% 40%">Leaderboard</PageHero>
+
+  <p class="b-wrap lb-intro">{T.intro}</p>
 
   <div class="b-wrap lb">
     <aside class="lb-side">
@@ -127,9 +127,7 @@ const description = T.isEn
 </BlogLayout>
 
 <style>
-  .lb-top { margin-bottom: 48px; }
-  .lb-top h1 { font-size: clamp(56px, 7vw, 96px); }
-  .lb-top p { margin: 14px 0 0; color: var(--b-muted); }
+  .lb-intro { margin-top: 0; margin-bottom: 48px; font-size: clamp(17px, 0.4vw + 13px, 19px); color: var(--b-muted); }
 
   /* the navbar is 141px tall once the page scrolls */
   .lb { --nav: 141px; --bar: 96px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -172,7 +170,7 @@ const description = T.isEn
   }
   @media (max-width: 900px) {
     .lb { grid-template-columns: 1fr; gap: 0; --side: 84px; --bar: 72px; }
-    .lb-top { margin-bottom: 24px; }
+    .lb-intro { margin-bottom: 24px; }
     .lb-side { top: var(--nav); z-index: 3; height: var(--side); align-content: center; gap: 6px; margin: 0 calc(-1 * var(--b-pad)); padding: 0 var(--b-pad); background: var(--b-bg); box-shadow: inset 0 -1px 0 var(--b-line); }
     .lb-lists, .lb-years { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
     .lb-lists::-webkit-scrollbar, .lb-years::-webkit-scrollbar { display: none; }

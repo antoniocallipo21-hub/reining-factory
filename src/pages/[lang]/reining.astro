@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 
 export async function getStaticPaths() {
@@ -25,15 +26,6 @@ const isEn = lang === 'en';
   /* Offset per navbar fissa + subnav */
   .reining-page-root [id] { scroll-margin-top: 260px; }
 
-  /* PAGE HERO (Allineata a db-hero) */
-  .reining-page-root .page-hero { position: relative; min-height: 60vh; display: flex; align-items: flex-start; overflow: hidden; background-color: var(--dark); }
-  .reining-page-root .page-hero-bg { position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, rgba(13,11,4,0.88) 40%, rgba(107,76,42,0.35) 100%), url('/immagini/reining-hero.jpg') center/cover no-repeat; }
-  .reining-page-root .page-hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(200,151,58,0.07) 0%, transparent 70%); }
-  .reining-page-root .page-hero-content { position: relative; z-index: 2; padding: 150px 4rem 3rem; max-width: 900px; }
-  .reining-page-root .page-hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
-  .reining-page-root .page-hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 0.95; color: var(--cream); margin-bottom: 1.2rem; }
-  .reining-page-root .page-hero-title em { font-style: italic; color: var(--gold); display: block; }
-  .reining-page-root .page-hero-subtitle { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 300; color: rgba(245,240,232,0.7); max-width: 600px; line-height: 1.75; }
 
   /* STICKY SUBNAV */
   .reining-page-root .subnav {
@@ -257,14 +249,11 @@ const isEn = lang === 'en';
 
   /* RESPONSIVE */
   @media(max-width:1024px){
-    .reining-page-root .page-hero-content { padding: 150px 2rem 2.5rem; }
     .reining-page-root .subnav{margin:0.8rem 2rem 0;}
     .reining-page-root .content-wrap{padding:4rem 2rem;}
     .reining-page-root .cards-3{grid-template-columns:1fr 1fr;}
   }
   @media(max-width:768px){
-    .reining-page-root .page-hero { min-height: 60vh; }
-    .reining-page-root .page-hero-content { padding: 140px 1.5rem 1rem; }
     .reining-page-root .subnav{margin: 0.6rem 1rem 0; top: 125px; padding: 1.5rem 1.5rem; gap: 2.8rem; justify-content: flex-start;}
     .reining-page-root .content-wrap{padding:3rem 1.5rem;}
     .reining-page-root .cards-2,
@@ -282,20 +271,7 @@ const isEn = lang === 'en';
   <div class="reining-page-root">
     
     <!-- PAGE HERO -->
-    <section class="page-hero">
-      <div class="page-hero-bg"></div>
-      <div class="page-hero-content">
-        <p class="page-hero-eyebrow">{isEn ? "The Discipline" : "La disciplina"}</p>
-        <h1 class="page-hero-title">
-          <span>{isEn ? "Complete" : "Guida"} <em>{isEn ? "Guide" : "Completa"}</em></span>
-        </h1>
-        <p class="page-hero-subtitle">
-          {isEn
-            ? "The complete guide to the discipline: origins, maneuvers, categories, scoring and rules. Everything you need to know about reining."
-            : "La guida completa alla disciplina: origini, manovre, categorie, punteggio e regolamento. Tutto quello che devi sapere sul reining."}
-        </p>
-      </div>
-    </section>
+    <PageHero image="/immagini/reining-hero.jpg">{isEn ? 'Reining' : 'Il Reining'}</PageHero>
 
     <!-- STICKY SUBNAV -->
     <nav class="subnav" id="subnav">

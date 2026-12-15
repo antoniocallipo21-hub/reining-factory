@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 
 export async function getStaticPaths() {
@@ -19,47 +20,6 @@ const langPrefix = '/' + lang;
   
   <style>
     /* HERO */
-    .page-hero {
-      min-height: 60vh;
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      overflow: hidden;
-      background: linear-gradient(to bottom, rgba(26,20,8,0.5) 0%, rgba(26,20,8,0.95) 100%), url('/immagini/contatti-hero.jpg') center/cover no-repeat;
-    }
-    .page-hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 150px 4rem 3rem 4rem;
-      max-width: 900px;
-    }
-    .page-hero-eyebrow {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-    .page-hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      font-weight: 900;
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-    .page-hero-title em {
-      font-style: italic;
-      color: var(--gold);
-    }
-    .page-hero-subtitle {
-      font-size: 1.1rem;
-      font-weight: 300;
-      color: rgba(245,240,232,0.7);
-      max-width: 500px;
-      line-height: 1.75;
-      font-family: inherit;
-    }
 
     /* CONTENT */
     .content-wrap {
@@ -322,25 +282,16 @@ const langPrefix = '/' + lang;
 
     /* RESPONSIVE */
     @media(max-width:1024px) {
-      .page-hero-content { padding: 150px 2rem 3rem 2rem; }
       .content-wrap { padding: 4rem 2rem; }
     }
     @media (max-width: 768px) {
-      .page-hero-content { padding: 140px 1.5rem 1rem; }
-      .page-hero-subtitle { font-size: 0.95rem; }
       .content-wrap { padding: 2.5rem 1.5rem; }
       .contatti-grid { grid-template-columns: 1fr; gap: 3rem; }
     }
   </style>
 
   <!-- HERO -->
-  <div class="page-hero">
-    <div class="page-hero-content">
-      <p class="page-hero-eyebrow">{t('contact.hero_eyebrow')}</p>
-      <h1 class="page-hero-title"><em>{t('contact.hero_title')}</em></h1>
-      <p class="page-hero-subtitle">{t('contact.hero_sub')}</p>
-    </div>
-  </div>
+  <PageHero image="/immagini/contatti-hero.jpg">{lang === 'en' ? 'Contact' : 'Contatti'}</PageHero>
 
   <!-- CONTENT -->
   <div class="content-wrap">

@@ -6,6 +6,7 @@ lang: en
 slug: who-won-2026
 cover: /blog/who-won-2026/spooks-gotta-whiz.jpg
 ogImage: /blog/who-won-2026/og.jpg
+coverPosition: "70% 40%"
 coverAlt: "Spooks Gotta Whiz"
 coverCredit: "Spooks Gotta Whiz · No. 1 sire of 2026"
 tags: ["Season review", "Bloodlines", "Leaderboards"]

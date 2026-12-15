@@ -1,5 +1,6 @@
 ---
 import BlogLayout from '../../../layouts/BlogLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
@@ -21,9 +22,7 @@ const minLabel = lang === 'en' ? 'min read' : 'min di lettura';
 ---
 
 <BlogLayout title={t('blog.title')} description={t('blog.intro')} ogImage={posts[0]?.data.ogImage ?? posts[0]?.data.cover}>
-  <header class="b-wrap bi-head">
-    <h1 class="b-display bi-title">{t('blog.title')}</h1>
-  </header>
+  <PageHero image="/stalloni/maytheforcebewhizyou/gallery12.jpg" position="62% 12%">{t('blog.title')}</PageHero>
 
   {posts.length === 0 && <p class="b-wrap b-label">{t('blog.empty')}</p>}
 
@@ -49,8 +48,6 @@ const minLabel = lang === 'en' ? 'min read' : 'min di lettura';
 </BlogLayout>
 
 <style>
-  .bi-head { padding-bottom: 24px; border-bottom: 1px solid var(--b-line); }
-  .bi-title { font-size: clamp(56px, 8vw, 112px); margin-left: -0.03em; line-height: 0.85; }
 
   /* news grid: several stories visible at once, all the same weight */
   .bi-grid {

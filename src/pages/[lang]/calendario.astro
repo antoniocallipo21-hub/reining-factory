@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 import eventiData from '../../data/calendario.json';
 
@@ -79,14 +80,6 @@ eventiList.forEach(r => {
   
   <style>
     /* HERO */
-    .hero { min-height: 60vh; position: relative; display: flex; align-items: flex-start; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,20,8,0.88) 40%, rgba(107,76,42,0.35) 100%), url('/immagini/calendario-hero.jpg') center/cover no-repeat; }
-    .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(201,150,58,0.07) 0%, transparent 70%); }
-    .hero-content { position: relative; z-index: 2; padding: 150px 4rem 3rem; max-width: 900px; }
-    .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
-    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.95; font-weight: 900; margin-bottom: 1.2rem; }
-    .hero-title em { font-style: italic; color: var(--gold); display: block; }
-    .hero-subtitle { font-size: 1.1rem; font-weight: 300; color: rgba(245,240,232,0.7); max-width: 600px; line-height: 1.75; }
    
     /* CONTENT */
     .content-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 4rem; }
@@ -132,12 +125,9 @@ eventiList.forEach(r => {
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media(max-width:1024px) {
-      .hero-content { padding: 150px 2rem 0 2rem; }
       .content-wrap { padding: 4rem 2rem; }
     }
     @media (max-width: 768px) {
-      .hero-content { padding: 140px 1.5rem 1rem; }
-      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
       .content-wrap { padding: 2rem 1.5rem; }
       .tabs-wrap { top: 60px; }
       .ev-title-row { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
@@ -146,14 +136,7 @@ eventiList.forEach(r => {
   </style>
 
   <!-- HERO -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">{t('cal.hero_eyebrow')}</p>
-      <h1 class="hero-title">{t('cal.hero_title')} <em>{t('cal.hero_title_em')}</em></h1>
-      <p class="hero-subtitle">{t('cal.hero_sub')}</p>
-    </div>
-  </div>
+  <PageHero image="/immagini/calendario-hero.jpg">{lang === 'en' ? 'Calendar' : 'Calendario'}</PageHero>
 
   <!-- CONTENT -->
   <div class="content-wrap">

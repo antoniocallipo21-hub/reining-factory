@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 import { getCollection } from 'astro:content';
 
@@ -51,20 +52,7 @@ function getBadges(tags, customBadge) {
 >
 
   <!-- HERO -->
-  <section class="db-hero">
-    <div class="db-hero-bg"></div>
-    <div class="db-hero-content">
-      <p class="db-eyebrow">{t('fattrici.db')}</p>
-      <h1 class="db-title">
-        <span>{isEn ? "Leading" : "Le Grandi"} <em>{isEn ? "Mares" : "Fattrici"}</em></span>
-      </h1>
-      <p class="db-subtitle">
-        {isEn 
-          ? "A tribute to the mares that defined reining history through their achievements and their legendary offspring." 
-          : "Un tributo alle fattrici che hanno definito la storia del reining attraverso i loro successi e la loro leggendaria prole."}
-      </p>
-    </div>
-  </section>
+  <PageHero image="/immagini/fattrici-hero.jpg">{t('nav.fattrici')}</PageHero>
 
   <div class="db-results-bar" style="max-width: 1400px; margin: 2rem auto 0;">
     <span class="db-results-count">{allFattrici.length} {isEn ? "Mares" : "Fattrici"}</span>
@@ -217,37 +205,6 @@ function getBadges(tags, customBadge) {
   }
 
   /* HERO (Copia esatta Stalloni) */
-  .db-hero { 
-    position: relative; 
-    min-height: 60vh; 
-    display: flex; 
-    align-items: flex-start; 
-    overflow: hidden; 
-    background: #0d0b04; /* Fallback solido */
-    z-index: 10;
-  }
-  .db-hero-bg { 
-    position: absolute; 
-    inset: 0; 
-    z-index: 1;
-    background: linear-gradient(135deg, rgba(13,11,4,0.88) 40%, rgba(107,76,42,0.35) 100%), url('/immagini/fattrici-hero.jpg') center/cover no-repeat; 
-  }
-  .db-hero-bg::after { 
-    content: ''; 
-    position: absolute; 
-    inset: 0; 
-    background: radial-gradient(ellipse at 70% 50%, rgba(200,151,58,0.07) 0%, transparent 70%); 
-  }
-  .db-hero-content { 
-    position: relative; 
-    z-index: 5; 
-    padding: 150px 4rem 3rem; 
-    max-width: 900px; 
-  }
-  .db-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--db-gold); margin-bottom: 1.5rem; }
-  .db-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 0.95; color: var(--db-cream); margin-bottom: 1.2rem; }
-  .db-title em { font-style: italic; color: var(--db-gold); display: block; }
-  .db-subtitle { font-size: 1.1rem; font-weight: 300; color: rgba(245,240,232,0.7); max-width: 600px; line-height: 1.75; }
 
   /* GRID (Copia esatta Stalloni) */
   .db-grid-wrap { padding: 3rem 2rem 6rem; background: var(--db-dark); min-height: 40vh; }
@@ -309,10 +266,8 @@ function getBadges(tags, customBadge) {
   .db-grid.view-list .db-stat-value { font-size: 0.85rem; }
 
   @media (max-width: 1280px) { .db-grid { grid-template-columns: repeat(3, 1fr); } .db-grid.view-list { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 1024px) { .db-hero-content { padding: 150px 2rem 2.5rem; } .db-grid-wrap { padding: 2.5rem 1rem 5rem; } .db-results-bar { padding: 0.5rem 1rem 0.8rem; margin: 1rem 0.75rem 0; } }
+  @media (max-width: 1024px) { .db-grid-wrap { padding: 2.5rem 1rem 5rem; } .db-results-bar { padding: 0.5rem 1rem 0.8rem; margin: 1rem 0.75rem 0; } }
   @media (max-width: 768px) { 
-    .db-hero { min-height: 60vh; } 
-    .db-hero-content { padding: 140px 1.5rem 1rem; }
     .db-grid-wrap { padding: 2rem 0.75rem 4rem; }
     .db-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; } 
     

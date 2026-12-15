@@ -1,5 +1,6 @@
 ---
 import BlogLayout from '../../../layouts/BlogLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import { useTranslations } from '../../../i18n/utils';
 
@@ -48,19 +49,16 @@ const horses = (
   publishedTime={d.date.toISOString()}
 >
   <article>
+    <PageHero image={d.cover} alt={d.coverAlt ?? d.title} position={d.coverPosition}>{d.title}</PageHero>
+
     <header class="b-wrap ba-head">
-      <h1 class="b-display ba-title">{d.title}</h1>
       <p class="ba-sub">{d.subtitle.split(' × ').map((part, i) => <>{i > 0 && <span class="b-x"> × </span>}{part}</>)}</p>
       <p class="b-label b-meta ba-date">
         <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel}</time>
         {hasOther && <a class="b-lang" href={otherHref} hreflang={otherLang}>{t('blog.otherLang')}</a>}
+        <span>{d.coverCredit}</span>
       </p>
     </header>
-
-    <figure class="b-wrap b-photo ba-cover">
-      <img src={d.cover} alt={d.coverAlt ?? d.title} loading="eager" fetchpriority="high" />
-      <figcaption class="b-credit"><span>{d.coverCredit}</span></figcaption>
-    </figure>
 
     {d.highlights.length > 0 && (
       <dl class="b-wrap ba-stats" style={`--n: ${d.highlights.length}`}>
@@ -116,25 +114,18 @@ const horses = (
 </BlogLayout>
 
 <style>
-  /* header and cover share the 840px column, centred like the text */
-  .ba-head, .ba-cover { width: min(var(--b-wide), 100% - 2 * var(--b-pad)); }
-  .ba-head { padding-bottom: 32px; }
-  .ba-title {
-    font-size: clamp(40px, 5.2vw, 72px);
-    margin: 0 0 18px -0.02em;
-    max-width: none;
-    line-height: 1;
-  }
+  /* subtitle and date under the hero, in the 840px column, centred like the text */
+  .ba-head { width: min(var(--b-wide), 100% - 2 * var(--b-pad)); }
+  .ba-head { padding-bottom: 48px; margin-bottom: 56px; border-bottom: 1px solid var(--b-line); }
   .ba-sub {
     max-width: 640px;
-    font-size: clamp(18px, 0.6vw + 13px, 21px);
+    font-size: clamp(20px, 0.9vw + 12px, 26px);
+    margin: 0;
     line-height: 1.35;
     color: var(--b-cream);
   }
   .ba-date { margin-top: 20px; }
 
-  .ba-cover img { display: block; width: auto; max-width: 100%; height: auto; max-height: 82vh; }
-  .ba-cover { margin-bottom: clamp(40px, 4vw, 56px); }
 
   .ba-stats {
     display: grid;

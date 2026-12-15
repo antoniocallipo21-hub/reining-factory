@@ -126,6 +126,8 @@ const blog = defineCollection({
     cover: z.string(),
     coverAlt: z.string().optional(),
     coverCredit: z.string(),
+    // where the photo stays in frame in the full-screen hero (CSS object-position), e.g. "70% 40%"
+    coverPosition: z.string().default('center'),
     ogImage: z.string().optional(),
     tags: z.array(z.string()).default([]),
     // "stalloni/<slug>" or "fattrici/<slug>"
