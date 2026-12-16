@@ -69,20 +69,20 @@ const langPrefix = '/' + lang;
     .form-group select:focus,
     .form-group textarea:focus { border-bottom: 2px solid var(--b-cream); padding-bottom: 8px; }
     .form-group textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
-    .form-privacy-group { margin-top: 4px; }
-    .form-group .privacy-label { display: flex; align-items: center; gap: 12px; cursor: pointer; margin: 0; font-stretch: 100%; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--b-cream); }
-    .privacy-label input[type="checkbox"] {
+    .form-accept-group { margin-top: 4px; }
+    .form-group .accept-label { display: flex; align-items: center; gap: 12px; cursor: pointer; margin: 0; font-stretch: 100%; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--b-cream); }
+    .accept-label input[type="checkbox"] {
       appearance: none; -webkit-appearance: none; flex-shrink: 0;
-      width: 24px; height: 24px; margin: 0;
-      border: 2px solid var(--b-gold); background: transparent;
+      width: 20px; height: 20px; margin: 0;
+      border: 1.5px solid var(--b-gold); background: transparent;
       display: grid; place-content: center; cursor: pointer; transition: background 0.15s;
     }
-    .privacy-label input[type="checkbox"]::after { content: ''; width: 6px; height: 12px; border: solid var(--b-bg); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
-    .privacy-label input[type="checkbox"]:checked { background: var(--b-gold); }
-    .privacy-label input[type="checkbox"]:checked::after { opacity: 1; }
-    .privacy-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--b-cream); outline-offset: 2px; }
-    .privacy-label a { color: var(--b-cream); text-decoration: underline; text-underline-offset: 3px; }
-    .privacy-label a:hover { color: var(--b-gold); }
+    .accept-label input[type="checkbox"]::after { content: ''; width: 5px; height: 10px; border: solid var(--b-bg); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
+    .accept-label input[type="checkbox"]:checked { background: var(--b-gold); }
+    .accept-label input[type="checkbox"]:checked::after { opacity: 1; }
+    .accept-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--b-cream); outline-offset: 2px; }
+    .accept-label a { color: var(--b-cream); text-decoration: underline; text-underline-offset: 3px; }
+    .accept-label a:hover { color: var(--b-gold); }
 
     /* submit: the outlined button used across the site */
     .form-submit {
@@ -214,9 +214,9 @@ const langPrefix = '/' + lang;
             <textarea id="messaggio" name="messaggio" placeholder={t('contact.form_msg_ph')} required></textarea>
           </div>
 
-          <div class="form-group form-privacy-group">
-            <label class="privacy-label">
-              <input type="checkbox" id="privacyConsent" name="privacyConsent" required />
+          <div class="form-group form-accept-group">
+            <label class="accept-label">
+              <input type="checkbox" id="rfAccetto" name="accetto" required />
               <span>{t('contact.form_privacy')} <a href="https://www.iubenda.com/privacy-policy/23923272" target="_blank" rel="noreferrer nofollow">{t('contact.form_privacy_link')}</a></span>
             </label>
           </div>
@@ -254,7 +254,7 @@ const langPrefix = '/' + lang;
       const btn = document.getElementById('submitBtn');
       const ok = document.getElementById('feedbackSuccess');
       const err = document.getElementById('feedbackError');
-      const privacy = document.getElementById('privacyConsent');
+      const privacy = document.getElementById('rfAccetto');
 
       if (privacy) {
         privacy.addEventListener('change', () => {
