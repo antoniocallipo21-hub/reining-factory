@@ -163,8 +163,8 @@ export const ui = {
     'contact.form_privacy_required': 'Devi accettare la Privacy Policy per inviare il messaggio.',
     'contact.form_submit': 'Invia messaggio',
     'contact.form_sending': 'Invio in corso...',
-    'contact.form_success': '✓ Messaggio inviato correttamente. Ti risponderemo il prima possibile.',
-    'contact.form_error': '✗ Errore durante l\'invio. Riprova o scrivici direttamente via email.',
+    'contact.form_success': 'Messaggio inviato correttamente. Ti risponderemo il prima possibile.',
+    'contact.form_error': 'Errore durante l\'invio. Riprova o scrivici direttamente via email.',
 
     'contact.subject.data': 'Correzione dati',
     'contact.subject.update': 'Aggiornamento informazioni',
@@ -416,8 +416,8 @@ export const ui = {
     'contact.form_privacy_required': 'You must accept the Privacy Policy to send the message.',
     'contact.form_submit': 'Send message',
     'contact.form_sending': 'Sending...',
-    'contact.form_success': '✓ Message sent successfully. We will answer as soon as possible.',
-    'contact.form_error': '✗ Error during sending. Please try again or write us directly via email.',
+    'contact.form_success': 'Message sent successfully. We will answer as soon as possible.',
+    'contact.form_error': 'Error during sending. Please try again or write us directly via email.',
 
     'contact.subject.data': 'Data correction',
     'contact.subject.update': 'Information update',

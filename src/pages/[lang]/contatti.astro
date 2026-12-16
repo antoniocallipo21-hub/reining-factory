@@ -73,14 +73,14 @@ const langPrefix = '/' + lang;
     .form-group .privacy-label { display: flex; align-items: center; gap: 12px; cursor: pointer; margin: 0; font-stretch: 100%; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--b-cream); }
     .privacy-label input[type="checkbox"] {
       appearance: none; -webkit-appearance: none; flex-shrink: 0;
-      width: 20px; height: 20px; margin: 0;
-      border: 1.5px solid var(--b-cream); background: transparent;
+      width: 24px; height: 24px; margin: 0;
+      border: 2px solid var(--b-gold); background: transparent;
       display: grid; place-content: center; cursor: pointer; transition: background 0.15s;
     }
-    .privacy-label input[type="checkbox"]::after { content: ''; width: 5px; height: 10px; border: solid var(--b-bg); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
-    .privacy-label input[type="checkbox"]:checked { background: var(--b-cream); }
+    .privacy-label input[type="checkbox"]::after { content: ''; width: 6px; height: 12px; border: solid var(--b-bg); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
+    .privacy-label input[type="checkbox"]:checked { background: var(--b-gold); }
     .privacy-label input[type="checkbox"]:checked::after { opacity: 1; }
-    .privacy-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--b-gold); outline-offset: 2px; }
+    .privacy-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--b-cream); outline-offset: 2px; }
     .privacy-label a { color: var(--b-cream); text-decoration: underline; text-underline-offset: 3px; }
     .privacy-label a:hover { color: var(--b-gold); }
 
@@ -95,9 +95,9 @@ const langPrefix = '/' + lang;
     .form-submit:hover:not(:disabled) { background: var(--b-cream); color: var(--b-bg); }
     .form-submit:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .form-feedback { display: none; padding: 14px 0 0; margin-top: 18px; font-size: 15px; border-top: 1px solid var(--b-line); }
-    .form-feedback.success { color: #2d6b3c; }
-    .form-feedback.error { color: #9a3220; }
+    /* after sending: a plain line of text under a rule, like the blocks on the left */
+    .form-feedback { display: none; padding: 16px 0 0; margin-top: 24px; font-size: 16px; line-height: 1.5; color: var(--b-cream); border-top: 2px solid var(--b-gold); }
+    .form-feedback.error { border-top-color: #9a3220; }
 
     /* note on image removal */
     .note-box { border-top: 1px solid var(--b-line); padding: 16px 0 0; }
