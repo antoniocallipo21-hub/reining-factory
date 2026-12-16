@@ -1,4 +1,10 @@
 ---
+// Home, built as a sequence of "scenes" that alternate dark and paper, like the featured
+// stallions block: each scene has a faint outlined word drifting with the scroll, enters by
+// widening from a card to the full page, and its title rises from behind a mask.
+// Order: hero → latest articles (+ next events when there are any) → featured stallions →
+// site index → what reining is + quote → who we are.
+// Everything falls back to a still page with "reduce motion".
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { useTranslations } from '../../i18n/utils';
@@ -17,15 +23,40 @@ const t = useTranslations(lang);
 const isEn = lang === 'en';
 const langPrefix = '/' + lang;
 
-const featuredStallions = (await getCollection('stalloni', ({ data }) => {
-  return data.isFeatured === true;
-})).slice(0, 4);
+const featuredStallions = await getCollection('stalloni', ({ data }) => data.isFeatured === true);
 
 const blogLocale = isEn ? 'en-US' : 'it-IT';
 const latestPosts = (await getCollection('blog', (p) => p.data.lang === lang && (import.meta.env.DEV || !p.data.draft)))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 const fmtDate = (d: Date) => d.toLocaleDateString(blogLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// reading time, same count as the blog page
+const minutes = (body = '') => Math.max(1, Math.round(body.replace(/<[^>]+>|\|/g, ' ').split(/\s+/).filter(Boolean).length / 200));
+const minLabel = isEn ? 'min read' : 'min di lettura';
+const [featPost, ...morePosts] = latestPosts;
+
+// the hero title is stored with <br> for the old layout: here each half is one line
+const noBr = (s: string) => s.replace(/<br\s*\/?>/gi, ' ');
+const heroLine1 = noBr(t('home.hero_title'));
+const heroLine2 = noBr(t('home.hero_title_em'));
+
+const sections = [
+  { title: t('nav.stalloni'), desc: t('home.sections.stalloni_desc'), href: '/stalloni', img: '/immagini/stalloni-hero.webp', pos: '6% center' },
+  { title: t('nav.fattrici'), desc: t('home.sections.fattrici_desc'), href: '/fattrici', img: '/immagini/fattrici-pascolo.jpg' },
+  { title: 'Hall of Fame', desc: t('home.sections.hof_desc'), href: '/hall-of-fame', img: '/immagini/hof-hero.jpg', pos: '92% center' },
+  { title: 'Million Dollar Earners', desc: t('home.sections.million_desc'), href: '/million-dollar-earners', img: '/immagini/md-hero.jpg' },
+  { title: t('nav.storico'), desc: t('home.sections.storico_desc'), href: '/storico', img: '/immagini/storico-hero.jpg' },
+  { title: t('nav.calendario'), desc: t('home.sections.calendario_desc'), href: '/calendario', img: '/immagini/calendario-hero.jpg' },
+];
+
+// the stored quote carries straight quote marks: here it gets a large opening mark instead
+const quoteText = t('home.quote').trim().replace(/^["“]|["”]$/g, '');
+
+const about = [
+  { title: t('home.about.cs_title'), text: t('home.about.cs_text'), icon: '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' },
+  { title: t('home.about.ms_title'), text: t('home.about.ms_text'), icon: '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>' },
+  { title: t('home.about.pj_title'), text: t('home.about.pj_text'), icon: '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg>' },
+];
 ---
 
 <Layout
@@ -34,353 +65,635 @@ const fmtDate = (d: Date) => d.toLocaleDateString(blogLocale, { day: 'numeric', 
 >
   <link slot="head" rel="preload" as="image" href="/immagini/hero.jpg" />
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">{t('home.hero_eyebrow')}</p>
-      <h1 class="hero-title">
-        <span set:html={t('home.hero_title')} />
-        <em set:html={t('home.hero_title_em')} />
-      </h1>
-      <p class="hero-subtitle">{t('home.hero_sub')}</p>
-      <div class="hero-cta">
-        <a href={langPrefix + "/stalloni"} class="btn-primary">{t('home.hero_cta_stalloni')}</a>
-        <a href={langPrefix + "/reining"} class="btn-ghost">{t('home.hero_cta_sport')}</a>
-      </div>
-    </div>
-    <div class="scroll-indicator">
-      <span class="scroll-text">{t('home.scroll')}</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+  <main class="home">
 
-  <!-- STATS -->
-  <div class="stats-bar">
-    <div class="stat-item"><div class="stat-number" data-count="100">0</div><div class="stat-label">{t('home.stats.stalloni')}</div></div>
-    <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-number" data-count="10">0</div><div class="stat-label">{t('home.stats.fattrici')}</div></div>
-    <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-number" data-count="10">0</div><div class="stat-label">{t('home.stats.linee')}</div></div>
-    <div class="stat-divider"></div>
-    <div class="stat-item"><div class="stat-number" data-count="58">0</div><div class="stat-label">{t('home.stats.storia')}</div></div>
-  </div>
+    <!-- HERO: the photo stays put while the first scene slides over it -->
+    <div class="h-stage" data-sc="hero">
+      <section class="h-hero">
+        <img class="h-hero-img" src="/immagini/hero.jpg" alt="" fetchpriority="high" />
+        <div class="h-hero-shade" aria-hidden="true"></div>
+        <div class="h-hero-body h-wrap">
+          <h1 class="h-hero-title">
+            <span class="h-line"><span>{heroLine1}</span></span>
+            <span class="h-line h-line-gold"><span>{heroLine2}</span></span>
+          </h1>
+        </div>
+        <span class="h-hero-cue" aria-hidden="true"></span>
+      </section>
+    </div>
 
-  <!-- INTRO -->
-  <section class="intro-section">
-    <div class="intro-text reveal-left">
-      <p class="section-label">{t('home.intro.label')}</p>
-      <h2 class="section-title">{t('home.intro.title')}<br><em>{t('home.intro.title_em')}</em></h2>
-      <p>{t('home.intro.p1')}</p>
-      <p>{t('home.intro.p2')}</p>
-      <a href={langPrefix + "/reining"} class="btn-ghost" style="color:var(--gold);margin-top:1rem;">{t('home.intro.cta')}</a>
-    </div>
-    <div class="intro-img-wrap reveal-right">
-      <img src="/immagini/reining-intro.jpg" alt="Sliding stop nel reining" loading="lazy" width="800" height="440"/>
-      <span class="img-caption">{t('home.intro.caption')}</span>
-    </div>
-  </section>
+    <!-- 1 · LATEST ARTICLES (paper), slides over the hero -->
+    {latestPosts.length > 0 && (
+      <div class="h-sc-wrap h-sc-first">
+        <section class="h-sc h-paper" data-sc="scene">
+          <p class="h-word" aria-hidden="true">Blog</p>
+          <header class="h-head h-wrap">
+            <div>
+              <p class="h-label h-rise"><span>{t('home.blog.label')}</span></p>
+              <h2 class="h-title h-rise"><span>{`${t('home.blog.title')} ${t('home.blog.title_em')}`}</span></h2>
+            </div>
+            <a href={langPrefix + '/blog'} class="h-more">{t('blog.back')}</a>
+          </header>
+          <div class="h-wrap h-blog">
+            <!-- latest story, large on the left: photo with the text on it -->
+            <a href={`${langPrefix}/blog/${featPost.data.slug}`} class="h-feat">
+              <div class="h-feat-photo h-clip">
+                <img src={featPost.data.cover} alt={featPost.data.coverAlt ?? ''} loading="lazy" style={featPost.data.coverPosition ? `object-position:${featPost.data.coverPosition}` : undefined} />
+              </div>
+              <div class="h-feat-body reveal">
+                <p class="h-meta">
+                  {featPost.data.tags[0] && <span class="h-meta-tag">{featPost.data.tags[0]}</span>}
+                  <time datetime={featPost.data.date.toISOString().slice(0, 10)}>{fmtDate(featPost.data.date)}</time>
+                  <span>{minutes(featPost.body)} {minLabel}</span>
+                </p>
+                <h3 class="h-feat-title">{featPost.data.title}</h3>
+                <p class="h-feat-sub">{featPost.data.subtitle}</p>
+                <span class="h-read">{t('blog.read')}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </a>
 
-  <!-- SEZIONI -->
-  <div class="sections-wrap">
-    <p class="section-label reveal">{t('home.sections.label')}</p>
-    <h2 class="section-title reveal">{t('home.sections.title')}<br><em>{t('home.sections.title_em')}</em></h2>
-    <div class="cards-grid">
-      <a href={langPrefix + "/stalloni"} class="sec-card reveal d1">
-        <div class="card-num">01</div>
-        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="m21 3-6.75 6.75"/><circle cx="10" cy="14" r="6"/></svg></div>
-        <h3 class="card-title">{t('nav.stalloni')}</h3>
-        <p class="card-desc">{t('home.sections.stalloni_desc')}</p>
-        <span class="card-arrow">→</span>
-      </a>
-      <a href={langPrefix + "/fattrici"} class="sec-card reveal d2">
-        <div class="card-num">02</div>
-        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v7"/><path d="M9 19h6"/><circle cx="12" cy="9" r="6"/></svg></div>
-        <h3 class="card-title">{t('nav.fattrici')}</h3>
-        <p class="card-desc">{t('home.sections.fattrici_desc')}</p>
-        <span class="card-arrow">→</span>
-      </a>
-      <a href={langPrefix + "/hall-of-fame"} class="sec-card reveal d3">
-        <div class="card-num">03</div>
-        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
-        <h3 class="card-title">Hall of Fame</h3>
-        <p class="card-desc">{t('home.sections.hof_desc')}</p>
-        <span class="card-arrow">→</span>
-      </a>
-      <a href={langPrefix + "/million-dollar-earners"} class="sec-card reveal d1">
-        <div class="card-num">04</div>
-        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h3 class="card-title">Million Dollar Earners</h3>
-        <p class="card-desc">{t('home.sections.million_desc')}</p>
-        <span class="card-arrow">→</span>
-      </a>
-      <a href={langPrefix + "/storico"} class="sec-card reveal d2">
-        <div class="card-num">05</div>
-        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></div>
-        <h3 class="card-title">{t('nav.storico')}</h3>
-        <p class="card-desc">{t('home.sections.storico_desc')}</p>
-        <span class="card-arrow">→</span>
-      </a>
-      <a href={langPrefix + "/calendario"} class="sec-card reveal d3">
-        <div class="card-num">06</div>
-        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></div>
-        <h3 class="card-title">{t('nav.calendario')}</h3>
-        <p class="card-desc">{t('home.sections.calendario_desc')}</p>
-        <span class="card-arrow">→</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- STALLONI PREVIEW -->
-  <section class="stalloni-section">
-    <div class="stalloni-header">
-      <div>
-        <p class="section-label reveal">{t('home.featured.label')}</p>
-        <h2 class="section-title reveal">{t('home.featured.title')} <em>{t('home.featured.title_em')}</em></h2>
-      </div>
-      <a href={langPrefix + "/stalloni"} class="btn-ghost reveal" style="color:var(--gold);">{t('home.featured.all')}</a>
-    </div>
-    <div class="stalloni-grid">
-      {featuredStallions.length > 0 ? featuredStallions.map((s, i) => (
-        <a href={langPrefix + "/stalloni/" + s.id} class={`stallone-card reveal d${(i % 4) + 1}`}>
-          <div class="s-name">{s.data.name}</div>
-          <div class="s-line">{s.data.pedigree?.sire || ''}</div>
-          <div class="s-info">
-            {s.data.yearOfBirth ? `${isEn ? 'Born' : 'Nato'} ${s.data.yearOfBirth}` : ''}
-            {s.data.stats?.earnings ? ` · LTE: ${s.data.stats.earnings}` : ''}
+            <!-- the two before it, stacked on the right, together as tall as the large one -->
+            {morePosts.length > 0 && (
+              <ul class="h-cards">
+                {morePosts.map((p, i) => (
+                  <li class="reveal" style={`transition-delay:${i * 120}ms`}>
+                    <a href={`${langPrefix}/blog/${p.data.slug}`} class="h-card">
+                      <span class="h-card-photo"><img src={p.data.cover} alt={p.data.coverAlt ?? ''} loading="lazy" style={p.data.coverPosition ? `object-position:${p.data.coverPosition}` : undefined} /></span>
+                      <span class="h-card-text">
+                        <span class="h-meta">
+                          {p.data.tags[0] && <span class="h-meta-tag">{p.data.tags[0]}</span>}
+                          <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time>
+                        </span>
+                        <span class="h-card-title">{p.data.title}</span>
+                        <span class="h-card-sub">{p.data.subtitle}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          {(s.data.badge || s.data.badge_en) && <span class="s-tag">{isEn ? (s.data.badge_en || s.data.badge) : (s.data.badge || s.data.badge_en)}</span>}
-        </a>
-      )) : (
-        <div class="stallone-card" style="grid-column:1/-1;text-align:center;color:rgba(245,240,232,0.3);padding:3rem;">
-          {t('home.featured.empty')}
+
+          <!-- next events: shown only when the calendar has upcoming dates -->
+          <div class="h-events h-wrap" id="eventiBox" hidden>
+            <div class="h-events-head">
+              <p class="h-label">{t('home.events.label')}</p>
+              <a href={langPrefix + '/calendario'} class="h-more">{t('home.events.all')}</a>
+            </div>
+            <div class="h-ev-list" id="eventiList"></div>
+          </div>
+        </section>
+      </div>
+    )}
+
+    <!-- 2 · FEATURED STALLIONS (dark) -->
+    <div class="h-sc-wrap" style="--under: var(--h-bg)">
+      <section class="h-sc h-dark" data-sc="scene">
+        <p class="h-word" aria-hidden="true">{t('nav.stalloni')}</p>
+        <header class="h-head h-wrap">
+          <div>
+            <p class="h-label h-rise"><span>{t('home.featured.label')}</span></p>
+            <h2 class="h-title h-rise"><span>{`${t('home.featured.title')} ${t('home.featured.title_em')}`}</span></h2>
+          </div>
+          <a href={langPrefix + '/stalloni'} class="h-more">{t('home.featured.all')}</a>
+        </header>
+        {featuredStallions.length > 0 ? (
+          <div class="h-marq">
+            <div class="h-marq-track">
+              {[0, 1].map((copy) => (
+                <ul class="h-marq-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+                  {featuredStallions.map((s) => (
+                    <li>
+                      <a href={langPrefix + '/stalloni/' + s.id} class="h-horse" tabindex={copy === 1 ? -1 : undefined}>
+                        <div class="h-horse-photo">
+                          <img src={s.data.cardImage || s.data.mainImage} alt={copy === 0 ? s.data.name : ''} loading="lazy" />
+                        </div>
+                        {(s.data.badge || s.data.badge_en) && <span class="h-horse-tag">{isEn ? (s.data.badge_en || s.data.badge) : (s.data.badge || s.data.badge_en)}</span>}
+                        <span class="h-horse-name">{s.data.name}</span>
+                        <span class="h-horse-sire">{s.data.pedigree?.sire || ''}</span>
+                        <span class="h-horse-info">
+                          {s.data.yearOfBirth ? `${isEn ? 'Born' : 'Nato'} ${s.data.yearOfBirth}` : ''}
+                          {s.data.stats?.earnings ? ` · LTE: ${s.data.stats.earnings}` : ''}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p class="h-wrap h-empty">{t('home.featured.empty')}</p>
+        )}
+      </section>
+    </div>
+
+    <!-- 3 · SITE INDEX (paper) -->
+    <div class="h-sc-wrap" style="--under: var(--h-dark)">
+      <section class="h-sc h-paper" data-sc="scene">
+        <p class="h-word" aria-hidden="true">{isEn ? 'Explore' : 'Esplora'}</p>
+        <header class="h-head h-wrap">
+          <div>
+            <p class="h-label h-rise"><span>{t('home.sections.label')}</span></p>
+            <h2 class="h-title h-rise"><span>{`${t('home.sections.title')} ${t('home.sections.title_em')}`}</span></h2>
+          </div>
+        </header>
+        <ol class="h-idx h-wrap">
+          {sections.map((s, i) => (
+            <li class="h-idx-item" style={`--i:${i}`}>
+              <a href={langPrefix + s.href} class="h-idx-row" data-img={s.img}>
+                <span class="h-idx-n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="h-idx-t">{s.title}</span>
+                <span class="h-idx-d">{s.desc}</span>
+                <svg class="h-idx-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="h-idx-float" aria-hidden="true">
+          {sections.map((s) => <img src={s.img} alt="" loading="lazy" data-for={s.img} style={s.pos && `object-position: ${s.pos}`} />)}
         </div>
-      )}
+      </section>
     </div>
-  </section>
 
-  <!-- BLOG -->
-  {latestPosts.length > 0 && (
-    <section class="blog-section">
-      <div class="stalloni-header">
-        <div>
-          <p class="section-label reveal">{t('home.blog.label')}</p>
-          <h2 class="section-title reveal">{t('home.blog.title')} <em>{t('home.blog.title_em')}</em></h2>
+    <!-- 4 · WHAT REINING IS + QUOTE (dark) -->
+    <div class="h-sc-wrap" style="--under: var(--h-bg)">
+      <section class="h-sc h-dark h-reining" data-sc="scene">
+        <p class="h-word" aria-hidden="true">Reining</p>
+        <div class="h-intro-grid h-wrap">
+          <div class="h-intro-text">
+            <p class="h-label h-rise"><span>{t('home.intro.label')}</span></p>
+            <h2 class="h-title h-rise"><span>{t('home.intro.title')}{' '}<em>{t('home.intro.title_em')}</em></span></h2>
+            <p class="reveal">{t('home.intro.p1')}</p>
+            <p class="reveal">{t('home.intro.p2')}</p>
+            <a href={langPrefix + '/reining'} class="h-btn h-btn-line reveal">{t('home.intro.cta')}</a>
+          </div>
+          <figure class="h-intro-fig">
+            <div class="h-intro-photo h-clip">
+              <img src="/immagini/reining-intro.jpg" alt={isEn ? 'Sliding stop in reining' : 'Sliding stop nel reining'} loading="lazy" width="800" height="440" />
+            </div>
+            <figcaption>{t('home.intro.caption')}</figcaption>
+          </figure>
         </div>
-        <a href={langPrefix + "/blog"} class="btn-ghost reveal" style="color:var(--gold);">{t('blog.back')}</a>
-      </div>
-      <div class="blog-grid">
-        {latestPosts.map((p, i) => (
-          <a href={`${langPrefix}/blog/${p.data.slug}`} class={`blog-card reveal d${i + 1}`}>
-            <div class="blog-photo"><img src={p.data.cover} alt={p.data.coverAlt ?? ''} loading="lazy" /></div>
-            {p.data.tags[0] && <span class="blog-tag">{p.data.tags[0]}</span>}
-            <h3 class="blog-title">{p.data.title}</h3>
-            <p class="blog-sub">{p.data.subtitle}</p>
-            <time class="blog-date" datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <!-- CALENDARIO DINAMICO -->
-  <section class="calendario-section">
-    <p class="section-label reveal">{t('home.events.label')}</p>
-    <h2 class="section-title reveal">{t('home.events.title')} <em>{t('home.events.title_em')}</em></h2>
-    <div class="eventi-list reveal" id="eventiList">
-      <div class="ev-skeleton"><div class="ev-skeleton-line" style="width:30%"></div><div class="ev-skeleton-line" style="width:70%"></div></div>
-      <div class="ev-skeleton"><div class="ev-skeleton-line" style="width:30%"></div><div class="ev-skeleton-line" style="width:60%"></div></div>
-      <div class="ev-skeleton"><div class="ev-skeleton-line" style="width:30%"></div><div class="ev-skeleton-line" style="width:75%"></div></div>
+        <figure class="h-quote h-wrap reveal">
+          <span class="h-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>{quoteText}</p></blockquote>
+          <figcaption class="h-quote-attr">— ITALIAN REINING HORSE ASSOCIATION</figcaption>
+        </figure>
+      </section>
     </div>
-    <div style="margin-top:1.5rem;">
-      <a href={langPrefix + "/calendario"} class="btn-ghost reveal" style="color:var(--gold);">{t('home.events.all')}</a>
+
+    <!-- 5 · WHO WE ARE (paper) -->
+    <div class="h-sc-wrap" style="--under: var(--h-dark)">
+      <section class="h-sc h-paper h-about" data-sc="scene">
+        <p class="h-word" aria-hidden="true">Factory</p>
+        <div class="h-about-grid h-wrap">
+          <header class="h-about-head">
+            <p class="h-label h-rise"><span>{t('home.about.label')}</span></p>
+            <h2 class="h-title h-rise"><span>{t('home.about.title')}{' '}{t('home.about.title_em')}</span></h2>
+            <a href={langPrefix + '/contatti'} class="h-btn h-btn-ink">{t('home.about.pj_link')}</a>
+          </header>
+          <div class="h-about-list">
+            {about.map((a, i) => (
+              <div class="h-about-item reveal" style={`transition-delay:${i * 100}ms`}>
+                <span class="h-about-n" aria-hidden="true" set:html={a.icon} />
+                <div>
+                  <h3>{a.title}</h3>
+                  <p>{a.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <!-- CHI SIAMO -->
-  <section class="chisiamo-section">
-    <p class="section-label reveal">{t('home.about.label')}</p>
-    <h2 class="section-title reveal">{t('home.about.title')}<br><em>{t('home.about.title_em')}</em></h2>
-    <div class="chisiamo-grid">
-      <div class="cs-card reveal d1">
-        <div class="cs-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-        <h3 class="cs-title">{t('home.about.cs_title')}</h3>
-        <p class="cs-text">{t('home.about.cs_text')}</p>
-      </div>
-      <div class="cs-card reveal d2">
-        <div class="cs-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></div>
-        <h3 class="cs-title">{t('home.about.ms_title')}</h3>
-        <p class="cs-text">{t('home.about.ms_text')}</p>
-      </div>
-      <div class="cs-card reveal d3">
-        <div class="cs-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></div>
-        <h3 class="cs-title">{t('home.about.pj_title')}</h3>
-        <p class="cs-text">{t('home.about.pj_text')}</p>
-        <a href={langPrefix + "/contatti"} class="cs-link">{t('home.about.pj_link')} →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUOTE -->
-  <div class="quote-section">
-    <p class="quote-text">{t('home.quote')}</p>
-    <p class="quote-attr">— ITALIAN REINING HORSE ASSOCIATION</p>
-  </div>
-
+  </main>
 </Layout>
 
 <style is:global>
-  /* HERO */
-  .hero { min-height:100vh; position:relative; display:flex; align-items:flex-start; overflow:hidden; }
-  .hero-bg {
-    position:absolute; inset:0;
-    background: linear-gradient(135deg, rgba(26,20,8,0.88) 40%, rgba(107,76,42,0.35) 100%),
-      url('/immagini/hero.jpg') center/cover no-repeat;
+  .home {
+    --h-bg: #f4efe6;
+    --h-ink: #1c170f;
+    --h-muted: rgba(28, 23, 15, 0.62);
+    --h-line: rgba(28, 23, 15, 0.16);
+    --h-gold: #a2701c;
+    --h-gold-lt: #d3a04a;
+    --h-dark: #0d0b04;
+    --h-cream: #f5f0e8;
+    --h-pad: clamp(20px, 5vw, 64px);
+    --h-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    background: var(--h-dark);
+    color: var(--h-ink);
+    font-family: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    font-stretch: 100%;
+    overflow-x: clip;
   }
-  .hero-bg::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%, rgba(201,150,58,0.07) 0%, transparent 70%); }
-  .hero-content { position:relative; z-index:2; padding:150px 4rem 0 4rem; max-width:900px; }
-  .hero-eyebrow { font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem; opacity:0; transform:translateY(20px); animation:fadeUp 0.8s ease 0.3s forwards; }
-  .hero-title { font-family:'Playfair Display',serif; font-size:clamp(3.5rem,8vw,7rem); line-height:0.95; font-weight:900; margin-bottom:1.2rem; opacity:0; transform:translateY(30px); animation:fadeUp 0.9s ease 0.5s forwards; }
-  .hero-title em { font-style:italic; color:var(--gold); display:block; }
-  .hero-subtitle { font-size:1.1rem; font-weight:300; color:rgba(245,240,232,0.7); max-width:500px; line-height:1.75; margin-bottom:1.5rem; opacity:0; transform:translateY(20px); animation:fadeUp 0.9s ease 0.8s forwards; }
-  .hero-cta { display:flex; gap:1.5rem; align-items:center; opacity:0; transform:translateY(20px); animation:fadeUp 0.9s ease 1s forwards; }
-  .scroll-indicator { position:absolute; bottom:3rem; left:50%; transform:translateX(-50%); z-index:2; opacity:0; animation:fadeUp 1s ease 1.5s forwards; display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
-  .scroll-line { width:1px; height:60px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease infinite; }
-  .scroll-text { font-family:'Barlow Condensed',sans-serif; font-size:0.7rem; letter-spacing:0.2em; color:rgba(201,150,58,0.6); text-transform:uppercase; }
+  .home * { font-style: normal; }
+  .h-wrap { width: min(1320px, 100% - 2 * var(--h-pad)); margin-left: auto; margin-right: auto; }
 
-  /* STATS */
-  .stats-bar { background:var(--gold); padding:1.4rem 4rem; display:flex; justify-content:space-around; align-items:center; }
-  .stat-item { text-align:center; color:var(--dark); }
-  .stat-number { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; line-height:1; }
-  .stat-label { font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0.65; margin-top:0.2rem; }
-  .stat-divider { width:1px; height:40px; background:rgba(26,20,8,0.2); }
-
-  /* INTRO */
-  .intro-section { padding:7rem 4rem; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; background:var(--dark); }
-  .intro-text p { color:rgba(245,240,232,0.65); line-height:1.9; margin-bottom:1.5rem; font-size:1.02rem; }
-  .intro-img-wrap { position:relative; }
-  .intro-img-wrap img { width:100%; height:440px; object-fit:cover; display:block; filter:sepia(15%) contrast(1.05); }
-  .intro-img-wrap::before { content:''; position:absolute; top:-18px; left:-18px; right:18px; bottom:18px; border:1px solid rgba(201,150,58,0.25); pointer-events:none; z-index:1; }
-  .intro-img-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(26,20,8,0.45) 0%,transparent 50%); }
-  .img-caption { position:absolute; bottom:1.2rem; left:1.2rem; z-index:3; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; letter-spacing:0.1em; color:rgba(245,240,232,0.75); }
-
-  /* CARDS */
-  .sections-wrap { background:var(--bg2); padding:7rem 4rem; }
-  .cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:3.5rem; }
-  .sec-card { background:var(--dark); padding:2.5rem 2rem; position:relative; overflow:hidden; transition:background 0.35s ease,transform 0.35s ease; text-decoration:none; color:inherit; display:block; }
-  .sec-card:hover { background:var(--card); transform:translateY(-3px); }
-  .sec-card::before { content:''; position:absolute; bottom:0; left:0; height:2px; width:0; background:var(--gold); transition:width 0.4s ease; }
-  .sec-card:hover::before { width:100%; }
-  .card-num { font-family:'Playfair Display',serif; font-size:3.5rem; font-weight:900; color:rgba(201,150,58,0.08); line-height:1; margin-bottom:0.75rem; transition:color 0.4s; }
-  .sec-card:hover .card-num { color:rgba(201,150,58,0.2); }
-  .card-icon { font-size:1.6rem; margin-bottom:0.75rem; color:var(--gold); opacity:0.9; }
-  .card-title { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; margin-bottom:0.6rem; color:var(--cream); }
-  .card-desc { font-size:0.9rem; color:rgba(245,240,232,0.5); line-height:1.7; }
-  .card-arrow { position:absolute; bottom:1.8rem; right:1.8rem; color:var(--gold); opacity:0; transform:translateX(-6px); transition:all 0.3s ease; }
-  .sec-card:hover .card-arrow { opacity:1; transform:translateX(0); }
-
-  /* STALLONI PREVIEW */
-  .stalloni-section { padding:7rem 4rem; background:var(--dark); }
-  .stalloni-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2.5rem; }
-  .stalloni-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); }
-  .stallone-card { background:var(--dark); padding:1.8rem; position:relative; overflow:hidden; transition:background 0.3s; text-decoration:none; color:inherit; display:block; }
-  .stallone-card:hover { background:var(--card); }
-  .stallone-card::after { content:''; position:absolute; top:0; left:0; width:2px; height:0; background:var(--gold); transition:height 0.35s ease; }
-  .stallone-card:hover::after { height:100%; }
-  .s-name { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; margin-bottom:0.3rem; }
-  .s-line { font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; margin-bottom:0.6rem; }
-  .s-info { font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.6; }
-  .s-tag { display:inline-block; margin-top:0.7rem; padding:0.18rem 0.55rem; background:rgba(201,150,58,0.08); border:1px solid rgba(201,150,58,0.2); font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); }
-
-  /* CALENDARIO */
-  .blog-section { background:var(--bg2); padding:7rem 4rem; }
-  .blog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 2rem; }
-  .blog-card { display:flex; flex-direction:column; color:var(--cream); text-decoration:none; }
-  .blog-photo { aspect-ratio:3/2; overflow:hidden; border-radius:14px; background:var(--card); }
-  .blog-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.8s cubic-bezier(0.2,0.7,0.2,1); }
-  .blog-tag { margin-top:1.1rem; font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); }
-  .blog-title { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; line-height:1.2; margin:0.45rem 0 0.6rem; transition:color 0.3s; }
-  .blog-sub { font-size:0.92rem; line-height:1.55; color:rgba(245,240,232,0.55); }
-  .blog-date { margin-top:0.9rem; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,240,232,0.4); }
-  @media (hover:hover) { .blog-card:hover .blog-photo img { transform:scale(1.04); } .blog-card:hover .blog-title { color:var(--gold); } }
-  .calendario-section { background:var(--bg2); padding:7rem 4rem; border-top:1px solid var(--border); }
-  .eventi-list { margin-top:2.5rem; border:1px solid var(--border); }
-  .evento-row { display:grid; grid-template-columns:90px 1fr auto; align-items:center; padding:1.4rem 2rem; border-bottom:1px solid rgba(201,150,58,0.08); transition:background 0.3s; gap:2rem; }
-  .evento-row:last-child { border-bottom:none; }
-  .evento-row:hover { background:rgba(201,150,58,0.03); }
-  .ev-date { font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:900; color:var(--gold); line-height:1; }
-  .ev-month { font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(201,150,58,0.55); }
-  .ev-name { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; margin-bottom:0.2rem; }
-  .ev-location { font-size:0.82rem; color:rgba(245,240,232,0.45); font-family:'Barlow Condensed',sans-serif; }
-  .ev-badge { padding:0.35rem 0.9rem; font-family:'Barlow Condensed',sans-serif; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; border:1px solid; white-space:nowrap; }
-  .badge-nazionale { color:#7ab8a0; border: 1px solid rgba(122,184,160,0.3); background: rgba(122,184,160,0.15); }
-  .badge-europeo { color: #8bb9fe; border: 1px solid rgba(13,110,253,0.3); background: rgba(13,110,253,0.15); }
-  .badge-usa { color: #ed7b86; border: 1px solid rgba(220,53,69,0.3); background: rgba(220,53,69,0.15); }
-  .badge-altro { color:rgba(245,240,232,0.4); border: 1px solid rgba(245,240,232,0.2); background: rgba(245,240,232,0.05); }
-  .ev-skeleton { padding:1.4rem 2rem; border-bottom:1px solid rgba(201,150,58,0.08); }
-  .ev-skeleton-line { height:14px; background:rgba(201,150,58,0.08); border-radius:2px; margin-bottom:8px; animation:shimmer 1.5s infinite; }
-  @keyframes shimmer { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
-
-  /* CHI SIAMO */
-  .chisiamo-section { background:var(--dark); padding:7rem 4rem; border-top:1px solid var(--border); }
-  .chisiamo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:3rem; }
-  .cs-card { background:var(--dark); padding:3rem 2.5rem; transition:background 0.3s; }
-  .cs-card:hover { background:var(--card); }
-  .cs-icon { font-size:2rem; margin-bottom:1.2rem; color:var(--gold); opacity:0.9; }
-  .cs-title { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; margin-bottom:1rem; color:var(--cream); }
-  .cs-text { font-size:0.95rem; color:rgba(245,240,232,0.55); line-height:1.8; margin-bottom:1.2rem; }
-  .cs-link { font-family:'Barlow Condensed',sans-serif; font-size:0.82rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); text-decoration:none; transition:opacity 0.3s; }
-  .cs-link:hover { opacity:0.7; }
-
-  /* QUOTE */
-  .quote-section { background:var(--gold); padding:5rem 4rem; text-align:center; }
-  .quote-text { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3vw,2.3rem); font-style:italic; color:var(--dark); max-width:1100px; margin:0 auto 1.2rem; line-height:1.45; }
-  .quote-attr { font-family:'Barlow Condensed',sans-serif; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(26,20,8,0.55); }
-
-  /* RESPONSIVE */
-  @media (max-width:1024px) {
-    .hero-content { padding:150px 2rem 0 2rem; }
-    .intro-section { padding:5rem 2rem; gap:3rem; }
-    .sections-wrap { padding:5rem 2rem; }
-    .cards-grid { grid-template-columns:repeat(2,1fr); }
-    .stalloni-section { padding:5rem 2rem; }
-    .stalloni-grid { grid-template-columns:repeat(2,1fr); }
-    .stalloni-header { flex-direction:column; align-items:flex-start; gap:1rem; }
-    .calendario-section { padding:5rem 2rem; }
-    .blog-section { padding:5rem 2rem; }
-    .blog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .stats-bar { padding:1.2rem 2rem; }
-    .chisiamo-section { padding:5rem 2rem; }
+  /* ---------- scenes ---------- */
+  /* the wrapper shows the previous scene's colour around the scene while it is still narrow */
+  .h-sc-wrap { position: relative; z-index: 2; background: var(--under, transparent); }
+  .h-sc-first { margin-top: -60vh; margin-top: -60svh; }
+  .h-sc {
+    --e: 1;
+    position: relative;
+    overflow: clip; /* clip, not hidden: keeps the sticky title of "who we are" working */
+    padding: clamp(88px, 9vw, 140px) 0;
+    clip-path: inset(0 calc((1 - var(--e)) * 4vw) round calc((1 - var(--e)) * 24px));
   }
-  @media (max-width:768px) {
-    .hero-content { padding:140px 1.5rem 0 1.5rem; }
-    .hero-subtitle { font-size:1rem; }
-    .hero-cta { flex-direction:column; align-items:flex-start; }
-    .btn-primary { width:100%; text-align:center; }
-    .scroll-indicator { display:none; }
-    .intro-section { grid-template-columns:1fr; padding:4rem 1.5rem; gap:2rem; }
-    .intro-img-wrap { order:-1; }
-    .intro-img-wrap img { height:240px; }
-    .intro-img-wrap::before { display:none; }
-    .sections-wrap { padding:4rem 1.5rem; }
-    .cards-grid { grid-template-columns:1fr; }
-    .stalloni-section { padding:4rem 1.5rem; }
-    .stalloni-grid { grid-template-columns:1fr; }
-    .stalloni-header { flex-direction:column; align-items:flex-start; gap:1rem; }
-    .calendario-section { padding:4rem 1.5rem; }
-    .blog-section { padding:4rem 1.5rem; }
-    .blog-grid { grid-template-columns:1fr; }
-    .evento-row { grid-template-columns:70px 1fr; padding:1.2rem 1rem; }
-    .ev-badge { display:none; }
-    .stats-bar { display:grid; grid-template-columns:1fr 1fr; padding:1.5rem; gap:1.5rem; }
-    .stat-divider { display:none; }
-    .chisiamo-section { padding:4rem 1.5rem; }
-    .chisiamo-grid { grid-template-columns:1fr; }
-    .quote-section { padding:3.5rem 1.5rem; }
+  .h-paper { background: var(--h-bg); color: var(--h-ink); }
+  .h-dark { background: var(--h-dark); color: var(--h-cream); }
+
+  /* giant outlined word, drifting sideways with the scroll */
+  .h-word {
+    position: absolute;
+    top: clamp(28px, 4vw, 60px);
+    left: 0;
+    z-index: 0;
+    margin: 0;
+    font-stretch: 62%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.8;
+    font-size: clamp(120px, 19vw, 320px);
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(245, 240, 232, 0.07);
+    translate: calc((0.55 - var(--p, 0.5)) * 60vw) 0;
+    pointer-events: none;
+    user-select: none;
   }
-  @media (max-width:480px) {
-    .hero-title { font-size:clamp(2.8rem,13vw,4rem); }
-    .stat-number { font-size:1.7rem; }
+  .h-paper .h-word { -webkit-text-stroke-color: rgba(28, 23, 15, 0.06); left: auto; right: 0; translate: calc((var(--p, 0.5) - 0.55) * 60vw) 0; }
+  .h-sc > :not(.h-word):not(.h-idx-float) { position: relative; z-index: 1; }
+
+  /* shared type */
+  .h-label {
+    margin: 0 0 14px;
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--h-gold);
+  }
+  .h-dark .h-label { color: var(--h-gold-lt); }
+  .h-title {
+    margin: 0;
+    font-stretch: 62%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+    font-size: clamp(36px, 4.4vw, 68px);
+    text-wrap: balance;
+  }
+  .h-title em { color: var(--h-gold-lt); }
+  .h-paper .h-title em { color: var(--h-gold); }
+  .h-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .h-head > div { max-width: 920px; }
+  .h-more {
+    flex-shrink: 0;
+    padding-bottom: 4px;
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(var(--h-gold), var(--h-gold)) left bottom / 100% 1.5px no-repeat;
+    transition: color 0.25s, background-size 0.35s var(--h-ease);
+  }
+  .h-more:hover { color: var(--h-gold); background-size: 40% 1.5px; }
+  .h-dark .h-more:hover { color: var(--h-gold-lt); }
+
+  /* titles rise from behind a mask when their scene comes in */
+  .h-rise { overflow: hidden; }
+  .h-rise > span { display: block; transform: translateY(105%); transition: transform 1s var(--h-ease); }
+  .h-rise + .h-rise > span { transition-delay: 0.08s; }
+  .h-rise.is-in > span { transform: none; }
+
+  /* buttons */
+  .h-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 26px;
+    font-stretch: 125%;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid currentColor;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .h-btn-line { color: var(--h-cream); }
+  .h-btn-line:hover { background: var(--h-cream); color: var(--h-dark); border-color: var(--h-cream); }
+  .h-btn-ink { color: var(--h-ink); }
+  .h-btn-ink:hover { background: var(--h-ink); color: var(--h-bg); }
+
+  /* photos open from the bottom (the global .reveal handles text) */
+  .h-clip { overflow: hidden; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--h-ease); }
+  .h-clip img { transform: scale(1.14); transition: transform 1.6s var(--h-ease); }
+  .h-clip.is-in { clip-path: inset(0 0 0 0); }
+  .h-clip.is-in img { transform: scale(1); }
+
+  /* ---------- HERO ---------- */
+  .h-stage { position: relative; height: 160vh; height: 160svh; background: var(--h-dark); }
+  .h-hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: var(--h-cream);
+  }
+  .h-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: h-hero-in 2s var(--h-ease) both;
+    transform: scale(calc(1 + var(--p, 0) * 0.12));
+  }
+  .h-hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26, 20, 8, 0.5) 0%, rgba(26, 20, 8, 0) 24%),
+      linear-gradient(to top, rgba(26, 20, 8, 0.85) 0%, rgba(26, 20, 8, 0) 60%),
+      linear-gradient(135deg, rgba(26, 20, 8, 0.55) 30%, rgba(107, 76, 42, 0.15) 100%);
+  }
+  .h-hero-shade::after { content: ''; position: absolute; inset: 0; background: #0d0b04; opacity: calc(var(--p, 0) * 0.7); }
+  .h-hero-body {
+    position: relative;
+    padding-bottom: clamp(36px, 6vh, 64px);
+    opacity: calc(1 - var(--p, 0) * 1.6);
+    translate: 0 calc(var(--p, 0) * -90px);
+  }
+  .h-hero-title {
+    margin: 0;
+    font-stretch: 62%;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.84;
+    letter-spacing: -0.005em;
+    font-size: clamp(52px, 7.4vw, 124px);
+  }
+  .h-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  .h-line > span { display: block; animation: h-line-up 1.1s var(--h-ease) both; }
+  .h-line:nth-child(1) > span { animation-delay: 0.3s; }
+  .h-line:nth-child(2) > span { animation-delay: 0.45s; }
+  .h-line-gold { color: var(--h-gold-lt); }
+  .h-hero-cue {
+    position: absolute;
+    /* at the right edge of the content column, its foot level with the bottom of the title */
+    right: max(var(--h-pad), calc((100% - 1320px) / 2));
+    bottom: clamp(36px, 6vh, 64px);
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(rgba(245, 240, 232, 0), rgba(245, 240, 232, 0.6));
+    animation: h-drip 2.2s ease-in-out infinite;
+    transform-origin: top;
+    opacity: calc(1 - var(--p, 0) * 3);
+  }
+  @keyframes h-drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @keyframes h-hero-in { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
+  @keyframes h-line-up { from { transform: translateY(105%); } to { transform: none; } }
+  @keyframes h-fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- 1 · LATEST ARTICLES ---------- */
+  .h-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--h-muted); }
+  .h-meta > * + *::before { content: '·'; margin: 0 10px; opacity: 0.6; }
+  .h-meta-tag { color: var(--h-gold); }
+  .h-read { display: inline-flex; align-items: center; gap: 10px; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .h-read svg { width: 16px; height: 16px; transition: translate 0.4s var(--h-ease); }
+
+  /* large story on the left, two stacked on the right filling the same height */
+  .h-blog { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(16px, 1.8vw, 24px); }
+
+  .h-feat { position: relative; display: block; border-radius: 18px; overflow: hidden; color: var(--h-cream); text-decoration: none; isolation: isolate; }
+  .h-feat-photo { height: 100%; aspect-ratio: 5 / 4; background: #1a1408; }
+  .h-feat-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .h-feat-photo.is-in img { transition: transform 1.2s var(--h-ease); }
+  .h-feat::after, .h-card::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(13, 11, 4, 0.9) 0%, rgba(13, 11, 4, 0.5) 40%, rgba(13, 11, 4, 0) 72%); }
+  .h-feat-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(24px, 3vw, 44px); max-width: 680px; }
+  .h-feat .h-meta, .h-card .h-meta { color: rgba(245, 240, 232, 0.72); }
+  .h-feat .h-meta-tag, .h-card .h-meta-tag { color: var(--h-gold-lt); }
+  .h-feat-title { margin: 14px 0 12px; font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.92; font-size: clamp(34px, 3.4vw, 54px); }
+  .h-feat-sub { margin: 0 0 22px; font-size: 16px; line-height: 1.55; color: rgba(245, 240, 232, 0.78); max-width: 52ch; }
+  .h-feat .h-read { color: var(--h-gold-lt); }
+
+  .h-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); }
+  .h-cards li { display: flex; min-height: 0; }
+  .h-card { position: relative; flex: 1; display: block; min-height: 260px; border-radius: 18px; overflow: hidden; color: var(--h-cream); text-decoration: none; isolation: isolate; background: #1a1408; }
+  .h-card-photo { position: absolute; inset: 0; }
+  .h-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--h-ease); }
+  .h-card-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2vw, 28px); }
+  .h-card-title { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: clamp(24px, 2vw, 32px); transition: color 0.25s; }
+  .h-card-sub { font-size: 14px; line-height: 1.45; color: rgba(245, 240, 232, 0.75); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (hover: hover) {
+    .h-feat:hover .h-feat-photo.is-in img { transform: scale(1.04); }
+    .h-feat:hover .h-read svg { translate: 6px 0; }
+    .h-card:hover .h-card-photo img { transform: scale(1.05); }
+    .h-card:hover .h-card-title { color: var(--h-gold-lt); }
+  }
+  .h-feat:focus-visible, .h-card:focus-visible { outline: 2px solid var(--h-gold); outline-offset: 6px; }
+
+  /* next events (inside the articles scene) */
+  .h-events { margin-top: clamp(64px, 7vw, 104px); }
+  .h-events-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--h-ink); }
+  .h-events-head .h-label { margin: 0; }
+  .h-ev { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: center; gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid var(--h-line); }
+  .h-ev::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 0; height: 2px; background: var(--h-gold); transition: width 0.5s var(--h-ease); }
+  .h-ev:hover::after { width: 100%; }
+  .h-ev-date { display: flex; align-items: baseline; gap: 10px; }
+  .h-ev-day { font-stretch: 62%; font-weight: 900; font-size: 56px; line-height: 0.8; color: var(--h-gold); }
+  .h-ev-month { font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--h-muted); }
+  .h-ev-name { margin: 0 0 4px; font-stretch: 62%; font-weight: 900; font-size: clamp(22px, 2.1vw, 30px); line-height: 0.95; text-transform: uppercase; }
+  .h-ev-loc { margin: 0; font-size: 15px; color: var(--h-muted); }
+  .h-ev-type { font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .h-ev-type.t-nazionale { color: #2d6b3c; }
+  .h-ev-type.t-europeo { color: #22508f; }
+  .h-ev-type.t-usa { color: #9a3220; }
+  .h-ev-type.t-altro { color: var(--h-muted); }
+
+  /* ---------- 2 · FEATURED STALLIONS ---------- */
+  .h-marq { overflow: hidden; }
+  .h-marq-track { display: flex; width: max-content; animation: h-marq 60s linear infinite; }
+  .h-marq:hover .h-marq-track { animation-play-state: paused; }
+  .h-marq-list { display: flex; gap: 28px; margin: 0; padding: 0 14px; list-style: none; }
+  .h-horse { display: flex; flex-direction: column; width: 300px; color: var(--h-cream); text-decoration: none; }
+  .h-horse-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 16px; background: #1a1408; }
+  .h-horse-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--h-ease), filter 0.5s; filter: saturate(0.85); }
+  .h-horse:hover .h-horse-photo img { transform: scale(1.06); filter: none; }
+  .h-horse-tag { margin-bottom: 8px; font-stretch: 125%; font-weight: 600; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--h-gold-lt); }
+  .h-horse-name { font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 28px; line-height: 0.9; transition: color 0.25s; }
+  .h-horse:hover .h-horse-name { color: var(--h-gold-lt); }
+  .h-horse-sire { margin-top: 6px; font-size: 14px; color: rgba(245, 240, 232, 0.62); }
+  .h-horse-info { margin-top: 2px; font-size: 13px; color: rgba(245, 240, 232, 0.42); }
+  .h-empty { color: rgba(245, 240, 232, 0.4); }
+  @keyframes h-marq { to { transform: translateX(-50%); } }
+
+  /* ---------- 3 · SITE INDEX ---------- */
+  .h-idx { margin-top: 0; margin-bottom: 0; padding: 0; list-style: none; }
+  .h-idx-item { position: relative; }
+  /* the top rule and each row's rule draw themselves from the left when the list comes in */
+  .h-idx::before { content: ''; display: block; height: 2px; background: var(--h-ink); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--h-ease); }
+  .h-idx-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--h-line);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s var(--h-ease) calc(var(--i) * 0.08s);
+  }
+  .h-idx.is-in::before, .h-idx.is-in .h-idx-item::after { transform: none; }
+  .h-idx-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.1fr) 24px;
+    align-items: center;
+    gap: 6px 32px;
+    padding: 18px 0;
+    color: var(--h-ink);
+    text-decoration: none;
+    opacity: 0;
+    translate: 0 30px;
+    transition: opacity 0.8s var(--h-ease) calc(0.15s + var(--i) * 0.08s), translate 0.8s var(--h-ease) calc(0.15s + var(--i) * 0.08s);
+  }
+  .h-idx.is-in .h-idx-row { opacity: 1; translate: 0 0; }
+  .h-idx-n { font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.1em; color: var(--h-muted); }
+  .h-idx-t { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: clamp(28px, 2.8vw, 40px); transition: color 0.3s, translate 0.5s var(--h-ease); }
+  .h-idx-d { font-size: 15px; line-height: 1.5; color: var(--h-muted); }
+  .h-idx-a { width: 22px; height: 22px; color: var(--h-gold); opacity: 0; translate: -12px 0; transition: opacity 0.3s, translate 0.4s var(--h-ease); }
+  @media (hover: hover) {
+    .h-idx-row:hover .h-idx-t { color: var(--h-gold); translate: 10px 0; }
+    .h-idx-row:hover .h-idx-a { opacity: 1; translate: 0 0; }
+  }
+  /* the photo of the hovered section follows the pointer */
+  .h-idx-float {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 300px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.85;
+    transition: opacity 0.3s, scale 0.4s var(--h-ease);
+  }
+  .h-idx-float.on { opacity: 1; scale: 1; }
+  .h-idx-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+  .h-idx-float img.on { opacity: 1; }
+  @media (hover: none), (max-width: 900px) { .h-idx-float { display: none; } }
+
+  /* ---------- 4 · WHAT REINING IS + QUOTE ---------- */
+  .h-reining .h-word { top: auto; bottom: clamp(28px, 4vw, 60px); }
+  .h-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .h-intro-text .h-title { margin-bottom: 28px; }
+  .h-intro-text > p:not(.h-label) { margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: rgba(245, 240, 232, 0.72); max-width: 56ch; }
+  .h-intro-text .h-btn { margin-top: 14px; }
+  .h-intro-fig { margin: 0; }
+  .h-intro-photo { aspect-ratio: 5 / 4; }
+  .h-intro-photo img { width: 100%; height: 118%; object-fit: cover; display: block; translate: 0 calc((var(--p, 0.5) - 0.5) * -14%); }
+  .h-intro-fig figcaption { margin-top: 12px; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245, 240, 232, 0.5); }
+  .h-quote { position: relative; margin-top: clamp(96px, 11vw, 160px); margin-bottom: 0; padding-left: clamp(0px, 8vw, 120px); max-width: 1100px; }
+  .h-quote-mark { position: absolute; left: 0; top: -0.18em; font-stretch: 62%; font-weight: 900; font-size: clamp(120px, 12vw, 200px); line-height: 1; color: var(--h-gold-lt); }
+  .h-quote blockquote { margin: 0; }
+  .h-quote blockquote p { margin: 0 0 26px; font-stretch: 100%; font-weight: 300; font-size: clamp(22px, 2.3vw, 34px); line-height: 1.45; letter-spacing: -0.005em; color: var(--h-cream); text-wrap: pretty; }
+  .h-quote-attr { font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.12em; color: var(--h-gold-lt); }
+
+  /* ---------- 5 · WHO WE ARE ---------- */
+  .h-about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
+  .h-about-head { position: sticky; top: calc(var(--nav-h) + 48px); }
+  .h-about-head .h-title { margin-bottom: 32px; }
+  .h-about-list { border-top: 2px solid var(--h-ink); }
+  .h-about-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 26px 0; border-bottom: 1px solid var(--h-line); }
+  .h-about-n { display: block; line-height: 0; color: var(--h-gold); }
+  .h-about-n svg { display: block; margin-top: -2px; }
+  .h-about-item h3 { margin: 0 0 10px; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 26px; line-height: 0.9; }
+  .h-about-item p { margin: 0; font-size: 16px; line-height: 1.7; color: rgba(28, 23, 15, 0.75); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1024px) {
+    .h-idx-row { grid-template-columns: 48px minmax(0, 1fr) 28px; }
+    .h-idx-d { grid-column: 2; grid-row: 2; }
+    .h-idx-a { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 860px) {
+    .h-blog { grid-template-columns: 1fr; }
+    .h-cards { grid-template-rows: none; }
+    .h-feat-photo { aspect-ratio: 4 / 3; }
+    .h-intro-grid { grid-template-columns: 1fr; }
+    .h-intro-fig { order: -1; }
+    .h-about-grid { grid-template-columns: 1fr; }
+    .h-about-head { position: static; }
+  }
+  @media (max-width: 720px) {
+    .h-sc { padding: 80px 0; clip-path: inset(0 calc((1 - var(--e)) * 5vw) round calc((1 - var(--e)) * 20px)); }
+    .h-word { font-size: clamp(100px, 32vw, 170px); }
+    .h-head { flex-direction: column; align-items: flex-start; }
+    .h-hero-title { font-size: clamp(52px, 15.5vw, 84px); }
+    .h-hero-body { padding-bottom: 32px; }
+    .h-hero-cue { bottom: 32px; height: 44px; }
+    .h-btn { padding: 14px 20px; }
+    .h-feat-photo { aspect-ratio: 4 / 5; min-height: 0; }
+    /* labels wrap here: plain spacing instead of dots, so no line starts with a dot */
+    .h-meta { gap: 4px 14px; }
+    .h-meta > * + *::before { content: none; }
+    .h-feat-sub { font-size: 15px; }
+    .h-card { min-height: 0; aspect-ratio: 4 / 3; }
+    .h-card-sub { display: none; }
+    .h-ev { grid-template-columns: 1fr; }
+    .h-ev-day { font-size: 44px; }
+    .h-idx-row { grid-template-columns: 34px minmax(0, 1fr); gap: 6px 12px; }
+    .h-idx-t { font-size: clamp(26px, 7.5vw, 34px); }
+    .h-idx-a { display: none; }
+    .h-horse { width: 240px; }
+    .h-horse-name { font-size: 26px; }
+    .h-marq-list { gap: 20px; padding: 0 10px; }
+    .h-about-item { grid-template-columns: 52px minmax(0, 1fr); }
+    .h-about-n svg { width: 26px; height: 26px; }
+    .h-quote { padding-left: 0; padding-top: 64px; }
+    .h-quote-mark { top: -0.1em; font-size: 120px; }
+  }
+  /* phones: hero as tall as the screen with the browser bars hidden (lvh), so the first
+     section doesn't peek through a translucent toolbar; title and cue lifted by the bars' height */
+  @supports (height: 100lvh) {
+    .h-stage { height: 160lvh; }
+    .h-hero { height: 100lvh; }
+    .h-sc-first { margin-top: -60lvh; }
+    .h-hero-body { padding-bottom: calc(clamp(36px, 6vh, 64px) + 100lvh - 100svh); }
+    .h-hero-cue { bottom: calc(clamp(36px, 6vh, 64px) + 100lvh - 100svh); }
+    @media (max-width: 720px) {
+      .h-hero-body { padding-bottom: calc(32px + 100lvh - 100svh); }
+      .h-hero-cue { bottom: calc(32px + 100lvh - 100svh); }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
+    .h-sc { clip-path: none; }
+    .h-clip { clip-path: none; }
+    .h-clip img, .h-rise > span { transform: none; }
+    .h-idx::before, .h-idx-item::after { transform: none; }
+    .h-idx-row { opacity: 1; translate: none; }
+    .h-hero-img, .h-hero-body, .h-word, .h-intro-photo img { transform: none; translate: none; opacity: 1; }
+    .h-hero-shade::after { opacity: 0; }
+    .h-marq { overflow-x: auto; }
   }
 </style>
 
@@ -388,6 +701,7 @@ const fmtDate = (d: Date) => d.toLocaleDateString(blogLocale, { day: 'numeric', 
   const MESI_IT = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
   const MESI_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const months = isEn ? MESI_EN : MESI_IT;
+  const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function parseDate(str) {
     if (!str) return null;
@@ -396,92 +710,117 @@ const fmtDate = (d: Date) => d.toLocaleDateString(blogLocale, { day: 'numeric', 
     return new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
   }
 
-  function badgeClass(ev) {
+  // type of event; when empty, guessed from the place (USA or else European)
+  function eventType(ev) {
     let t = (ev.tipo || '').toLowerCase().trim();
     const luogo = (ev.luogo || '').toUpperCase();
-    
-    // Se il tipo è vuoto, proviamo a dedurlo dalla location
-    if (!t) {
-      if (luogo.includes('USA') || luogo.includes('UNITED STATES')) {
-        t = 'usa';
-      } else {
-        t = 'europeo'; // Default se non è USA e manca il tipo
-      }
-    }
-    
-    if (t === 'nazionale') return 'badge-nazionale';
-    if (t === 'europeo') return 'badge-europeo';
-    if (t === 'major') return 'badge-major';
-    if (t === 'usa') return 'badge-usa';
-    return 'badge-altro';
+    if (!t) t = (luogo.includes('USA') || luogo.includes('UNITED STATES')) ? 'usa' : 'europeo';
+    const cls = ['nazionale', 'europeo', 'usa'].includes(t) ? t : 'altro';
+    const label = ev.tipo || (t === 'usa' ? 'USA' : 'Europeo');
+    return { cls, label };
   }
 
+  // next events: the block stays hidden when nothing is coming up
   function loadEventi() {
+    const box = document.getElementById('eventiBox');
     const container = document.getElementById('eventiList');
-    if (!container) return;
+    if (!box || !container) return;
     try {
       const today = new Date();
-      today.setHours(0,0,0,0);
-
+      today.setHours(0, 0, 0, 0);
       const futuri = eventiData
-        .filter(ev => { const fine = parseDate(ev.dataFine); return fine && fine >= today; })
+        .filter((ev) => { const fine = parseDate(ev.dataFine); return fine && fine >= today; })
         .sort((a, b) => parseDate(a.dataInizio) - parseDate(b.dataInizio))
         .slice(0, 5);
-
-      if (futuri.length === 0) {
-        container.innerHTML = `<div class="evento-row"><div><div class="ev-name">${isEn ? 'No upcoming events' : 'Nessun evento in programma'}</div></div></div>`;
-        return;
-      }
-
-      container.innerHTML = futuri.map(ev => {
+      if (futuri.length === 0) { box.hidden = true; return; }
+      container.innerHTML = futuri.map((ev, i) => {
         const inizio = parseDate(ev.dataInizio);
-        const giorno = inizio ? inizio.getDate().toString().padStart(2,'0') : '—';
+        const giorno = inizio ? inizio.getDate().toString().padStart(2, '0') : '—';
         const mese = inizio ? months[inizio.getMonth()] + ' ' + inizio.getFullYear() : '';
-        const tipo = ev.tipo || '';
+        const ty = eventType(ev);
         return `
-          <div class="evento-row">
-            <div>
-              <div class="ev-date">${giorno}</div>
-              <div class="ev-month">${mese}</div>
-            </div>
-            <div>
-              <div class="ev-name">${ev.titolo || ''}</div>
-              <div class="ev-location"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;margin-bottom:2px;"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>${ev.luogo || ''}</div>
-            </div>
-            <span class="ev-badge ${badgeClass(ev)}">${ev.tipo || (badgeClass(ev) === 'badge-usa' ? 'USA' : 'Europeo')}</span>
+          <div class="h-ev reveal" style="transition-delay:${i * 70}ms">
+            <div class="h-ev-date"><span class="h-ev-day">${giorno}</span><span class="h-ev-month">${mese}</span></div>
+            <div><p class="h-ev-name">${esc(ev.titolo)}</p><p class="h-ev-loc">${esc(ev.luogo)}</p></div>
+            <span class="h-ev-type t-${ty.cls}">${esc(ty.label)}</span>
           </div>`;
       }).join('');
-    } catch(e) {
-      const container = document.getElementById('eventiList');
-      if (container) container.innerHTML = `<div class="evento-row"><div><div class="ev-name" style="color:rgba(245,240,232,0.4)">${isEn ? 'Could not load events' : 'Impossibile caricare gli eventi'}</div></div></div>`;
+      box.hidden = false;
+    } catch (e) {
+      box.hidden = true;
     }
   }
 
-  // Tutto dentro astro:page-load per compatibilità con View Transitions
   document.addEventListener('astro:page-load', () => {
-    // Contatori animati — reset a 0 e riavvia ad ogni navigazione
-    const cObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const el = e.target, target = parseInt(el.dataset.count);
-          let current = 0;
-          const step = target / (1800 / 16);
-          const tInterval = setInterval(() => {
-            current += step;
-            if (current >= target) { current = target; clearInterval(tInterval); }
-            el.textContent = Math.floor(current) + '+';
-          }, 16);
-          cObs.unobserve(el);
-        }
-      });
-    }, { threshold: 0.5 });
-    // Reset visivo prima di osservare (in caso di navigazione back/forward)
-    document.querySelectorAll('[data-count]').forEach(c => {
-      c.textContent = '0';
-      cObs.observe(c);
-    });
+    if (!document.querySelector('.home')) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Carica eventi dal Google Sheet
     loadEventi();
+
+    // entrances. A clipped photo counts as invisible for the observer, so its parent is watched.
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const clip = el.querySelector(':scope > .h-clip');
+        if (clip) clip.classList.add('is-in');
+        else if (el.classList.contains('reveal')) el.classList.add('visible');
+        else el.classList.add('is-in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.home .h-clip').forEach((el) => io.observe(el.parentElement));
+    document.querySelectorAll('.home .h-rise, .home .h-idx, #eventiList .reveal').forEach((el) => io.observe(el));
+
+    // site index: the hovered section's photo follows the pointer
+    const float = document.querySelector('.h-idx-float');
+    if (float && window.matchMedia('(hover: hover)').matches) {
+      let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+      const imgs = float.querySelectorAll('img');
+      const move = () => {
+        cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+        float.style.transform = `translate(${cx - 150}px, ${cy - 190}px)`;
+        raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.5 ? requestAnimationFrame(move) : 0;
+      };
+      document.querySelectorAll('.h-idx-row').forEach((row) => {
+        row.addEventListener('mouseenter', (ev) => {
+          if (!float.classList.contains('on')) { cx = x = ev.clientX; cy = y = ev.clientY; move(); }
+          imgs.forEach((im) => im.classList.toggle('on', im.dataset.for === row.dataset.img));
+          float.classList.add('on');
+        });
+        row.addEventListener('mousemove', (ev) => { x = ev.clientX; y = ev.clientY; if (!raf) raf = requestAnimationFrame(move); });
+        row.addEventListener('mouseleave', () => float.classList.remove('on'));
+      });
+    }
+
+    if (reduced) return;
+
+    // scroll-linked values for each [data-sc] block:
+    // --e (scenes) 0→1 while the scene's top climbs from the bottom of the screen to 35% of it: it widens to full page
+    // --p 0→1 while the block crosses the screen: giant words, photo parallax, hero exit
+    const blocks = [...document.querySelectorAll('.home [data-sc]')];
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      blocks.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const kind = el.dataset.sc;
+        if (kind === 'hero') { el.style.setProperty('--p', clamp(-r.top / (vh * 0.6)).toFixed(4)); return; }
+        el.style.setProperty('--e', clamp((vh - r.top) / (vh * 0.65)).toFixed(4));
+        el.style.setProperty('--p', clamp((vh - r.top) / (vh + r.height)).toFixed(4));
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    // one listener for the whole session, even across client-side page changes
+    if (window.__homeScroll) {
+      window.removeEventListener('scroll', window.__homeScroll);
+      window.removeEventListener('resize', window.__homeScroll);
+    }
+    window.__homeScroll = queue;
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   });
 </script>

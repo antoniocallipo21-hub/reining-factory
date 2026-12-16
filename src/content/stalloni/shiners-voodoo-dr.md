@@ -2,10 +2,10 @@
 name: "SHINERS VOODOO DR"
 nickname: "Voodoo"
 nickname_en: "Voodoo"
-badge: "8 MILLION DOLLAR SIRE"
-badge_en: "8 MILLION DOLLAR SIRE"
-badge_hero: "8 MILLION DOLLAR SIRE · NRHA DERBY CO-RES. CHAMPION"
-badge_hero_en: "8 MILLION DOLLAR SIRE · NRHA DERBY CO-RES. CHAMPION"
+badge: "7 MILLION DOLLAR SIRE"
+badge_en: "7 MILLION DOLLAR SIRE"
+badge_hero: "7 MILLION DOLLAR SIRE · NRHA DERBY CO-RES. CHAMPION"
+badge_hero_en: "7 MILLION DOLLAR SIRE · NRHA DERBY CO-RES. CHAMPION"
 yearOfBirth: 2007
 breed: "AQHA"
 color: "Palomino"
@@ -20,12 +20,12 @@ heroImages:
   - "/stalloni/shiners-voodoo-dr/hero1.jpg"
   - "/stalloni/shiners-voodoo-dr/hero2.jpg"
 
-description_it: "Shiners Voodoo Dr, affettuosamente chiamato 'Voodoo', è uno dei riproduttori più polivalenti e di successo dell'allevamento mondiale. Figlio del leggendario Shining Spark e della grande fattrice Voodoo Chic (da Smart Chic Olena e Lenas Black Witch), questo stallone Palomino ha dimostrato il suo valore sia nel reining che nel working cow horse. Con vincite superiori agli 87.000 dollari e una carriera culminata con il titolo di NRHA Derby Open Co-Reserve Champion, si è consacrato come NRHA 8 Million Dollar Sire e NRCHA Million Dollar Sire. I suoi figli si distinguono per la straordinaria atleticità, l'intelligenza e la versatilità che li rende competitivi ai massimi livelli in diverse discipline."
-description_en: "Shiners Voodoo Dr, affectionately known as 'Voodoo', is one of the most versatile and successful sires in world breeding. Sired by the legendary Shining Spark and out of the great mare Voodoo Chic (by Smart Chic Olena and Lenas Black Witch), this Palomino stallion proved his value in both reining and working cow horse. With earnings exceeding $87,000 and a career highlighted by the NRHA Derby Open Co-Reserve Champion title, he has established himself as an NRHA 8 Million Dollar Sire and an NRCHA Million Dollar Sire. His offspring stand out for their extraordinary athleticism, intelligence, and versatility, making them competitive at the highest levels across multiple disciplines."
+description_it: "Shiners Voodoo Dr, affettuosamente chiamato 'Voodoo', è uno dei riproduttori più polivalenti e di successo dell'allevamento mondiale. Figlio del leggendario Shining Spark e della grande fattrice Voodoo Chic (da Smart Chic Olena e Lenas Black Witch), questo stallone Palomino ha dimostrato il suo valore sia nel reining che nel working cow horse. Con vincite superiori agli 87.000 dollari e una carriera culminata con il titolo di NRHA Derby Open Co-Reserve Champion, si è consacrato come NRHA 7 Million Dollar Sire e NRCHA Million Dollar Sire. I suoi figli si distinguono per la straordinaria atleticità, l'intelligenza e la versatilità che li rende competitivi ai massimi livelli in diverse discipline."
+description_en: "Shiners Voodoo Dr, affectionately known as 'Voodoo', is one of the most versatile and successful sires in world breeding. Sired by the legendary Shining Spark and out of the great mare Voodoo Chic (by Smart Chic Olena and Lenas Black Witch), this Palomino stallion proved his value in both reining and working cow horse. With earnings exceeding $87,000 and a career highlighted by the NRHA Derby Open Co-Reserve Champion title, he has established himself as an NRHA 7 Million Dollar Sire and an NRCHA Million Dollar Sire. His offspring stand out for their extraordinary athleticism, intelligence, and versatility, making them competitive at the highest levels across multiple disciplines."
 
 stats:
   earnings: "$87,000+"
-  sireRecord: "$8M+"
+  sireRecord: "$7M+"
 
 geneticTest:
   HYP: "N/N"

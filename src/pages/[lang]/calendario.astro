@@ -1,5 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 import eventiData from '../../data/calendario.json';
@@ -76,62 +76,72 @@ eventiList.forEach(r => {
 });
 ---
 
-<Layout title={isEn ? "Reining Event Calendar 2026 | Reining Factory" : "Calendario Eventi Reining 2026 | Reining Factory"}>
+<BlogLayout title={isEn ? "Reining Event Calendar 2026" : "Calendario Eventi Reining 2026"} description={t('cal.hero_sub')}>
   
   <style>
-    /* HERO */
-   
-    /* CONTENT */
-    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 4rem; }
+    /* Same look as Hall of Fame, Blog and Leaderboard (BlogLayout): paper ground, dark ink, gold accent */
+    .content-wrap { width: min(1100px, 100% - 2 * var(--b-pad)); margin: 0 auto; }
 
-    /* LINK UTILI */
-    .link-utili { background: rgba(201,150,58,0.06); border: 1px solid var(--border); border-left: 4px solid var(--gold); padding: 1.5rem 2rem; margin-bottom: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-    .link-utili-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-right: 0.5rem; flex-shrink: 0; }
-    .link-utili a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.6); text-decoration: none; border: 1px solid rgba(201,150,58,0.2); padding: 0.4rem 1rem; transition: all 0.2s; white-space: nowrap; }
-    .link-utili a:hover { color: var(--gold); border-color: var(--gold); }
+    /* event links: icon in front, plain text, gold on hover */
+    .ev-link, .ev-link-live {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 0;
+      font-weight: 600; font-size: 16px; line-height: 1.2; color: var(--b-cream); text-decoration: none; white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .ev-link svg, .ev-link-live svg { width: 16px; height: 16px; flex: none; color: var(--b-gold); transition: color 0.2s; }
+    .ev-link:hover, .ev-link-live:hover,
+    .ev-link:hover svg, .ev-link-live:hover svg { color: var(--b-gold); }
 
-    /* TABS */
-    .tabs-wrap { margin-bottom: 2rem; }
-    .tabs-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 0.8rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; border: 1px solid rgba(201,150,58,0.2); color: rgba(245,240,232,0.5); padding: 0.5rem 1.1rem; cursor: pointer; transition: all 0.2s; }
-    .tab-btn:hover { border-color: rgba(201,150,58,0.5); color: var(--cream); }
-    .tab-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); font-weight: 700; }
+    /* useful links: plain words, same as the Leaderboard filters */
+    .link-utili { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: 40px; }
+    .link-utili-label { margin-right: 6px; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--b-muted); }
+    .link-utili a { padding: 4px 0; text-decoration: none; color: var(--b-muted); font-size: 15px; white-space: nowrap; transition: color 0.15s; }
+    .link-utili a[style] { margin-left: 0 !important; }
+    .link-utili a:hover { color: var(--b-cream); }
+    @media (max-width: 640px) {
+      .link-utili-label { width: 100%; }
+      .link-utili a { font-size: 14px; }
+    }
 
-    /* PANELS */
+    /* months: plain words, the active one underlined */
+    .tabs-wrap { margin-bottom: 40px; }
+    .tabs { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { flex: none; font: inherit; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: clamp(15px, 1.4vw, 20px); line-height: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 4px 0 6px; color: rgba(28, 23, 15, 0.3); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+    .tab-btn:hover { color: var(--b-cream); }
+    .tab-btn.active { color: var(--b-cream); border-bottom-color: var(--b-gold); }
+
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* MONTH HEADER */
-    .month-header { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--cream); margin: 0 0 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
-    .month-header em { font-style: italic; color: var(--gold); }
+    /* month: its number set huge in gold next to the name, like a wall calendar */
+    .month-header { display: flex; align-items: flex-end; gap: 20px; font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.85; font-size: clamp(44px, 5vw, 72px); color: var(--b-cream); margin: 0; padding-bottom: 18px; border-bottom: 2px solid var(--b-cream); }
+    .month-header::before { content: attr(data-n); font-size: clamp(110px, 13vw, 200px); line-height: 0.75; letter-spacing: -0.02em; color: var(--b-gold); }
 
-    /* EVENT CARD */
-    .ev-card { border: 1px solid var(--border); padding: 1.4rem 1.8rem; margin-bottom: 1rem; position: relative; transition: all 0.25s; }
-    .ev-card:hover { border-color: rgba(201,150,58,0.4); background: rgba(201,150,58,0.03); }
-    .ev-card-date { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
-    .ev-title-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.3rem; }
-    .ev-card-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--cream); margin-bottom: 0; }
-    .ev-card-location { font-size: 0.88rem; color: rgba(245,240,232,0.5); display: flex; align-items: center; gap: 4px; margin-top: 0.3rem; }
-    .ev-card-actions { display: flex; gap: 0.6rem; align-items: center; flex-shrink: 0; }
-    .ev-link { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark); background: var(--gold); padding: 0.3rem 0.8rem; text-decoration: none; transition: background 0.2s; white-space: nowrap; }
-    .ev-link:hover { background: var(--gold-light); }
-    .ev-link-live { background: rgba(201,150,58,0.15); color: var(--gold); border: 1px solid var(--gold); display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem; text-decoration: none; transition: all 0.2s; white-space: nowrap; }
-    .ev-link-live:hover { background: var(--gold); color: var(--dark); }
-    .ev-empty { color: rgba(245,240,232,0.3); font-size: 0.9rem; padding: 1rem 0; font-style: italic; }
+    /* events: a timetable, date / event / links */
+    .ev-card {
+      display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr) auto; column-gap: 40px;
+      grid-template-areas: "date title actions" "date loc actions";
+      align-items: start; padding: 28px 0; border-bottom: 1px solid var(--b-line);
+    }
+    .ev-title-row { display: contents; }
+    .ev-card-date { grid-area: date; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 24px; line-height: 1; color: var(--b-gold); margin: 0; }
+    .ev-card-title { grid-area: title; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 3vw, 44px); line-height: 0.92; color: var(--b-cream); }
+    .ev-card-location { grid-area: loc; display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 16px; color: var(--b-muted); }
+    .ev-card-actions { grid-area: actions; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; align-self: center; }
+    .ev-empty { color: var(--b-muted); padding: 18px 0; }
 
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    @media(max-width:1024px) {
-      .content-wrap { padding: 4rem 2rem; }
-    }
     @media (max-width: 768px) {
-      .content-wrap { padding: 2rem 1.5rem; }
-      .tabs-wrap { top: 60px; }
-      .ev-title-row { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
-      .ev-card-actions { width: 100%; justify-content: flex-start; }
+      .ev-card { grid-template-columns: 1fr; grid-template-areas: "date" "title" "loc" "actions"; row-gap: 10px; }
+      .ev-card-location { margin-top: 0; }
+      .ev-card-actions { flex-direction: row; gap: 24px; margin-top: 6px; }
+      .tabs { justify-content: flex-start; gap: 18px; }
+      .tab-btn { font-size: 20px; }
+      .month-header { align-items: baseline; }
     }
   </style>
 
@@ -144,14 +154,13 @@ eventiList.forEach(r => {
     <!-- LINK UTILI -->
     <div class="link-utili reveal">
       <span class="link-utili-label">{t('cal.links_label')}</span>
-      <a href="https://www.showmanager.info/Home.aspx" target="_blank" style="margin-left:auto;">ShowManager &rarr;</a>
-      <a href="https://www.irha.it/it/campionato/stagione-2026/show-2026/calendario-irha-2026.html" target="_blank">IRHA Calendar &rarr;</a>
-      <a href="https://bonagacommunication.tv/it" target="_blank">Bonaga TV &rarr;</a>
+      <a href="https://www.showmanager.info/Home.aspx" target="_blank" style="margin-left:auto;">ShowManager</a>
+      <a href="https://www.irha.it/it/campionato/stagione-2026/show-2026/calendario-irha-2026.html" target="_blank">IRHA Calendar</a>
+      <a href="https://bonagacommunication.tv/it" target="_blank">Bonaga TV</a>
     </div>
 
     <!-- TABS -->
     <div class="tabs-wrap reveal">
-      <div class="tabs-label">{t('cal.tabs_label')}</div>
       <div class="tabs" id="tabsContainer">
         {MESI.map((nome, index) => (
           <button class="tab-btn" data-month={index}>{nome}</button>
@@ -165,7 +174,7 @@ eventiList.forEach(r => {
         const evs = eventsByMonth[index];
         return (
           <div class="tab-panel" id={`panel-${index}`}>
-            <div class="month-header"><em>{nome}</em></div>
+            <div class="month-header" data-n={String(index + 1).padStart(2, '0')}>{nome}</div>
             {evs.length === 0 ? (
               <p class="ev-empty">{t('cal.empty')}</p>
             ) : (
@@ -175,7 +184,7 @@ eventiList.forEach(r => {
                   <div class="ev-title-row">
                     <div class="ev-card-title">{ev.titolo}</div>
                     <div class="ev-card-actions">
-                      {ev.linkSchedule && <a href={ev.linkSchedule} target="_blank" class="ev-link">Draw & Schedule &rarr;</a>}
+                      {ev.linkSchedule && <a href={ev.linkSchedule} target="_blank" class="ev-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Draw & Schedule</a>}
                       {ev.linkLivestream && (
                         <a href={ev.linkLivestream} target="_blank" class="ev-link-live">
                           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -211,9 +220,18 @@ eventiList.forEach(r => {
       if(btnCurrent) btnCurrent.classList.add('active');
       if(panelCurrent) panelCurrent.classList.add('active');
 
+      // on phones the months scroll sideways: bring the active one into view
+      function showActiveMonth() {
+        const strip = document.querySelector('.tabs');
+        const on = document.querySelector('.tab-btn.active');
+        if (strip && on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - 16;
+      }
+      showActiveMonth();
+
       function activateTab(monthIndex) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', parseInt(b.getAttribute('data-month')) === monthIndex));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${monthIndex}`));
+        showActiveMonth();
         
         const el = document.getElementById('panelsContainer');
         const top = el.getBoundingClientRect().top + window.scrollY - 160;
@@ -239,4 +257,4 @@ eventiList.forEach(r => {
     });
   </script>
 
-</Layout>
+</BlogLayout>

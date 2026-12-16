@@ -1,85 +1,101 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '@fontsource-variable/archivo/wdth.css';
 ---
 
 <Layout title="404 — Reining Factory">
   <style>
-    .not-found {
-      min-height: 80vh;
+    /* the number is the page: giant 404 with the arena photo inside the digits */
+    .nf {
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 4rem 2rem;
+      padding: calc(var(--nav-h, 140px) + 24px) 0 clamp(48px, 8vh, 96px);
+      background: #0d0b04;
+      color: #f5f0e8;
+      font-family: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      overflow: clip;
     }
-
-    .not-found-code {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(7rem, 22vw, 14rem);
+    .nf-wrap {
+      width: min(1320px, 100% - 2 * clamp(20px, 5vw, 64px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0 clamp(32px, 5vw, 80px);
+      align-items: end;
+    }
+    .nf-code {
+      margin: 0;
+      font-stretch: 62%;
       font-weight: 900;
+      /* line-height 1 so the whole glyph sits inside the box the photo is clipped to */
       line-height: 1;
-      color: var(--gold);
+      margin-bottom: -0.11em;
       letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-      opacity: 0.9;
+      font-size: clamp(200px, min(60vw, 72vh), 720px);
+      background: url('/immagini/reining-hero.jpg') 55% 60% / cover no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: saturate(0.9) brightness(1.05);
+      user-select: none;
     }
-
-    .not-found-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(1.2rem, 4vw, 1.8rem);
-      font-weight: 600;
-      letter-spacing: 0.15em;
+    .nf-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(245, 240, 232, 0.14);
+    }
+    .nf-title {
+      margin: 0;
+      font-stretch: 62%;
+      font-weight: 900;
       text-transform: uppercase;
-      color: var(--cream);
-      margin-bottom: 0.8rem;
+      line-height: 0.88;
+      font-size: clamp(40px, 5vw, 72px);
     }
-
-    .not-found-subtitle {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-      font-weight: 300;
-      color: rgba(245, 240, 232, 0.5);
-      max-width: 420px;
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
-    }
-
-    .not-found-divider {
-      width: 40px;
-      height: 2px;
-      background: var(--gold);
-      margin: 0 auto 2rem;
-      opacity: 0.5;
-    }
-
-    .not-found-btn {
-      display: inline-block;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.25em;
+    .nf-side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .nf-text { margin: 0; max-width: 460px; font-size: 17px; line-height: 1.6; color: rgba(245, 240, 232, 0.72); }
+    .nf-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 26px;
+      font-stretch: 125%;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--dark);
-      background: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 0.85rem 2.2rem;
       text-decoration: none;
-      transition: background 0.2s, color 0.2s;
+      color: #f5f0e8;
+      border: 1.5px solid currentColor;
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s;
     }
-
-    .not-found-btn:hover {
-      background: transparent;
-      color: var(--gold);
+    .nf-btn:hover { background: #f5f0e8; color: #0d0b04; border-color: #f5f0e8; }
+    @media (max-width: 900px) {
+      .nf-wrap { grid-template-columns: minmax(0, 1fr); }
+      .nf-code { font-size: min(68vw, 46vh); margin-bottom: 0; }
+      .nf-row { margin-top: 20px; }
+    }
+    @media (max-width: 720px) {
+      .nf-text { font-size: 16px; }
+      .nf-btn { padding: 14px 20px; }
     }
   </style>
 
-  <section class="not-found">
-    <div class="not-found-code">404</div>
-    <h1 class="not-found-title" id="nf-title">Pagina non trovata</h1>
-    <div class="not-found-divider"></div>
-    <p class="not-found-subtitle" id="nf-subtitle">Questa pista non esiste nel nostro database.<br><span id="nf-desc">L'indirizzo che cerchi potrebbe essere stato spostato o rimosso.</span></p>
-    <a href="/" class="not-found-btn" id="nf-btn">Torna alla home</a>
+  <section class="nf">
+    <div class="nf-wrap">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <div class="nf-row">
+        <h1 class="nf-title" id="nf-title">Pagina non trovata</h1>
+        <div class="nf-side">
+          <p class="nf-text" id="nf-subtitle">Questa pista non esiste nel nostro database.<br><span id="nf-desc">L'indirizzo che cerchi potrebbe essere stato spostato o rimosso.</span></p>
+          <a href="/" class="nf-btn" id="nf-btn">Torna alla home</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <script>

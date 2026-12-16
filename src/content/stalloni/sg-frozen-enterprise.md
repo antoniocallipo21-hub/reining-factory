@@ -2,10 +2,10 @@
 name: "SG FROZEN ENTERPRIZE"
 nickname: "Iceman"
 nickname_en: "Iceman"
-badge: "4 MILLION DOLLAR SIRE"
-badge_en: "4 MILLION DOLLAR SIRE"
-badge_hero: "4 MILLION DOLLAR SIRE · NRBC OPEN CHAMPION"
-badge_hero_en: "4 MILLION DOLLAR SIRE · NRBC OPEN CHAMPION"
+badge: "5 MILLION DOLLAR SIRE"
+badge_en: "5 MILLION DOLLAR SIRE"
+badge_hero: "5 MILLION DOLLAR SIRE · NRBC OPEN CHAMPION"
+badge_hero_en: "5 MILLION DOLLAR SIRE · NRBC OPEN CHAMPION"
 yearOfBirth: 2009
 breed: "AQHA"
 color: "Red Dun"
@@ -20,12 +20,12 @@ heroImages:
   - "/stalloni/sg-frozen-enterprise/hero1.jpg"
   - "/stalloni/sg-frozen-enterprise/hero2.jpg"
 
-description_it: "SG Frozen Enterprise, universalmente conosciuto come 'Iceman', è uno degli stalloni più iconici e vincenti nati in Europa e consacratisi negli USA. Sotto la sella di Andrea Fappani, questo eccezionale figlio di Frozen Sailor (nato dalla fattrice RS Rose SJ, figlia di SJ Enterprise e Pretty Miss Rosalena) ha dominato le arene americane vincendo il prestigioso NRBC Open Level 4 nel 2015. La sua carriera è costellata di successi, dal titolo di AQHA World Champion Junior Reining alla medaglia d'oro ai WEG. Come riproduttore, ha già raggiunto il traguardo di NRHA 4 Million Dollar Sire, trasmettendo ai suoi figli un'atleticità superiore, una struttura possente e quella freddezza mentale che gli è valsa il suo celebre soprannome."
-description_en: "SG Frozen Enterprise, universally known as 'Iceman', is one of the most iconic and winning stallions born in Europe and consecrated in the USA. Ridden by Andrea Fappani, this exceptional son of Frozen Sailor (out of the mare RS Rose SJ, by SJ Enterprise and Pretty Miss Rosalena) dominated American arenas, winning the prestigious NRBC Open Level 4 in 2015. His career is filled with successes, from the AQHA World Champion Junior Reining title to the WEG Gold Medal. As a sire, he has already achieved the milestone of NRHA 4 Million Dollar Sire, passing on superior athleticism, a powerful structure, and the mental coolness that earned him his famous nickname."
+description_it: "SG Frozen Enterprise, universalmente conosciuto come 'Iceman', è uno degli stalloni più iconici e vincenti nati in Europa e consacratisi negli USA. Sotto la sella di Andrea Fappani, questo eccezionale figlio di Frozen Sailor (nato dalla fattrice RS Rose SJ, figlia di SJ Enterprise e Pretty Miss Rosalena) ha dominato le arene americane vincendo il prestigioso NRBC Open Level 4 nel 2015. La sua carriera è costellata di successi, dal titolo di AQHA World Champion Junior Reining alla medaglia d'oro ai WEG. Come riproduttore, ha già raggiunto il traguardo di NRHA 5 Million Dollar Sire, trasmettendo ai suoi figli un'atleticità superiore, una struttura possente e quella freddezza mentale che gli è valsa il suo celebre soprannome."
+description_en: "SG Frozen Enterprise, universally known as 'Iceman', is one of the most iconic and winning stallions born in Europe and consecrated in the USA. Ridden by Andrea Fappani, this exceptional son of Frozen Sailor (out of the mare RS Rose SJ, by SJ Enterprise and Pretty Miss Rosalena) dominated American arenas, winning the prestigious NRBC Open Level 4 in 2015. His career is filled with successes, from the AQHA World Champion Junior Reining title to the WEG Gold Medal. As a sire, he has already achieved the milestone of NRHA 5 Million Dollar Sire, passing on superior athleticism, a powerful structure, and the mental coolness that earned him his famous nickname."
 
 stats:
   earnings: "$274,583"
-  sireRecord: "$4M+"
+  sireRecord: "$5M+"
 
 geneticTest:
   HYP: "N/N"

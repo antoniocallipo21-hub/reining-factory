@@ -1,5 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 
@@ -16,255 +16,166 @@ const isEn = lang === 'en';
 ---
 
 <style is:global>
-  .reining-page-root {
-    background: var(--dark, #1a1408);
-    color: var(--cream, #f5f0e8);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 300;
-  }
+  /* Same look as Hall of Fame, Blog and Leaderboard (BlogLayout): paper ground, dark ink, gold accent */
+  .reining-page-root { color: var(--b-cream); }
+  .reining-page-root [id] { scroll-margin-top: calc(var(--nav-h) + 110px); }
 
-  /* Offset per navbar fissa + subnav */
-  .reining-page-root [id] { scroll-margin-top: 260px; }
-
-
-  /* STICKY SUBNAV */
+  /* chapter menu: the site's original floating dark bar, set in the new type */
   .reining-page-root .subnav {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 142px;
-    z-index: 900;
-    margin: 0.8rem 4rem 0;
+    position: -webkit-sticky; position: sticky; top: calc(var(--nav-h) + 12px); z-index: 900;
+    width: min(1320px, 100% - 2 * var(--b-pad)); margin: 14px auto 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 18px clamp(24px, 4vw, 56px);
     border-radius: 6px;
-    
-    /* Stile scuro richiesto */
-    background: rgba(26,22,10,0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(201,150,58,0.18);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    
-    /* Layout dello screenshot */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 4rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    background: rgba(28, 23, 15, 0.94);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 150, 58, 0.22);
+    box-shadow: 0 8px 28px rgba(28, 23, 15, 0.28);
+    overflow-x: auto; scrollbar-width: none;
   }
   .reining-page-root .subnav::-webkit-scrollbar { display: none; }
   .reining-page-root .subnav a {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(245,240,232,0.6);
-    text-decoration: none;
-    padding: 0.5rem 0.5rem;
-    white-space: nowrap;
+    flex: none; padding: 6px 2px;
+    font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(244, 239, 230, 0.62); text-decoration: none; white-space: nowrap;
     border-bottom: 2px solid transparent;
-    transition: all 0.3s;
-    font-weight: 600;
+    transition: color 0.25s, border-color 0.25s;
   }
   .reining-page-root .subnav a:hover,
-  .reining-page-root .subnav a.active {
-    color: var(--gold);
-    border-bottom-color: var(--gold);
-    font-weight: 600;
+  .reining-page-root .subnav a.active { color: #d3a04a; border-bottom-color: #d3a04a; }
+  .reining-page-root .subnav a:focus-visible { outline: 2px solid #d3a04a; outline-offset: 3px; }
+
+  .reining-page-root .content-wrap { width: min(1320px, 100% - 2 * var(--b-pad)); margin: 0 auto; padding: 72px 0 0; }
+
+  /* sections as chapters of a field manual: the big gold number and the title
+     stay pinned on the left while the chapter scrolls on the right */
+  .reining-page-root .guide-section {
+    display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 88px);
+    padding-top: 28px; margin-bottom: 120px; border-top: 2px solid var(--b-cream);
   }
-
-  /* CONTENT LAYOUT */
-  .reining-page-root .content-wrap { max-width: 1100px; margin: 0 auto; padding: 5rem 4rem; }
-
-  /* SECTION DIVIDER */
-  .reining-page-root .guide-section { margin-bottom: 6rem; }
+  .reining-page-root .guide-section > * { grid-column: 2; }
+  .reining-page-root .guide-section > *:nth-child(2) { margin-top: 0; }
   .reining-page-root .guide-section-header {
-    display: flex; align-items: center; gap: 1.5rem;
-    margin-bottom: 2.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
+    grid-column: 1; grid-row: 1 / span 400; align-self: start;
+    position: sticky; top: calc(var(--nav-h) + 110px); margin: 0; padding: 0; border: 0;
   }
   .reining-page-root .guide-section-num {
-    font-family:'Playfair Display',serif;
-    font-size:4rem;font-weight:900;
-    color:rgba(201,150,58,0.12);
-    line-height:1;flex-shrink:0;
+    display: block; font-stretch: 62%; font-weight: 900; line-height: 0.8;
+    font-size: clamp(110px, 12vw, 190px); letter-spacing: -0.02em; color: var(--b-gold); margin-bottom: 18px;
   }
-  .reining-page-root .guide-section-title { font-family:'Playfair Display',serif;font-size:2rem;font-weight:700; color:var(--cream);}
-  .reining-page-root .guide-section-title em { font-style:italic;color:var(--gold); }
+  .reining-page-root .guide-section-title { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: clamp(30px, 2.8vw, 42px); color: var(--b-cream); margin: 0; }
 
-  /* TYPOGRAPHY */
-  .reining-page-root .guide-section p {
-    color:rgba(245,240,232,0.7);line-height:1.9;
-    margin-bottom:1.4rem;font-size:1rem;
-  }
-  .reining-page-root .guide-section h3 {
-    font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
-    margin:2.5rem 0 1rem;color:var(--cream);
-  }
-  .reining-page-root .guide-section h4 {
-    font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;
-    letter-spacing:0.12em;text-transform:uppercase;
-    color:var(--gold);margin:1.8rem 0 0.8rem;
-  }
-  .reining-page-root .guide-section ul, 
-  .reining-page-root .guide-section ol {
-    margin-left:1.5rem;margin-bottom:1.4rem;
-  }
-  .reining-page-root .guide-section li {
-    color:rgba(245,240,232,0.65);line-height:1.8;margin-bottom:0.4rem;font-size:0.97rem;
-  }
-  .reining-page-root .guide-section strong { color:var(--cream);font-weight:600; }
+  /* text */
+  .reining-page-root .guide-section p { color: var(--b-cream); font-size: 18px; line-height: 1.6; margin: 0 0 1.1em; max-width: 760px; }
+  .reining-page-root .guide-section h3 { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 1; font-size: 26px; margin: 48px 0 14px; color: var(--b-cream); }
+  .reining-page-root .guide-section h4 { font-stretch: 125%; font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--b-gold); margin: 28px 0 10px; }
+  .reining-page-root .guide-section ul,
+  .reining-page-root .guide-section ol { margin: 0 0 1.2em 1.3em; max-width: 760px; }
+  .reining-page-root .guide-section li { color: var(--b-cream); font-size: 17px; line-height: 1.55; margin-bottom: 6px; }
+  .reining-page-root .guide-section strong { color: var(--b-cream); font-weight: 700; }
+  .reining-page-root .guide-section a { color: var(--b-gold); }
 
-  /* HIGHLIGHT BOX */
-  .reining-page-root .hl-box {
-    border-left: 3px solid var(--gold);
-    background: rgba(201,150,58,0.06);
-    padding: 1.5rem 1.8rem;
-    margin: 2rem 0;
-  }
-  .reining-page-root .hl-box p { margin-bottom:0.5rem; }
-  .reining-page-root .hl-box p:last-child { margin-bottom:0; }
+  /* highlight box: an aside marked only by a gold rule, no tinted box */
+  .reining-page-root .hl-box { border-left: 2px solid var(--b-gold); background: none; padding: 2px 0 2px 26px; margin: 36px 0; max-width: 820px; }
+  .reining-page-root .hl-box p { font-size: 20px; line-height: 1.5; margin-bottom: 8px; }
+  .reining-page-root .hl-box p:last-child { margin-bottom: 0; }
+  .reining-page-root .hl-box p[style*="center"] { text-align: left !important; }
+  .reining-page-root .hl-box[style*="#ff7050"] { border-color: #b3401f !important; }
+  .reining-page-root .hl-box li { font-size: 17px; }
+  .reining-page-root .hl-box h4:first-child { margin-top: 0; }
 
-  /* CARDS GRID */
-  .reining-page-root .cards-2 { display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:1.5rem 0; }
-  .reining-page-root .cards-3 { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:1.5rem 0; }
-  .reining-page-root .g-card {
-    background:var(--dark);padding:1.8rem;
-    transition:background 0.3s;
-  }
-  .reining-page-root .g-card:hover { background:var(--card); }
-  .reining-page-root .g-card h4 { font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--cream);margin-bottom:0.5rem;text-transform:none;letter-spacing:0; }
-  .reining-page-root .g-card p { font-size:0.88rem;color:rgba(245,240,232,0.55);margin-bottom:0.5rem; }
-  .reining-page-root .g-card ul { margin-left:1rem; }
-  .reining-page-root .g-card li { font-size:0.85rem; }
-  .reining-page-root .badge {
-    display:inline-block;margin-top:0.5rem;
-    padding:0.2rem 0.6rem;
-    background:rgba(201,150,58,0.08);
-    border:1px solid rgba(201,150,58,0.25);
-    font-family:'Barlow Condensed',sans-serif;
-    font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);
-  }
+  /* cards: open columns, each opened by an ink rule (no boxes) */
+  .reining-page-root .cards-2,
+  .reining-page-root .cards-3 { display: grid; gap: 40px 36px; margin: 28px 0 36px; }
+  .reining-page-root .cards-2 { grid-template-columns: 1fr 1fr; }
+  .reining-page-root .cards-3 { grid-template-columns: repeat(3, 1fr); }
+  .reining-page-root .g-card { background: none !important; padding: 18px 0 0; border: 0 !important; border-top: 2px solid var(--b-cream) !important; border-radius: 0 !important; }
+  .reining-page-root .g-card h4 { font-stretch: 62%; font-weight: 900; font-size: 26px; letter-spacing: 0; line-height: 1; text-transform: uppercase; color: var(--b-cream); margin: 0 0 12px; }
+  .reining-page-root .g-card p { font-size: 16px; line-height: 1.55; color: var(--b-cream); margin-bottom: 10px; }
+  .reining-page-root .g-card ul { margin-left: 0; list-style: none; }
+  .reining-page-root .g-card li { font-size: 16px; padding: 6px 0; margin: 0; border-bottom: 1px solid var(--b-line); }
+  .reining-page-root .g-card li:last-child { border-bottom: 0; }
+  .reining-page-root .badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 0; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--b-gold); border: 0; background: none; }
+  .reining-page-root .badge::before { content: ''; width: 18px; height: 2px; background: currentColor; }
 
-  /* MANOVRE */
-  .reining-page-root .manovra {
-    border:1px solid var(--border);
-    padding:1.5rem 1.8rem;
-    margin:1rem 0;
-    position:relative;
-    transition:border-color 0.3s;
-  }
-  .reining-page-root .manovra:hover { border-color:rgba(201,150,58,0.4); }
-  .reining-page-root .manovra h4 {
-    font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;
-    color:var(--cream);margin:0 0 0.7rem;text-transform:none;letter-spacing:0;
-  }
-  .reining-page-root .manovra p { font-size:0.95rem;color:rgba(245,240,232,0.65);margin:0;line-height:1.75; }
-  .reining-page-root .manovra-num {
-    position:absolute;top:1rem;right:1.2rem;
-    font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;
-    color:rgba(201,150,58,0.1);
-  }
+  /* maneuvers: numbered rows, the number set large in gold */
+  .reining-page-root .manovra { position: relative; padding: 22px 0 22px 96px; margin: 0; background: none; border: 0; border-top: 1px solid var(--b-line); border-radius: 0; }
+  .reining-page-root .manovra:last-of-type { border-bottom: 1px solid var(--b-line); }
+  .reining-page-root .manovra h4 { font-stretch: 62%; font-weight: 900; font-size: 26px; letter-spacing: 0; line-height: 1; text-transform: uppercase; color: var(--b-cream); margin: 0 0 8px; }
+  .reining-page-root .manovra p { font-size: 17px; line-height: 1.55; margin: 0; }
+  .reining-page-root .manovra-num { position: absolute; top: 18px; left: 0; right: auto; font-stretch: 62%; font-weight: 900; font-size: 56px; line-height: 0.9; color: var(--b-gold); }
 
-  /* TABLES */
-  .reining-page-root .table-wrap { overflow-x:auto;margin:1.5rem 0; }
-  .reining-page-root table { width:100%;border-collapse:collapse; }
-  .reining-page-root thead tr { background:rgba(201,150,58,0.12); }
-  .reining-page-root th {
-    font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;
-    letter-spacing:0.12em;text-transform:uppercase;
-    color:var(--gold);padding:0.9rem 1rem;text-align:left;
-    border-bottom:1px solid var(--border);
-  }
-  .reining-page-root td {
-    padding:0.85rem 1rem;font-size:0.9rem;
-    color:rgba(245,240,232,0.65);
-    border-bottom:1px solid rgba(201,150,58,0.06);
-  }
-  .reining-page-root tr:hover td { background:rgba(201,150,58,0.03); }
-  .reining-page-root .penalty-ns td { background:rgba(220,50,50,0.08); }
-  .reining-page-root .penalty-zero td { background:rgba(220,80,50,0.06); }
-  .reining-page-root .penalty-5 td { background:rgba(220,120,30,0.07); }
-  .reining-page-root .penalty-2 td { background:rgba(220,150,30,0.05); }
-  .reining-page-root .penalty-1 td { background:rgba(220,180,50,0.04); }
-  .reining-page-root .penalty-half td { background:rgba(220,200,80,0.03); }
-  .reining-page-root .table-section-header td {
-    font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;
-    letter-spacing:0.15em;text-transform:uppercase;
-    text-align:center;font-weight:700;padding:0.7rem;
-  }
-  .reining-page-root .header-ns { background:rgba(200,40,40,0.25)!important;color:#ff8080!important; }
-  .reining-page-root .header-zero { background:rgba(200,70,40,0.2)!important;color:#ff9970!important; }
-  .reining-page-root .header-5 { background:rgba(200,120,20,0.2)!important;color:#ffb060!important; }
-  .reining-page-root .header-2 { background:rgba(200,150,20,0.15)!important;color:#ffc870!important; }
-  .reining-page-root .header-1 { background:rgba(200,170,40,0.12)!important;color:#ffd880!important; }
-  .reining-page-root .header-half { background:rgba(200,190,60,0.1)!important;color:#ffe890!important; }
-  .reining-page-root .header-other { background:rgba(100,150,200,0.1)!important;color:#90b8e0!important; }
+  /* tables: same as the Leaderboard */
+  .reining-page-root .table-wrap { overflow-x: auto; margin: 20px 0; }
+  .reining-page-root table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .reining-page-root th { font-weight: 600; font-size: 13px; color: var(--b-muted); padding: 10px 14px; text-align: left; box-shadow: inset 0 -1px 0 var(--b-line); }
+  .reining-page-root td { padding: 11px 14px; color: var(--b-cream); vertical-align: top; }
+  .reining-page-root tbody tr:nth-child(odd) td { background: rgba(28, 23, 15, 0.045); }
+  .reining-page-root .penalty-ns td { background: rgba(190, 40, 40, 0.1); }
+  .reining-page-root .penalty-zero td { background: rgba(190, 70, 40, 0.08); }
+  .reining-page-root .penalty-5 td { background: rgba(200, 110, 20, 0.09); }
+  .reining-page-root .penalty-2 td { background: rgba(200, 140, 20, 0.08); }
+  .reining-page-root .penalty-1 td { background: rgba(200, 165, 40, 0.07); }
+  .reining-page-root .penalty-half td { background: rgba(200, 185, 60, 0.06); }
+  .reining-page-root .table-section-header td { font-stretch: 125%; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 8px; }
+  .reining-page-root .header-ns { background: rgba(190, 40, 40, 0.18) !important; color: #8f1f1f !important; }
+  .reining-page-root .header-zero { background: rgba(190, 70, 40, 0.16) !important; color: #933a1d !important; }
+  .reining-page-root .header-5 { background: rgba(200, 110, 20, 0.16) !important; color: #8a4b0c !important; }
+  .reining-page-root .header-2 { background: rgba(200, 140, 20, 0.15) !important; color: #7d5609 !important; }
+  .reining-page-root .header-1 { background: rgba(200, 165, 40, 0.14) !important; color: #6f560c !important; }
+  .reining-page-root .header-half { background: rgba(200, 185, 60, 0.14) !important; color: #625410 !important; }
+  .reining-page-root .header-other { background: rgba(60, 110, 170, 0.12) !important; color: #2f5f9e !important; }
+  /* the light orange/red figures written inline in the scoring table, darkened for the paper */
+  .reining-page-root td[style*="#ff"] { color: #a33b22 !important; }
+  .reining-page-root td[style*="var(--gold)"] { color: var(--b-gold) !important; }
 
-  /* SCORE BOX */
-  .reining-page-root .score-box {
-    background: var(--gold);
-    color: white;
-    padding: 2rem 2.5rem;
-    text-align: center;
-    margin: 2rem 0;
-  }
-  .reining-page-root .score-box h3 { font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:0.5rem; color:white; }
-  .reining-page-root .score-box p { font-size:0.95rem;font-weight:500;opacity:0.75;margin:0; }
+  /* score formula: a dark band, title large and left-aligned */
+  .reining-page-root .score-box { background: var(--b-cream); color: var(--b-bg); padding: clamp(28px, 4vw, 48px); text-align: left; margin: 32px 0; }
+  .reining-page-root .score-box h3 { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: clamp(48px, 5.4vw, 84px); margin: 0 0 16px; color: #e1b05c; }
+  .reining-page-root .score-box p { font-size: 18px; font-weight: 400; color: rgba(244, 239, 230, 0.8); margin: 0; }
 
+  /* document buttons: outlined, same as the useful-links buttons of the Calendar */
   .reining-page-root .btn-doc {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    background: rgba(201,150,58,0.12);
-    border: 1px solid var(--gold);
-    color: var(--cream);
-    padding: 1.1rem 2.2rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s;
-    max-width: 400px;
-    box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%;
+    padding: 15px 24px; background: transparent; color: #1c170f;
+    border: 1.5px solid #1c170f; border-radius: 0;
+    font-stretch: 125%; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
   }
-  .reining-page-root .btn-doc:hover { background: var(--gold); color: var(--dark); }
+  .reining-page-root .btn-doc:hover { background: #1c170f; color: #f4efe6; }
+  .reining-page-root .btn-doc:focus-visible { outline: 2px solid #a2701c; outline-offset: 3px; }
 
-  /* FONTE */
-  .reining-page-root .fonte {
-    margin-top:4rem;padding:2rem;
-    border:1px solid var(--border);
-    text-align:center;
+  /* source */
+  .reining-page-root .fonte { margin-top: 64px; padding: 24px 0; border-top: 1px solid var(--b-cream); border-bottom: 1px solid var(--b-line); text-align: center; }
+  .reining-page-root .fonte p { font-size: 14px !important; color: var(--b-muted); margin: 0 auto 6px; }
+  .reining-page-root .fonte a { color: var(--b-gold); text-decoration: none; }
+  .reining-page-root .fonte a:hover { text-decoration: underline; }
+
+  .reining-page-root .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reining-page-root .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    .reining-page-root .cards-3 { grid-template-columns: 1fr 1fr; }
   }
-  .reining-page-root .fonte p { font-size:0.85rem;color:rgba(245,240,232,0.4);margin-bottom:0.4rem; }
-  .reining-page-root .fonte a { color:var(--gold);text-decoration:none; }
-  .reining-page-root .fonte a:hover { text-decoration:underline; }
-
-  /* REVEAL */
-  .reining-page-root .reveal { opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease; }
-  .reining-page-root .reveal.visible { opacity:1;transform:translateY(0); }
-
-  /* RESPONSIVE */
-  @media(max-width:1024px){
-    .reining-page-root .subnav{margin:0.8rem 2rem 0;}
-    .reining-page-root .content-wrap{padding:4rem 2rem;}
-    .reining-page-root .cards-3{grid-template-columns:1fr 1fr;}
-  }
-  @media(max-width:768px){
-    .reining-page-root .subnav{margin: 0.6rem 1rem 0; top: 125px; padding: 1.5rem 1.5rem; gap: 2.8rem; justify-content: flex-start;}
-    .reining-page-root .content-wrap{padding:3rem 1.5rem;}
+  @media (max-width: 768px) {
+    .reining-page-root .subnav { top: calc(var(--nav-h) + 8px); justify-content: flex-start; gap: 28px; padding: 16px 20px; }
+    .reining-page-root .subnav a { font-size: 11px; }
     .reining-page-root .cards-2,
-    .reining-page-root .cards-3{grid-template-columns:1fr;}
-    .reining-page-root .guide-section-num{font-size:2.5rem;}
-    .reining-page-root .guide-section-title{font-size:1.5rem;}
+    .reining-page-root .cards-3 { grid-template-columns: 1fr; }
+    .reining-page-root .guide-section p { font-size: 17px; }
+    .reining-page-root .guide-section { display: block; margin-bottom: 88px; }
+    .reining-page-root .guide-section-header { position: static; margin-bottom: 28px; }
+    .reining-page-root .guide-section-num { font-size: 96px; margin-bottom: 10px; }
+    .reining-page-root .hl-box p { font-size: 18px; }
+    .reining-page-root .manovra { padding-left: 64px; }
+    .reining-page-root .manovra-num { font-size: 40px; }
+    .reining-page-root .btn-doc { white-space: normal; text-align: left; }
   }
 </style>
 
-<Layout 
-  title={isEn ? "The Reining — Complete Guide | Reining Factory" : "Il Reining — Guida Completa | Reining Factory"}
+<BlogLayout 
+  title={isEn ? "The Reining — Complete Guide" : "Il Reining — Guida Completa"}
   description={isEn ? "Guida completa al reining: storia, categorie, pattern, punteggio, penalità, regolamento tecnico ed eventi." : "Guida completa al reining: storia, categorie, pattern, punteggio, penalità, regolamento tecnico ed eventi. La risorsa italiana più completa."}
 >
 
@@ -275,13 +186,13 @@ const isEn = lang === 'en';
 
     <!-- STICKY SUBNAV -->
     <nav class="subnav" id="subnav">
-      <a href="#introduzione">Introduzione</a>
-      <a href="#categorie">Categorie</a>
-      <a href="#pattern">Pattern</a>
-      <a href="#punteggio">Punteggio</a>
-      <a href="#penalita">Penalità</a>
-      <a href="#regolamento">Regolamento</a>
-      <a href="#eventi">Eventi</a>
+      <a href="#introduzione">{isEn ? "Introduction" : "Introduzione"}</a>
+      <a href="#categorie">{isEn ? "Categories" : "Categorie"}</a>
+      <a href="#pattern">{isEn ? "Patterns" : "Pattern"}</a>
+      <a href="#punteggio">{isEn ? "Scoring" : "Punteggio"}</a>
+      <a href="#penalita">{isEn ? "Penalties" : "Penalità"}</a>
+      <a href="#regolamento">{isEn ? "Rules" : "Regolamento"}</a>
+      <a href="#eventi">{isEn ? "Events" : "Eventi"}</a>
     </nav>
 
     <!-- CONTENT -->
@@ -291,7 +202,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="introduzione">
         <div class="guide-section-header">
           <div class="guide-section-num">01</div>
-          <h2 class="guide-section-title">{isEn ? "What is" : "Cos'è"} <em>{isEn ? "Reining?" : "il Reining?"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "What is Reining?" : "Cos'è il Reining?"}</h2>
         </div>
 
         <p>{isEn 
@@ -334,7 +245,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="categorie">
         <div class="guide-section-header">
           <div class="guide-section-num">02</div>
-          <h2 class="guide-section-title">{isEn ? "Rider" : "Categorie"} <em>{isEn ? "Categories" : "dei Cavalieri"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "Rider Categories" : "Categorie dei Cavalieri"}</h2>
         </div>
 
         <p>{isEn ? "In Reining, riders are divided into two main macro-categories based on their professional relationship with horseback riding:" : "Nel Reining, i cavalieri sono suddivisi in due macrocategorie principali in base al loro rapporto professionale con l'equitazione:"}</p>
@@ -459,7 +370,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="pattern">
         <div class="guide-section-header">
           <div class="guide-section-num">03</div>
-          <h2 class="guide-section-title">{isEn ? "The Patterns" : "I Pattern"} <em>{isEn ? "in Reining" : "nel Reining"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "The Patterns in Reining" : "I Pattern nel Reining"}</h2>
         </div>
 
         <p>{isEn 
@@ -516,7 +427,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="punteggio">
         <div class="guide-section-header">
           <div class="guide-section-num">04</div>
-          <h2 class="guide-section-title">{isEn ? "Scoring" : "Sistema di"} <em>{isEn ? "System" : "Punteggio"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "Scoring System" : "Sistema di Punteggio"}</h2>
         </div>
 
         <div class="score-box">
@@ -571,7 +482,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="penalita">
         <div class="guide-section-header">
           <div class="guide-section-num">05</div>
-          <h2 class="guide-section-title">Penalità <em>{isEn ? "in Reining" : "nel Reining"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "Penalties in Reining" : "Penalità nel Reining"}</h2>
         </div>
 
         <p>{isEn ? "Penalties are divided into several categories depending on the severity of the mistake. They range from small half-point deductions up to total disqualification (No Score)." : "Le penalità sono suddivise in diverse categorie a seconda della gravità dell'errore commesso. Possono andare da piccole detrazioni di mezzo punto fino alla squalifica totale (No Score)."}</p>
@@ -670,7 +581,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="regolamento">
         <div class="guide-section-header">
           <div class="guide-section-num">06</div>
-          <h2 class="guide-section-title">{isEn ? "Technical" : "Regolamento"} <em>{isEn ? "Rules" : "Tecnico"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "Technical Rules" : "Regolamento Tecnico"}</h2>
         </div>
 
         <h3>{isEn ? "Required Attire" : "Abbigliamento Obbligatorio"}</h3>
@@ -685,7 +596,7 @@ const isEn = lang === 'en';
               <tr><td>{isEn ? "Shirt" : "Camicia"}</td><td>{isEn ? "Long sleeved with collar, western style" : "A maniche lunghe, stile western"}</td><td>{isEn ? "YES" : "SÌ"}</td></tr>
               <tr><td>{isEn ? "Western Hat" : "Cappello Western"}</td><td>{isEn ? "Traditional western hat" : "Tradizionale cappello western"}</td><td>{isEn ? "YES (except under 18)" : "SÌ (eccetto under 18)"}</td></tr>
               <tr><td>{isEn ? "Safety Helmet" : "Caschetto Protettivo"}</td><td>{isEn ? "Approved riding helmet" : "Protezione omologata"}</td><td>{isEn ? "YES (mandatory under 18)" : "SÌ (obbligatorio under 18)"}</td></tr>
-              <tr><td>{isEn ? "Vest / Back Protector" : "Giubbetto / Paraschiena"}</td><td>{isEn ? "Back protection per FISE rules" : "Protezione dorsale secondo regolamento FISE"}</td><td>✅ {isEn ? "YES (mandatory under 18)" : "SÌ (obbligatorio under 18)"}</td></tr>
+              <tr><td>{isEn ? "Vest / Back Protector" : "Giubbetto / Paraschiena"}</td><td>{isEn ? "Back protection per FISE rules" : "Protezione dorsale secondo regolamento FISE"}</td><td>{isEn ? "YES (mandatory under 18)" : "SÌ (obbligatorio under 18)"}</td></tr>
               <tr><td>{isEn ? "Boots" : "Stivali"}</td><td>{isEn ? "Western boots with heel" : "Stivali western con tacco"}</td><td>{isEn ? "YES" : "SÌ"}</td></tr>
               <tr><td>{isEn ? "Western Saddle" : "Sella Western"}</td><td>{isEn ? "Western type saddle" : "Sella di tipo western"}</td><td>{isEn ? "YES" : "SÌ"}</td></tr>
             </tbody>
@@ -788,7 +699,7 @@ const isEn = lang === 'en';
       <section class="guide-section reveal" id="eventi">
         <div class="guide-section-header">
           <div class="guide-section-num">07</div>
-          <h2 class="guide-section-title">{isEn ? "Major" : "Maggiori"} <em>{isEn ? "Events" : "Eventi"}</em></h2>
+          <h2 class="guide-section-title">{isEn ? "Major Events" : "Maggiori Eventi"}</h2>
         </div>
 
         <p>{isEn ? "The Reining world offers numerous competitive opportunities at the national and international levels, organized by IRHA, FISE, and NRHA." : "Il mondo del Reining offre numerose opportunità competitive a livello nazionale e internazionale, organizzate da IRHA, FISE e NRHA."}</p>
@@ -842,8 +753,8 @@ const isEn = lang === 'en';
         </ul>
 
         <div class="fonte">
-          <p><strong>{isEn ? "Source:" : "Fonte:"}</strong> {isEn ? "IRHA (Italian Reining Horse Association) Rulebook — 2025 Edition" : "Regolamento IRHA (Italian Reining Horse Association) — Edizione 2025"}</p>
-          <p>{isEn ? "For official information:" : "Per informazioni ufficiali:"} <a href="https://www.irha.it" target="_blank">www.irha.it</a> | <a href="https://www.nrha.com" target="_blank">www.nrha.com</a></p>
+          <p><strong>{isEn ? "Source:" : "Fonte:"}</strong>{' '}{isEn ? "IRHA (Italian Reining Horse Association) Rulebook — 2025 Edition" : "Regolamento IRHA (Italian Reining Horse Association) — Edizione 2025"}</p>
+          <p>{isEn ? "For official information:" : "Per informazioni ufficiali:"}{' '}<a href="https://www.irha.it" target="_blank">www.irha.it</a> | <a href="https://www.nrha.com" target="_blank">www.nrha.com</a></p>
           <p style="margin-top:0.8rem;font-size:0.8rem">© 2025 — {isEn ? "All patterns are copyright NRHA 2025" : "Tutti i pattern sono copyright NRHA 2025"}</p>
         </div>
       </section>
@@ -872,7 +783,13 @@ const isEn = lang === 'en';
             if (el && el.getBoundingClientRect().top <= 300) current = id;
           });
           links.forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+            const on = a.getAttribute('href') === '#' + current;
+            // on phones the tabs scroll sideways: bring the newly active one into view
+            if (on && !a.classList.contains('active')) {
+              const nav = a.parentElement;
+              if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+            }
+            a.classList.toggle('active', on);
           });
         }
       });
@@ -906,4 +823,4 @@ const isEn = lang === 'en';
       document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     });
   </script>
-</Layout>
+</BlogLayout>

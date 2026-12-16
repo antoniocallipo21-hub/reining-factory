@@ -39,6 +39,7 @@ sources:
     url: "https://reiningstats.com/blog/2026-breeding-trends-top-earners"
   - label: "ReiningStats — 2026 NRHA Futurity, Open Futurity Finals"
     url: "https://reiningstats.com/competitions/8025"
+draft: true
 ---
 
 Year-end lists usually talk about horses. This time we look at who stands behind them: the stallion that sired them, the program that bred them, the owner that put them in the show pen. The numbers come from the QData Leaderboard, the Quarter Horse pedigree and earnings database, updated through December 7. They become final in mid-March, but the season is over and the order is set.

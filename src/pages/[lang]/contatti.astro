@@ -1,5 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 
@@ -16,277 +16,100 @@ const isEn = lang === 'en';
 const langPrefix = '/' + lang;
 ---
 
-<Layout title={isEn ? "Contact | Reining Factory" : "Contatti | Reining Factory"}>
+<BlogLayout title={isEn ? "Contact" : "Contatti"} description={t('contact.hero_sub')}>
   
   <style>
-    /* HERO */
+    /* Contact: two columns on the paper, info on the left and the form on the right;
+       same labels, rules and outlined button as the other pages */
+    .content-wrap { width: min(980px, 100% - 2 * var(--b-pad)); margin: 0 auto; }
+    .contatti-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
 
-    /* CONTENT */
-    .content-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 5rem 4rem;
-      font-family: 'Barlow', sans-serif;
-    }
+    /* small caps labels, as "Link utili" in the Calendar */
+    .info-block-label,
+    .note-box-label,
+    .form-group label { display: block; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--b-muted); margin-bottom: 8px; }
 
-    /* GRID CONTATTI */
-    .contatti-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
+    /* left column: blocks between rules */
+    .info-block { padding: 16px 0 18px; border-top: 1px solid var(--b-line); }
+    .info-block:first-child { border-top: 2px solid var(--b-cream); }
+    .divider { display: none; }
+    .info-block-title { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 1; font-size: 26px; margin-bottom: 10px; }
+    .info-block p { color: var(--b-muted); font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+    /* topics: one flowing line with dots between, so the column stays as short as the form */
+    .info-block ul { list-style: none; margin: 0 !important; padding: 0 !important; color: var(--b-cream) !important; font-size: 15px; line-height: 1.6; }
+    .info-block li { display: inline; margin: 0 !important; padding: 0; font-size: 15px; line-height: 1.6; color: var(--b-cream); }
+    .info-block li + li::before { content: '\00B7'; margin: 0 8px; color: var(--b-gold); font-weight: 700; }
+    .email-link { display: inline-flex; align-items: center; gap: 12px; color: var(--b-cream); text-decoration: none;
+      font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: clamp(20px, 1.9vw, 24px); line-height: 1; overflow-wrap: anywhere; transition: color 0.15s; }
+    .email-link:hover { color: var(--b-gold); }
+    .email-link :global(svg) { color: var(--b-gold); flex: none; }
+    .social-links { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+    .social-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--b-cream); text-decoration: none; transition: color 0.15s; }
+    .social-link :global(svg) { color: var(--b-gold); }
+    .social-link:hover { color: var(--b-gold); }
 
-    /* COLONNA SINISTRA — info */
-    .info-block {
-      margin-bottom: 2.5rem;
-    }
-    .info-block-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.8rem;
-    }
-    .info-block-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 0.6rem;
-    }
-    .info-block p {
-      color: rgba(245,240,232,0.6);
-      line-height: 1.8;
-      font-size: 0.95rem;
-    }
-
-    .email-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: rgba(245,240,232,0.6);
-      text-decoration: none;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid rgba(201,150,58,0.3);
-      padding-bottom: 2px;
-      transition: all 0.3s;
-      margin-top: 0.5rem;
-    }
-    .email-link:hover {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
-    }
-
-    .social-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: rgba(245,240,232,0.6);
-      text-decoration: none;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
-      transition: color 0.3s;
-    }
-    .social-link:hover {
-      color: var(--gold);
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 2.5rem 0;
-    }
-
-    /* FORM */
-    .form-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 1.8rem;
-    }
-    .form-group {
-      margin-bottom: 1.4rem;
-    }
-    .form-group label {
-      display: block;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(245,240,232,0.5);
-      margin-bottom: 0.5rem;
-    }
+    /* right column: the form, on the paper too */
+    .contatti-form { padding-top: 16px; border-top: 2px solid var(--b-cream); }
+    .form-title { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: clamp(26px, 2.4vw, 32px); margin: 0 0 20px; color: var(--b-cream); }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { margin-bottom: 2px; }
     .form-group input:not([type="checkbox"]),
     .form-group select,
     .form-group textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--cream);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 300;
-      padding: 0.85rem 1rem;
-      outline: none;
-      transition: border-color 0.3s;
-      appearance: none;
-      border-radius: 0;
+      width: 100%; box-sizing: border-box;
+      background: transparent; border: 0; border-bottom: 1px solid rgba(28, 23, 15, 0.35); border-radius: 0;
+      color: var(--b-cream); font: inherit; font-size: 16px;
+      padding: 8px 0 9px; outline: none; appearance: none; -webkit-appearance: none;
+      transition: border-color 0.2s;
     }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(28, 23, 15, 0.38); }
+    .form-group select { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231c170f' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") right 2px center no-repeat; cursor: pointer; }
     .form-group input:not([type="checkbox"]):focus,
     .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: rgba(201,150,58,0.5);
-    }
-    .form-group textarea {
-      resize: vertical;
-      min-height: 140px;
-      line-height: 1.7;
-    }
-    .form-group select option {
-      background: #1a1408;
-      color: var(--cream);
-    }
-
-    .form-privacy-group {
-      margin-top: 0.5rem;
-    }
-    .form-group .privacy-label {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      cursor: pointer;
-      margin: 0;
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0;
-      text-transform: none;
-      color: rgba(245,240,232,0.85);
-    }
-    /* custom checkbox: big enough to see on the dark background */
+    .form-group textarea:focus { border-bottom: 2px solid var(--b-cream); padding-bottom: 8px; }
+    .form-group textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+    .form-privacy-group { margin-top: 4px; }
+    .form-group .privacy-label { display: flex; align-items: center; gap: 12px; cursor: pointer; margin: 0; font-stretch: 100%; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--b-cream); }
     .privacy-label input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      flex-shrink: 0;
-      width: 22px;
-      height: 22px;
-      margin: 0;
-      border: 1.5px solid var(--gold);
-      background: transparent;
-      display: grid;
-      place-content: center;
-      cursor: pointer;
-      transition: background 0.2s;
+      appearance: none; -webkit-appearance: none; flex-shrink: 0;
+      width: 20px; height: 20px; margin: 0;
+      border: 1.5px solid var(--b-cream); background: transparent;
+      display: grid; place-content: center; cursor: pointer; transition: background 0.15s;
     }
-    .privacy-label input[type="checkbox"]::after {
-      content: '';
-      width: 6px;
-      height: 11px;
-      border: solid var(--dark);
-      border-width: 0 2.5px 2.5px 0;
-      transform: translateY(-1px) rotate(45deg);
-      opacity: 0;
-    }
-    .privacy-label input[type="checkbox"]:checked { background: var(--gold); }
+    .privacy-label input[type="checkbox"]::after { content: ''; width: 5px; height: 10px; border: solid var(--b-bg); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); opacity: 0; }
+    .privacy-label input[type="checkbox"]:checked { background: var(--b-cream); }
     .privacy-label input[type="checkbox"]:checked::after { opacity: 1; }
-    .privacy-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-    .privacy-label a {
-      color: var(--gold);
-      text-decoration: underline;
-    }
+    .privacy-label input[type="checkbox"]:focus-visible { outline: 2px solid var(--b-gold); outline-offset: 2px; }
+    .privacy-label a { color: var(--b-cream); text-decoration: underline; text-underline-offset: 3px; }
+    .privacy-label a:hover { color: var(--b-gold); }
 
+    /* submit: the outlined button used across the site */
     .form-submit {
-      width: 100%;
-      background: var(--gold);
-      color: var(--dark);
-      border: none;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      font-weight: 700;
-      padding: 1rem 2rem;
-      cursor: pointer;
-      transition: background 0.3s;
-      position: relative;
-      overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 4px; padding: 13px 24px; cursor: pointer;
+      background: transparent; color: var(--b-cream); border: 1.5px solid var(--b-cream); border-radius: 0;
+      font: inherit; font-stretch: 125%; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, opacity 0.2s;
     }
-    .form-submit:hover {
-      background: var(--gold-light);
-    }
-    .form-submit:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .form-submit:hover:not(:disabled) { background: var(--b-cream); color: var(--b-bg); }
+    .form-submit:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    /* FEEDBACK MESSAGGI */
-    .form-feedback {
-      display: none;
-      padding: 1rem 1.2rem;
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      font-family: 'Barlow', sans-serif;
-    }
-    .form-feedback.success {
-      background: rgba(80,180,100,0.1);
-      border: 1px solid rgba(80,180,100,0.3);
-      color: #80e090;
-    }
-    .form-feedback.error {
-      background: rgba(220,80,60,0.1);
-      border: 1px solid rgba(220,80,60,0.3);
-      color: #ff9080;
-    }
+    .form-feedback { display: none; padding: 14px 0 0; margin-top: 18px; font-size: 15px; border-top: 1px solid var(--b-line); }
+    .form-feedback.success { color: #2d6b3c; }
+    .form-feedback.error { color: #9a3220; }
 
-    /* NOTE RIMOZ IMMAGINI */
-    .note-box {
-      background: rgba(201,150,58,0.06);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      padding: 1.5rem 1.8rem;
-      margin-top: 3rem;
-    }
-    .note-box-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-    }
-    .note-box p {
-      font-size: 0.88rem;
-      color: rgba(245,240,232,0.55);
-      line-height: 1.8;
-    }
+    /* note on image removal */
+    .note-box { border-top: 1px solid var(--b-line); padding: 16px 0 0; }
+    .note-box p { font-size: 14px; line-height: 1.5; color: var(--b-muted); margin: 0; }
 
-    /* REVEAL */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* RESPONSIVE */
-    @media(max-width:1024px) {
-      .content-wrap { padding: 4rem 2rem; }
-    }
     @media (max-width: 768px) {
-      .content-wrap { padding: 2.5rem 1.5rem; }
-      .contatti-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contatti-grid { grid-template-columns: 1fr; gap: 32px; }
+      .contatti-form { order: -1; }
+      .email-link { font-size: clamp(18px, 5.6vw, 22px); overflow-wrap: normal; gap: 10px; }
     }
   </style>
 
@@ -359,11 +182,9 @@ const langPrefix = '/' + lang;
       <div class="contatti-form">
         <p class="form-title">{t('contact.form_title')}</p>
 
-        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="d2b138a2-e9dd-4efb-a221-c8020286773f"/>
-          <input type="hidden" name="subject" id="subjectField" value="Nuovo messaggio da Reining Factory"/>
-          <input type="hidden" name="from_name" value="Reining Factory Contact"/>
-          <input type="checkbox" name="botcheck" style="display:none"/>
+        <form id="contactForm" action="https://formspree.io/f/mjgarddb" method="POST">
+          <input type="hidden" name="_subject" id="subjectField" value="Nuovo messaggio da Reining Factory"/>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"/>
 
           <div class="form-group">
             <label for="nome">{t('contact.form_name')}</label>
@@ -457,8 +278,7 @@ const langPrefix = '/' + lang;
               body: new FormData(form),
               headers: { 'Accept': 'application/json' }
             });
-            const data = await res.json();
-            if(data.success) {
+            if(res.ok) {
               ok.style.display = 'block';
               form.reset();
               btn.disabled = true;
@@ -476,4 +296,4 @@ const langPrefix = '/' + lang;
       }
     });
   </script>
-</Layout>
+</BlogLayout>

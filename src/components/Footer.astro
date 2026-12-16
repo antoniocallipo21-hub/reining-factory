@@ -80,6 +80,23 @@ const year = new Date().getFullYear();
   </p>
 </footer>
 
+<script is:inline>
+  // iubenda binds "Preferenze pubblicità" only on the first full page load: after a menu
+  // navigation (ClientRouter swaps the page) the link would just jump to "#". One listener
+  // on the document, registered once, opens the panel on every page.
+  if (!window.__rfAdPrefs) {
+    window.__rfAdPrefs = true;
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest && e.target.closest('.iubenda-advertising-preferences-link');
+      if (!link) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const api = window._iub && _iub.cs && _iub.cs.api;
+      if (api && api.openAdvertisingPreferences) api.openAdvertisingPreferences();
+    }, true);
+  }
+</script>
+
 
 <style is:global>
   .rf-foot {
@@ -94,18 +111,18 @@ const year = new Date().getFullYear();
     position: relative;
     overflow: hidden;
   }
-  /* the logo, large and faint, tilted to the left and cut by the footer's edges */
+  /* the RF monogram (no lettering), large and faint, tilted to the left and cut by the footer's edges */
   .rf-foot::before {
     content: '';
     position: absolute;
-    right: -260px;
+    right: -140px;
     top: 50%;
-    width: 1100px;
-    aspect-ratio: 3508 / 2481;
+    width: 820px;
+    aspect-ratio: 1272 / 645;
     /* only the logo's shape, in one faint light tone (not the brand colours) */
     background: rgba(245,240,232,0.05);
-    -webkit-mask: url(/immagini/logo.png) center / contain no-repeat;
-    mask: url(/immagini/logo.png) center / contain no-repeat;
+    -webkit-mask: url(/immagini/logo-monogram.png) center / contain no-repeat;
+    mask: url(/immagini/logo-monogram.png) center / contain no-repeat;
     transform: translateY(-50%) rotate(-14deg);
     pointer-events: none;
   }
@@ -143,7 +160,7 @@ const year = new Date().getFullYear();
   }
   @media (max-width: 720px) {
     .rf-foot { padding: 48px 24px 24px; }
-    .rf-foot::before { width: 760px; right: -330px; top: 38%; }
+    .rf-foot::before { width: 460px; right: -130px; top: 38%; }
     .rf-foot .fa-head { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 32px; }
     .rf-foot .fa-cols { grid-template-columns: 1fr 1fr; gap: 32px 24px; padding: 32px 0 36px; }
     .rf-foot .f-base { flex-direction: column; align-items: flex-start; gap: 10px; }

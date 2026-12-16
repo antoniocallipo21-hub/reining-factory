@@ -1,5 +1,5 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import BlogLayout from '../../layouts/BlogLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { useTranslations } from '../../i18n/utils';
 import { getCollection } from 'astro:content';
@@ -96,77 +96,70 @@ function getSubOrder(catRows) {
 }
 ---
 
-<Layout title={isEn ? "Historic Reining Champions | Reining Factory" : "Storico Campioni Reining | Reining Factory"}>
+<BlogLayout title={isEn ? "Historic Reining Champions" : "Storico Campioni Reining"} description={t('storico.hero_sub')}>
 
   <style>
-    /* PAGE HERO */
+    /* Same look as Hall of Fame, Blog and Leaderboard (BlogLayout): paper ground, dark ink, gold accent */
+    :global(.blog) { --gold-light: var(--b-gold); }
+    .content-wrap { width: min(1100px, 100% - 2 * var(--b-pad)); margin: 0 auto; }
 
-    /* CONTENT */
-    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 4rem; }
+    /* categories: same strip as the months of the Calendar */
+    .tabs-wrap { margin-bottom: 40px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+    .tab-btn { font: inherit; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 22px; line-height: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 4px 0 6px; color: rgba(28, 23, 15, 0.3); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+    .tab-btn:hover { color: var(--b-cream); }
+    .tab-btn.active { color: var(--b-cream); border-bottom-color: var(--b-gold); }
 
-    /* TABS */
-    .tabs-wrap { margin-bottom: 2.5rem; }
-    .tabs-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 0.8rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; border: 1px solid rgba(201,150,58,0.2); color: rgba(245,240,232,0.5); padding: 0.5rem 1.1rem; cursor: pointer; transition: all 0.2s; }
-    .tab-btn:hover { border-color: rgba(201,150,58,0.5); color: var(--cream); }
-    .tab-btn.active { background: var(--gold); color: var(--dark); border-color: var(--gold); font-weight: 700; }
-
-    /* PANELS */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* PANEL TITLE */
-    .panel-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--cream); margin: 0 0 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
-    .panel-title em { font-style: italic; color: var(--gold); }
+    .panel-title { font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.95; font-size: clamp(32px, 3.4vw, 48px); color: var(--b-cream); margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--b-cream); }
 
-    /* SOTTOCATEGORIA HEADER */
-    .sub-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: rgba(201,150,58,0.1); border-left: 4px solid var(--gold); padding: 0.8rem 1.2rem; margin: 2rem 0 0; }
-    .sub-header-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-    .sub-header-link a { display: inline-flex; align-items: center; gap: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.5); text-decoration: none; border: 1px solid rgba(201,150,58,0.2); padding: 0.3rem 0.8rem; transition: all 0.2s; white-space: nowrap; }
-    .sub-header-link a:hover { color: var(--gold); border-color: var(--gold); }
+    /* subcategory (Open, Non Pro…): label on the left, official document on the right */
+    .sub-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 40px 0 0; padding-bottom: 10px; }
+    .table-container:first-of-type .sub-header { margin-top: 28px; }
+    .sub-header-label { font-stretch: 62%; font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--b-gold); }
+    .sub-header-link a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--b-muted); text-decoration: none; }
+    .sub-header-link a:hover { color: var(--b-gold); }
 
-    /* TABLE */
-    .table-wrap { overflow-x: auto; margin-bottom: 0.5rem; }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    thead tr { background: rgba(201,150,58,0.06); }
-    th { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.4); padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
-    td { padding: 0.85rem 1rem; font-size: 0.92rem; color: rgba(245,240,232,0.7); border-bottom: 1px solid rgba(201,150,58,0.06); }
-    tbody tr:hover td { background: rgba(201,150,58,0.04); }
-    .td-year { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; white-space: nowrap; }
-    .td-score { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--cream); white-space: nowrap; }
-    .td-horse { display: inline-flex; align-items: center; gap: 5px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.06em; padding: 0.15rem 0.6rem; border-radius: 2px; transition: all 0.2s; }
-    span.td-horse { color: rgba(245,240,232,0.4); border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02); }
-    a.td-horse { color: var(--gold); border: 1px solid rgba(201,150,58,0.3); background: rgba(201,150,58,0.05); text-decoration: none; font-weight: 500; }
-    a.td-horse:hover { border-color: var(--gold); background: rgba(201,150,58,0.15); color: var(--cream); transform: translateY(-1px); }
-    .co-badge { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,150,58,0.4); padding: 0.1rem 0.5rem; vertical-align: middle; margin-left: 0.5rem; }
-  
-    /* OVER 230 */
-    .over230-wrap { margin-top: 1rem; }
-    .over230-row { display: grid; grid-template-columns: 50px 1fr auto; align-items: center; gap: 2rem; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); transition: background 0.2s; }
-    .over230-row:hover { background: rgba(201,150,58,0.03); }
-    .over230-row.record { border-left: 3px solid var(--gold); background: rgba(201,150,58,0.05); padding-left: calc(1.5rem - 3px); }
-    .over230-row.record:hover { background: rgba(201,150,58,0.08); }
-    .over230-pos { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: rgba(201,150,58,0.2); text-align: center; line-height: 1; }
-    .over230-row.record .over230-pos { color: var(--gold); }
-    .over230-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--cream); margin-bottom: 0.25rem; }
-    .over230-details { font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; letter-spacing: 0.08em; color: rgba(245,240,232,0.45); }
+    /* tables: same as the Leaderboard */
+    .table-wrap { overflow-x: auto; margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 16px; font-variant-numeric: tabular-nums; }
+    th { font-weight: 600; font-size: 13px; color: var(--b-muted); padding: 10px 14px; text-align: left; box-shadow: inset 0 -1px 0 var(--b-line); }
+    td { padding: 12px 14px; color: var(--b-cream); vertical-align: top; }
+    tbody tr:nth-child(odd) td { background: rgba(28, 23, 15, 0.045); }
+    tbody tr:hover td { background: rgba(162, 112, 28, 0.1); }
+    .td-year { font-weight: 700; color: var(--b-gold); white-space: nowrap; }
+    .td-score { font-weight: 700; white-space: nowrap; }
+    .td-horse { font-weight: 600; color: var(--b-cream); text-decoration: none; }
+    a.td-horse:hover { color: var(--b-gold); }
+    .co-badge { display: inline-block; margin-left: 8px; font-stretch: 125%; font-weight: 600; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--b-gold); vertical-align: 2px; }
+
+    /* Over 230: ranked list, rows between hairlines like the Hall of Fame */
+    .over230-wrap { margin-top: 0; }
+    .over230-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--b-line); }
+    .over230-pos { font-stretch: 62%; font-weight: 900; font-size: 32px; line-height: 1; color: rgba(28, 23, 15, 0.3); text-align: left; }
+    .over230-row.record .over230-pos { color: var(--b-gold); }
+    .over230-name { font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: 26px; line-height: 1; color: var(--b-cream); margin-bottom: 6px; }
+    .over230-details { font-size: 15px; color: var(--b-muted); }
     .over230-right { text-align: right; }
-    .over230-badge-wrap { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
-    .badge-eu { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid #6b9fd4; color: #6b9fd4; }
-    .badge-usa { display: inline-block; padding: 0.2rem 0.6rem; border: 1px solid #d46b6b; color: #d46b6b; }
-    .over230-score-right { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--gold); margin-top: 0.3rem; }
-    .over230-row.record .over230-score-right { font-size: 1.8rem; color: var(--gold-light); }
+    .over230-badge-wrap { font-stretch: 125%; font-weight: 600; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-eu { display: inline-block; color: #2f5f9e; }
+    .badge-usa { display: inline-block; color: #a33b3b; }
+    .over230-score-right { font-stretch: 62%; font-weight: 900; font-size: 40px; line-height: 0.9; color: var(--b-gold); margin-top: 4px; }
+    .over230-row.record .over230-score-right { font-size: 56px; }
 
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    @media(max-width:1024px){
-      .content-wrap { padding: 3rem 2rem; }
-    }
     @media (max-width: 768px) {
-      .content-wrap { padding: 2.5rem 1.5rem; }
+      .over230-row { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; padding: 16px 0; }
+      .over230-pos { font-size: 24px; }
+      .over230-name { font-size: 21px; }
+      .over230-score-right { font-size: 30px; }
+      .over230-row.record .over230-score-right { font-size: 40px; }
+      .tab-btn { font-size: 20px; }
     }
   </style>
 
@@ -177,7 +170,6 @@ function getSubOrder(catRows) {
   <div class="content-wrap">
 
     <div class="tabs-wrap reveal">
-      <div class="tabs-label">{t('storico.tabs_label')}</div>
       <div class="tabs" id="tabsContainer">
         {catOrder.map((cat, idx) => {
           const label = CAT_LABELS[cat] || cat.toUpperCase();
@@ -193,12 +185,10 @@ function getSubOrder(catRows) {
       {catOrder.map((cat, idx) => {
         const catRows = validRows.filter(r => r.Categoria.toLowerCase().trim() === cat);
         const label = CAT_LABELS[cat] || cat.toUpperCase();
-        const titleParts = label.split(' ');
-        const lastWord = titleParts.pop();
 
         return (
           <div class={`tab-panel ${idx === 0 ? 'active' : ''}`} id={`panel-${cat}`}>
-            <h2 class="panel-title">{titleParts.join(' ')} <em>{lastWord}</em></h2>
+            <h2 class="panel-title">{label}</h2>
 
             {cat === 'over230' && (
               <div class="over230-wrap">
@@ -250,7 +240,7 @@ function getSubOrder(catRows) {
                         {rows.map(r => (
                           <tr>
                             <td class="td-year">{r.Anno || ''}</td>
-                            <td>{r.Cavaliere || ''}{r.isCoChampion && ' <span class="co-badge">Co-Champion</span>'}</td>
+                            <td>{r.Cavaliere || ''}{r.isCoChampion ? <span class="co-badge">Co-Champion</span> : null}</td>
                             <td>
                               {r.LinkCavallo
                                 ? <a href={langPrefix + r.LinkCavallo} class="td-horse">{r.Cavallo}</a>
@@ -351,4 +341,4 @@ function getSubOrder(catRows) {
     });
   </script>
 
-</Layout>
+</BlogLayout>

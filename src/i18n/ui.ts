@@ -242,8 +242,8 @@ export const ui = {
     'hof.source_label': 'Fonte ufficiale',
     'hof.source_link': 'Pagina NRHA',
     'hof.tabs_label': 'Vai alla categoria',
-    'hof.tab.horses': 'Horses',
-    'hof.tab.people': 'People',
+    'hof.tab.horses': 'Cavalli',
+    'hof.tab.people': 'Persone',
     'hof.tab.lifetime': 'Lifetime Achievement',
     'hof.empty': 'Nessun dato disponibile.',
 

@@ -50,7 +50,7 @@ const { image, alt = '', position = 'center' } = Astro.props;
     position: relative;
     width: min(1320px, 100% - 2 * clamp(20px, 5vw, 64px));
     margin: 0 auto;
-    padding-bottom: clamp(56px, 9vh, 104px);
+    padding-bottom: clamp(36px, 6vh, 64px);
   }
   .bh-title {
     margin: 0;
@@ -69,8 +69,9 @@ const { image, alt = '', position = 'center' } = Astro.props;
   /* scroll cue: a thin line that drips down */
   .bh-scroll {
     position: absolute;
-    left: 50%;
-    bottom: 0;
+    /* at the right edge of the content column, its foot level with the bottom of the title */
+    right: max(clamp(20px, 5vw, 64px), calc((100% - 1320px) / 2));
+    bottom: clamp(36px, 6vh, 64px);
     width: 1px;
     height: 56px;
     background: linear-gradient(rgba(245, 240, 232, 0), rgba(245, 240, 232, 0.6));
@@ -83,4 +84,19 @@ const { image, alt = '', position = 'center' } = Astro.props;
   @media (max-width: 720px) {
     .bh { min-height: 520px; }
     .bh-title { font-size: clamp(48px, 15vw, 72px); }
-  </style>
+    .bh-body { padding-bottom: 32px; }
+    .bh-scroll { bottom: 32px; height: 44px; }
+  }
+  /* phones: fill the screen as it is with the browser bars hidden (lvh), so no slice of the
+     next section shows through a translucent toolbar; title and cue are lifted by the bars'
+     height (lvh - svh, 0 on desktop) so they stay where they were */
+  @supports (height: 100lvh) {
+    .bh { height: 100lvh; }
+    .bh-body { padding-bottom: calc(clamp(36px, 6vh, 64px) + 100lvh - 100svh); }
+    .bh-scroll { bottom: calc(clamp(36px, 6vh, 64px) + 100lvh - 100svh); }
+    @media (max-width: 720px) {
+      .bh-body { padding-bottom: calc(32px + 100lvh - 100svh); }
+      .bh-scroll { bottom: calc(32px + 100lvh - 100svh); }
+    }
+  }
+</style>

@@ -2,8 +2,8 @@
 name: "GUNNATRASHYA"
 nickname: "Trashy"
 nickname_en: "Trashy"
-badge: "NRHA HALL OF FAME · 18 MILLION DOLLAR SIRE"
-badge_en: "NRHA HALL OF FAME · 18 MILLION DOLLAR SIRE"
+badge: "NRHA HALL OF FAME · 19 MILLION DOLLAR SIRE"
+badge_en: "NRHA HALL OF FAME · 19 MILLION DOLLAR SIRE"
 yearOfBirth: 2006
 breed: "AQHA/APHA"
 color: "Sorrel"
@@ -18,12 +18,12 @@ heroImages:
   - "/stalloni/gunnatrashya/hero1.jpg"
   - "/stalloni/gunnatrashya/hero2.jpg"
 
-description_it: "Gunnatrashya è indiscutibilmente uno degli stalloni da reining più influenti della storia moderna. Figlio del leggendario COLONELS SMOKING GUN (Gunner) e di Natrasha, ha dominato i campi gara vincendo il NRHA Open Futurity nel 2009 e l'NRHA Open Derby nel 2010. Introdotto nella NRHA Hall of Fame nel 2023, ha rapidamente bruciato ogni record come riproduttore. Nel 2025 è entrato nella storia diventando ufficialmente un NRHA 18 Million Dollar Sire, confermandosi una vera e propria macchina da campioni."
-description_en: "Gunnatrashya is undeniably one of the most influential reining stallions in modern history. Sired by the legendary COLONELS SMOKING GUN (Gunner) out of Natrasha, he dominated the show pen winning the 2009 NRHA Open Futurity and the 2010 NRHA Open Derby. Inducted into the NRHA Hall of Fame in 2023, he has rapidly shattered breeding records. In 2025, he made history by officially becoming an NRHA 18 Million Dollar Sire, cementing his legacy as a true champion-maker."
+description_it: "Gunnatrashya è indiscutibilmente uno degli stalloni da reining più influenti della storia moderna. Figlio del leggendario COLONELS SMOKING GUN (Gunner) e di Natrasha, ha dominato i campi gara vincendo il NRHA Open Futurity nel 2009 e l'NRHA Open Derby nel 2010. Introdotto nella NRHA Hall of Fame nel 2023, ha rapidamente bruciato ogni record come riproduttore. Al Futurity 2026 è entrato nella storia diventando ufficialmente un NRHA 19 Million Dollar Sire, confermandosi una vera e propria macchina da campioni."
+description_en: "Gunnatrashya is undeniably one of the most influential reining stallions in modern history. Sired by the legendary COLONELS SMOKING GUN (Gunner) out of Natrasha, he dominated the show pen winning the 2009 NRHA Open Futurity and the 2010 NRHA Open Derby. Inducted into the NRHA Hall of Fame in 2023, he has rapidly shattered breeding records. At the 2026 Futurity, he made history by officially becoming an NRHA 19 Million Dollar Sire, cementing his legacy as a true champion-maker."
 
 stats:
   earnings: "$233,757+"
-  sireRecord: "$16M+"
+  sireRecord: "$19M+"
 
 geneticTest:
   HYP: "N/N"
@@ -126,5 +126,5 @@ breedingLinks:
 origine: "USA"
 isElite: true
 isFeatured: true
-tags: ["NRHA Hall of Fame", "18 Million Dollar Sire"]
+tags: ["NRHA Hall of Fame", "19 Million Dollar Sire"]
 ---

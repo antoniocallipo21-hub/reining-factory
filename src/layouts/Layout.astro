@@ -42,12 +42,30 @@ import '@fontsource/barlow/500.css';
 import '@fontsource/dm-sans/300.css';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
+import '@fontsource-variable/archivo/wdth.css';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const isEn = lang === 'en';
 const langPrefix = '/' + lang;
 const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+// menu entries (the mobile menu lists them all in the same order, without groups)
+const navHorses = [[t('nav.stalloni'), '/stalloni'], [t('nav.fattrici'), '/fattrici']];
+const navLegends = [['Hall of Fame', '/hall-of-fame'], ['Million Dollar Earners', '/million-dollar-earners']];
+const navAfter = [[t('nav.calendario'), '/calendario'], [t('nav.storico'), '/storico'], ['Leaderboard', '/leaderboard'], [t('nav.blog'), '/blog'], [t('nav.contatti'), '/contatti']];
+const navMobile = [[t('nav.reining'), '/reining'], ...navHorses, ...navLegends, ...navAfter];
+const isOn = (href: string) => canonicalPath === langPrefix + href || canonicalPath.startsWith(langPrefix + href + '/');
+const groupOn = (items: string[][]) => items.some(([, h]) => isOn(h));
+const langSegments = Astro.url.pathname.split('/');
+if (langSegments.length >= 2 && (langSegments[1] === 'it' || langSegments[1] === 'en')) langSegments[1] = isEn ? 'it' : 'en';
+const langToggleUrl = langSegments.join('/');
+const socials = [
+  { name: 'Instagram', href: 'https://www.instagram.com/reiningfactory', svg: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>' },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590167892858', svg: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@reiningfactory', svg: '<g transform="scale(0.8) translate(3,3)"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.22-1.15 4.31-2.92 5.56-1.74 1.25-4.04 1.65-6.07 1.07-2.11-.58-3.9-2.07-4.82-4.05-1.01-2.04-1-4.49.02-6.53 1.02-2.06 2.9-3.57 5.09-4.14.36-.1.73-.17 1.11-.21v4.06c-1.37.14-2.61.9-3.32 2.06-.7 1.15-.79 2.62-.23 3.84.55 1.22 1.71 2.06 3.01 2.22 1.34.17 2.69-.37 3.55-1.41.86-1.02 1.29-2.36 1.29-3.69-.02-5.74-.01-11.49-.01-17.23z"/></g>' },
+];
+const chev = '<svg class="arr" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
 ---
 
 <!DOCTYPE html>
@@ -172,109 +190,56 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     document.addEventListener('astro:after-swap', checkScroll);
   </script>
 
-  <!-- MOBILE NAV -->
-  <div class="mobile-nav" id="mobileNav">
-    <button class="mobile-close" onclick="closeNav()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
-    <a href={langPrefix + "/reining"} onclick="closeNav()">{t('nav.reining')}</a>
-    <span class="mobile-label">{t('nav.cavalli')}</span>
-    <div class="mobile-sub">
-      <a href={langPrefix + "/stalloni"} onclick="closeNav()">{t('nav.stalloni')}</a>
-      <a href={langPrefix + "/fattrici"} onclick="closeNav()">{t('nav.fattrici')}</a>
+  <!-- MOBILE NAV: full screen, one list, socials and language at the bottom -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mn-top">
+      <a href={langPrefix} class="mn-logo" onclick="closeNav()"><img src="/immagini/logo-nav.png" alt="Reining Factory" /></a>
+      <button class="mn-close" type="button" onclick="closeNav()" aria-label={isEn ? 'Close menu' : 'Chiudi menu'}>
+        <span></span><span></span>
+      </button>
     </div>
-    <span class="mobile-label">{t('nav.leggende')}</span>
-    <div class="mobile-sub">
-      <a href={langPrefix + "/hall-of-fame"} onclick="closeNav()">Hall of Fame</a>
-      <a href={langPrefix + "/million-dollar-earners"} onclick="closeNav()">Million Dollar Earners</a>
-    </div>
-    <a href={langPrefix + "/calendario"} onclick="closeNav()">{t('nav.calendario')}</a>
-    <a href={langPrefix + "/storico"} onclick="closeNav()">{t('nav.storico')}</a>
-    <a href={langPrefix + "/leaderboard"} onclick="closeNav()">Leaderboard</a>
-    <a href={langPrefix + "/blog"} onclick="closeNav()">{t('nav.blog')}</a>
-    <a href={langPrefix + "/contatti"} onclick="closeNav()">{t('nav.contatti')}</a>
-    
-    <div class="mobile-lang-switcher" style="margin-top: 2rem;">
-       {() => {
-         const segments = Astro.url.pathname.split('/');
-         const targetLang = isEn ? 'it' : 'en';
-         if (segments.length >= 2 && (segments[1] === 'it' || segments[1] === 'en')) {
-           segments[1] = targetLang;
-         }
-         const toggleUrl = segments.join('/');
-         return (
-           <a href={toggleUrl} class="lang-toggle-mobile" style="font-size: 1rem; color: var(--gold); text-decoration: none; border: 1px solid var(--gold); padding: 0.5rem 1rem;">
-             {isEn ? 'SITO IN ITALIANO' : 'ENGLISH WEBSITE'}
-           </a>
-         )
-       }}
+    <nav class="mn-list" aria-label="Menu">
+      {navMobile.map(([label, href], i) => (
+        <a href={langPrefix + href} onclick="closeNav()" class:list={[{ on: isOn(href) }]} style={`--i:${i}`}>{label}</a>
+      ))}
+    </nav>
+    <div class="mn-foot">
+      <div class="mn-social">
+        {socials.map((so) => (
+          <a href={so.href} target="_blank" rel="noopener" aria-label={so.name}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={so.svg} />
+          </a>
+        ))}
+      </div>
+      <a href={langToggleUrl} class="mn-lang">{isEn ? 'Italiano' : 'English'}</a>
     </div>
   </div>
 
   <!-- NAVBAR -->
   <nav id="navbar">
     <a href={langPrefix} class="nav-logo">
-      <img src="/immagini/logo.png" alt="Reining Factory" class="logo-img"/>
+      <img src="/immagini/logo-nav.png" alt="Reining Factory" class="logo-img"/>
     </a>
     <ul class="nav-links">
-      <li><a href={langPrefix + "/reining"}>{t('nav.reining')}</a></li>
+      <li><a href={langPrefix + "/reining"} class:list={[{ active: isOn('/reining') }]}>{t('nav.reining')}</a></li>
       <li>
-        <a href="#">{t('nav.cavalli')} <span class="arr">▼</span></a>
+        <a href="#" class:list={[{ active: groupOn(navHorses) }]}>{t('nav.cavalli')} <Fragment set:html={chev} /></a>
         <div class="dropdown">
-          <a href={langPrefix + "/stalloni"}>{t('nav.stalloni')}</a>
-          <a href={langPrefix + "/fattrici"}>{t('nav.fattrici')}</a>
+          {navHorses.map(([label, href]) => <a href={langPrefix + href} class:list={[{ on: isOn(href) }]}>{label}</a>)}
         </div>
       </li>
       <li>
-        <a href="#">{t('nav.leggende')} <span class="arr">▼</span></a>
+        <a href="#" class:list={[{ active: groupOn(navLegends) }]}>{t('nav.leggende')} <Fragment set:html={chev} /></a>
         <div class="dropdown">
-          <a href={langPrefix + "/hall-of-fame"}>Hall of Fame</a>
-          <a href={langPrefix + "/million-dollar-earners"}>Million Dollar Earners</a>
+          {navLegends.map(([label, href]) => <a href={langPrefix + href} class:list={[{ on: isOn(href) }]}>{label}</a>)}
         </div>
       </li>
-      <li><a href={langPrefix + "/calendario"}>{t('nav.calendario')}</a></li>
-      <li><a href={langPrefix + "/storico"}>{t('nav.storico')}</a></li>
-      <li><a href={langPrefix + "/leaderboard"}>Leaderboard</a></li>
-      <li><a href={langPrefix + "/blog"}>{t('nav.blog')}</a></li>
-      <li><a href={langPrefix + "/contatti"}>{t('nav.contatti')}</a></li>
+      {navAfter.map(([label, href]) => <li><a href={langPrefix + href} class:list={[{ active: isOn(href) }]}>{label}</a></li>)}
     </ul>
-    <div class="nav-socials">
-      <a href="https://www.instagram.com/reiningfactory" target="_blank" class="nav-social" aria-label="Instagram">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61590167892858" target="_blank" class="nav-social" aria-label="Facebook">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@reiningfactory" target="_blank" class="nav-social" aria-label="TikTok">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-          <g transform="scale(0.8) translate(3,3)">
-            <path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 2.22-1.15 4.31-2.92 5.56-1.74 1.25-4.04 1.65-6.07 1.07-2.11-.58-3.9-2.07-4.82-4.05-1.01-2.04-1-4.49.02-6.53 1.02-2.06 2.9-3.57 5.09-4.14.36-.1.73-.17 1.11-.21v4.06c-1.37.14-2.61.9-3.32 2.06-.7 1.15-.79 2.62-.23 3.84.55 1.22 1.71 2.06 3.01 2.22 1.34.17 2.69-.37 3.55-1.41.86-1.02 1.29-2.36 1.29-3.69-.02-5.74-.01-11.49-.01-17.23z"/>
-          </g>
-        </svg>
-      </a>
-
-      <!-- LANGUAGE SWITCHER -->
-      <div class="lang-switcher">
-        {() => {
-          const segments = Astro.url.pathname.split('/');
-          const targetLang = isEn ? 'it' : 'en';
-          if (segments.length >= 2 && (segments[1] === 'it' || segments[1] === 'en')) {
-            segments[1] = targetLang;
-          }
-          const toggleUrl = segments.join('/');
-          return (
-            <a href={toggleUrl} class="lang-toggle">
-              {isEn ? 'IT' : 'EN'}
-            </a>
-          )
-        }}
-      </div>
-    </div>
-    <div class="hamburger" id="hamburger" onclick="toggleNav()">
-      <span></span><span></span><span></span>
-    </div>
+    <a href={langToggleUrl} class="lang-toggle" aria-label={isEn ? 'Sito in italiano' : 'English website'}>{isEn ? 'IT' : 'EN'}</a>
+    <button class="hamburger" id="hamburger" type="button" onclick="toggleNav()" aria-label={isEn ? 'Open menu' : 'Apri menu'} aria-controls="mobileNav">
+      <span></span><span></span>
+    </button>
   </nav>
 
   <!-- CONTENUTO PAGINA -->
@@ -301,10 +266,12 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       const burger = document.getElementById('hamburger');
       nav.classList.toggle('open');
       burger.classList.toggle('open');
+      nav.setAttribute('aria-hidden', nav.classList.contains('open') ? 'false' : 'true');
       document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
     }
     window.closeNav = function() {
       document.getElementById('mobileNav').classList.remove('open');
+      document.getElementById('mobileNav').setAttribute('aria-hidden', 'true');
       document.getElementById('hamburger').classList.remove('open');
       document.body.style.overflow = '';
     }
@@ -341,7 +308,7 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       const dropdownLinks = document.querySelectorAll('.nav-links > li > a[href="#"]');
       dropdownLinks.forEach(link => {
         link.addEventListener('click', (e) => {
-          if (window.innerWidth > 768) { // Solo su desktop/tablet nav
+          if (window.innerWidth > 1100) { // Solo su desktop/tablet nav
             e.preventDefault();
             e.stopPropagation();
             const li = link.parentElement;
@@ -416,6 +383,8 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
+    /* titles: condensed Archivo, upright, uppercase (same as the page heroes) */
+    --font-title: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif;
     --cream: #f5f0e8;
     --dark: #1a1408;
     --gold: #c9963a;
@@ -434,142 +403,170 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     font-weight: 300;
   }
 
-  /* NAVBAR */
+  /* NAVBAR: logo left, entries centred, language right; transparent on top of the heroes, dark once the page scrolls */
+  :root { --nav-h: 140px; }
   #navbar {
     position: fixed; top: 0; left: 0; right: 0;
     z-index: 1000;
-    padding: 1.5rem 4rem;
-    display: flex;
-    justify-content: space-between;
+    height: var(--nav-h);
+    padding: 0 max(clamp(20px, 5vw, 64px), calc((100% - 1320px) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    gap: 24px;
+    font-family: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(to bottom, rgba(13, 11, 4, 0.45), rgba(13, 11, 4, 0));
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
   }
   #navbar.scrolled,
-  :root.is-scrolled #navbar {
-    background: rgba(26,20,8,0.97);
-    backdrop-filter: blur(12px);
-    padding: 1rem 4rem;
-    border-bottom: 1px solid var(--border);
-  }
-  /* Pages that need navbar always compact (e.g. /programma) */
-  body[data-compact-nav] { background: #f5f0e8 !important; }
+  :root.is-scrolled #navbar,
   body[data-compact-nav] #navbar {
-    padding: 1rem 4rem !important;
-    transition: none !important;
-    border-bottom: none !important;
-    background: rgba(26,20,8,0.97) !important;
-    backdrop-filter: blur(12px) !important;
+    background: rgba(13, 11, 4, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(245, 240, 232, 0.06);
   }
-  body[data-compact-nav] .logo-img {
-    height: 108px !important;
-    transition: none !important;
-  }
-  .nav-logo { text-decoration: none; display: flex; align-items: center; color: inherit; } /* Forza colore per evitare link blu */
-  .logo-img { height: 120px; width: auto; display: block; }
-  #navbar.scrolled .logo-img { height: 108px; transition: height 0.4s ease; }
-  .nav-links { display: flex; list-style: none; align-items: center; }
+  body[data-compact-nav] { background: #f5f0e8 !important; }
+  .nav-logo { display: flex; align-items: center; justify-self: start; text-decoration: none; }
+  .logo-img { height: 32px; width: auto; display: block; }
+  .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
   .nav-links > li { position: relative; }
   .nav-links > li > a {
-    color: rgba(245,240,232,0.7);
-    text-decoration: none;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.82rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: color 0.3s;
-    padding: 0.5rem 1rem;
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 6px;
+    padding: 10px 12px;
+    font-stretch: 100%;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.72);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s;
   }
-  .nav-links > li > a:hover,
-  .nav-links > li > a.active { color: var(--gold); }
-  .nav-links > li > a .arr { font-size: 0.55rem; opacity: 0.6; transition: transform 0.3s; pointer-events: none; }
-  .nav-links > li:hover > a .arr,
-  .nav-links > li.is-open > a .arr { transform: rotate(180deg); }
+  /* thin gold line under the hovered / current item */
+  .nav-links > li > a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 1.5px;
+    background: #d3a04a;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-links > li > a:hover, .nav-links > li.is-open > a { color: #f5f0e8; }
+  .nav-links > li > a.active { color: #f5f0e8; }
+  .nav-links > li > a:hover::after, .nav-links > li > a.active::after { transform: none; }
+  .nav-links .arr { width: 10px; height: 10px; opacity: 0.6; transition: transform 0.3s; }
+  .nav-links > li:hover .arr, .nav-links > li.is-open .arr { transform: rotate(180deg); }
   .dropdown {
     position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(-8px);
-    background: rgba(17,14,6,0.98);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    min-width: 210px;
+    top: calc(100% + 10px);
+    left: 4px;
+    min-width: 220px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(13, 11, 4, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(245, 240, 232, 0.06);
     opacity: 0;
+    translate: 0 -6px;
     pointer-events: none;
-    transition: all 0.3s ease;
-    padding-top: 0.6rem;
+    transition: opacity 0.25s ease, translate 0.3s ease;
   }
-  .nav-links > li { padding-bottom: 0.6rem; margin-bottom: -0.6rem; }
+  /* keeps the pointer inside while it moves from the item to the panel */
+  .dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
   .nav-links > li:hover .dropdown,
-  .nav-links > li.is-open .dropdown { 
-    opacity: 1; 
-    pointer-events: all; 
-    transform: translateX(-50%) translateY(0); 
-  }
+  .nav-links > li.is-open .dropdown { opacity: 1; translate: 0 0; pointer-events: all; }
   .dropdown a {
     display: block;
-    padding: 0.85rem 1.5rem;
-    color: rgba(245,240,232,0.6);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: rgba(245, 240, 232, 0.78);
     text-decoration: none;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(201,150,58,0.07);
-    transition: all 0.2s;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
   }
-  .dropdown a:last-child { border-bottom: none; }
-  .dropdown a:hover { color: var(--gold); background: rgba(201,150,58,0.05); padding-left: 2rem; }
-  .nav-socials { display: flex; align-items: center; gap: 0.8rem; margin-left: 0.5rem; }
-  .nav-social { color: rgba(245,240,232,0.6); display: flex; align-items: center; transition: color 0.3s; }
-  .nav-social:hover { color: var(--gold); }
-  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; z-index: 1100; }
-  .hamburger span { display: block; width: 26px; height: 2px; background: var(--cream); transition: all 0.35s ease; transform-origin: center; }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .mobile-close { position: absolute; top: 2rem; right: 2rem; background: none; border: 1px solid rgba(201,150,58,0.3); color: var(--cream); cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
-  .mobile-close:hover { border-color: var(--gold); color: var(--gold); }
-  .mobile-close svg { width: 22px; height: 22px; }
-  .mobile-nav { display: none; position: fixed; inset: 0; background: rgba(26,20,8,0.99); z-index: 1050; flex-direction: column; justify-content: center; align-items: center; gap: 0; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
-  .mobile-nav.open { opacity: 1; pointer-events: all; }
-  .mobile-nav > a { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--cream); text-decoration: none; padding: 0.5rem 0; transition: color 0.3s; }
-  .mobile-nav > a:hover { color: var(--gold); }
-  .mobile-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-top: 0.8rem; }
-  .mobile-sub { display: flex; flex-direction: column; align-items: center; border-left: 1px solid var(--border); margin: 0.2rem 0 0.2rem 1rem; padding-left: 1.5rem; }
-  .mobile-sub a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,240,232,0.5); text-decoration: none; padding: 0.25rem 0; transition: color 0.3s; }
-  .mobile-sub a:hover { color: var(--gold); }
-
-  /* LANG SWITCHER */
-  .lang-switcher {
-    margin-left: 1.5rem;
-    padding-left: 1.5rem;
-    border-left: 1px solid rgba(255,255,255,0.1);
-  }
+  .dropdown a:hover { background: rgba(245, 240, 232, 0.06); color: #f5f0e8; }
+  .dropdown a.on { color: #d3a04a; }
   .lang-toggle {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--gold); /* Cambiato da crema a oro per visibilità */
+    justify-self: end;
+    padding: 6px 0;
+    font-stretch: 125%;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #d3a04a;
     text-decoration: none;
-    border: 1px solid rgba(200,151,58,0.3);
-    padding: 0.2rem 0.6rem;
-    transition: all 0.3s;
+    transition: color 0.25s;
   }
-  .lang-toggle:visited { color: var(--gold); } /* Forza colore per evitare blu */
-  .lang-toggle:hover {
-    color: var(--gold);
-    border-color: var(--gold);
-    background: rgba(200,151,58,0.05);
+  .lang-toggle:hover { color: #f5f0e8; }
+
+  /* hamburger: two lines */
+  .hamburger { display: none; justify-self: end; position: relative; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; }
+  .hamburger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: #f5f0e8; transition: transform 0.35s ease; }
+  .hamburger span:nth-child(1) { top: 17px; }
+  .hamburger span:nth-child(2) { top: 25px; left: 17px; }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    flex-direction: column;
+    padding: 0 24px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: #0d0b04;
+    font-family: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .mobile-nav.open { clip-path: inset(0 0 0 0); }
+  .mn-top { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; height: 64px; }
+  .mn-logo img { height: 26px; width: auto; display: block; }
+  .mn-close { position: relative; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; }
+  .mn-close span { position: absolute; left: 11px; right: 11px; top: 21px; height: 1.5px; background: #f5f0e8; }
+  .mn-close span:nth-child(1) { transform: rotate(45deg); }
+  .mn-close span:nth-child(2) { transform: rotate(-45deg); }
+  .mn-list { display: flex; flex-direction: column; margin: auto 0; padding: 24px 0; }
+  .mn-list a {
+    padding: 7px 0;
+    font-stretch: 62%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(30px, 8.6vw, 40px);
+    line-height: 1;
+    color: #f5f0e8;
+    text-decoration: none;
+    opacity: 0;
+    translate: 0 18px;
+    transition: color 0.2s, opacity 0.5s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .mobile-nav.open .mn-list a { opacity: 1; translate: 0 0; transition-delay: 0s, calc(0.2s + var(--i) * 0.035s), calc(0.2s + var(--i) * 0.035s); }
+  .mn-list a.on, .mn-list a:active { color: #d3a04a; }
+  .mn-foot { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding-top: 18px; border-top: 1px solid rgba(245, 240, 232, 0.12); }
+  .mn-social { display: flex; gap: 6px; margin-left: -10px; }
+  .mn-social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: rgba(245, 240, 232, 0.7); }
+  .mn-social svg { width: 20px; height: 20px; }
+  .mn-lang { padding: 12px 0; font-stretch: 125%; font-weight: 600; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #d3a04a; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav { transition: none; }
+    .mn-list a { opacity: 1; translate: none; transition: none; }
   }
 
   /* HELPERS GLOBALI */
   .section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
-  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,4vw,3.2rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; }
-  .section-title em { font-style: italic; color: var(--gold); }
+  .section-title { font-family: var(--font-title); font-stretch: 62%; text-transform: uppercase; letter-spacing: 0; line-height: 0.95; font-size: clamp(2.4rem,4.6vw,3.8rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+  .section-title em { font-style: normal; color: inherit; }
   .btn-primary { background: var(--gold); color: var(--dark); padding: 1rem 2.5rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
   .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,150,58,0.3); }
   .btn-ghost { color: var(--cream); text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s; }
@@ -601,16 +598,20 @@ const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   .back-top:hover svg { transform: translateY(-3px); }
 
   /* RESPONSIVE LAYOUT */
-  @media (max-width: 1024px) {
-    #navbar, #navbar.scrolled { padding-left: 2rem; padding-right: 2rem; }
+  /* narrower screens: the entries stay centred in the space between logo and language */
+  @media (max-width: 1340px) {
+    #navbar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; }
+    .nav-links { justify-self: center; }
+    .nav-links { gap: 0; }
+    .nav-links > li > a { padding-left: 10px; padding-right: 10px; }
+    .nav-links > li > a::after { left: 10px; right: 10px; }
   }
-  @media (max-width: 768px) {
-    #navbar { padding: 1rem 1.5rem; }
-    #navbar.scrolled { padding: 0.8rem 1.5rem; }
-    .nav-links { display: none; }
-    .lang-switcher { display: none; } /* Lingua solo nell'hamburger */
-    .hamburger { display: flex; }
+  @media (max-width: 1100px) {
+    :root { --nav-h: 64px; }
+    #navbar { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 0 24px; }
+    .logo-img { height: 26px; }
+    .nav-links, .lang-toggle { display: none; }
+    .hamburger { display: block; }
     .mobile-nav { display: flex; }
-    .nav-logo { margin-left: 0; }
   }
 </style>
