@@ -39,7 +39,6 @@ sources:
     url: "https://reiningstats.com/blog/2026-breeding-trends-top-earners"
   - label: "ReiningStats — 2026 NRHA Futurity, Open Futurity Finals"
     url: "https://reiningstats.com/competitions/8025"
-draft: true
 ---
 
 Le classifiche di fine anno di solito raccontano i cavalli. Questa volta guardiamo chi c'è dietro: lo stallone che li ha generati, l'allevamento in cui sono nati, il proprietario che li ha portati in gara. I numeri sono quelli della QData Leaderboard, il database di pedigree e vincite dei Quarter Horse, aggiornati al 7 dicembre. Diventano definitivi a metà marzo, ma la stagione è chiusa e la classifica ormai è questa.
