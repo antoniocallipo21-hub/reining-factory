@@ -49,11 +49,6 @@ Una nota per leggere le tabelle: nei sires e nei singoli cavalli QData conta anc
 
 **Spooks Gotta Whiz** chiude il 2026 con **4.513.966 dollari** vinti dai suoi figli: 466 cavalli a premio, quasi diecimila dollari di media. Il secondo, **Gunnatrashya**, si ferma a 2.764.751. La distanza è del 63%, ed è il dato che dice di più sulla stagione: oggi nel reining c'è un padre dominante e un gruppo che lo insegue.
 
-<figure style="--ar: 1600/1088">
-<img src="/blog/who-won-2026/gunnatrashya.jpg" alt="Gunnatrashya" width="1600" height="1088" loading="lazy" />
-<figcaption><span>Gunnatrashya · n. 2 tra i sires 2026</span></figcaption>
-</figure>
-
 Quasi metà del totale di Spooks Gotta Whiz, 2.047.262 dollari, arriva dai tre anni: 106 cavalli nell'anno dei Futurity. Gunnatrashya segue lo stesso schema: 998.005 dollari dai tre anni, più di un terzo del totale. Sono le annate giovani a spostare i numeri.
 
 Due cose da notare più in basso. **Magnum Chic Dream**, nato nel 1996, è ancora quarto a trent'anni, con 281 figli a premio. E **Spooks Gotta Gun** è nono quasi per merito di un solo cavallo: Golden Coins ha vinto 625.252 dollari degli 779.201 del padre, cioè l'80%.

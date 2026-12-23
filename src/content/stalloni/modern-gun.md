@@ -16,8 +16,8 @@ location: "Foals R Us (TX, USA)"
 logo: "/stalloni/modern-gun/logo.png"
 mainImage: "/stalloni/modern-gun/main.jpg"
 cardImage: "/stalloni/modern-gun/card.jpg"
-heroImages: 
-  - "/stalloni/modern-gun/hero1.jpg"
+heroImages:
+  - "/stalloni/modern-gun/gallery11.jpg"
   - "/stalloni/modern-gun/hero2.jpg"
 
 description_it: "Modern Gun è uno dei performer più costanti e vincenti dell'era moderna. Figlio del leggendario Gunners Special Nite e della straordinaria Taris Modern Design, questo stallone Palomino ha dominato le arene americane vincendo il prestigioso NRBC Open Derby e il Reining by the Bay. La sua potenza, combinata con una struttura atletica superiore e un'attitudine al lavoro instancabile, lo rende uno degli stalloni più interessanti per chi cerca di trasmettere solidità e performance di alto livello. Attualmente risiede presso il rinomato centro Foals R Us in Texas."
@@ -59,11 +59,8 @@ gallery:
   - "/stalloni/modern-gun/gallery2.jpg"
   - "/stalloni/modern-gun/gallery3.jpg"
   - "/stalloni/modern-gun/gallery4.jpg"
-  - "/stalloni/modern-gun/gallery5.jpg"
-  - "/stalloni/modern-gun/gallery6.jpg"
   - "/stalloni/modern-gun/gallery7.jpg"
   - "/stalloni/modern-gun/gallery8.jpg"
-  - "/stalloni/modern-gun/gallery9.jpg"
   - "/stalloni/modern-gun/gallery10.jpg"
   - "/stalloni/modern-gun/gallery11.jpg"
 

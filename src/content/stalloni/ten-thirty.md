@@ -14,7 +14,7 @@ owner: "Rancho El Fortin, LLC"
 location: "Oswood Stallion Station (Weatherford, TX)"
 logo: "/stalloni/ten-thirty/logo.png"
 mainImage: "/stalloni/ten-thirty/main.jpg"
-cardImage: "/stalloni/ten-thirty/card.jpg"
+cardImage: "/stalloni/ten-thirty/gallery5.jpg"
 heroImages: 
   - "/stalloni/ten-thirty/hero1.jpg"
   - "/stalloni/ten-thirty/hero2.jpg"
@@ -56,8 +56,6 @@ offspringUrl: ""
 
 videoUrl: "https://youtu.be/rr82Mex8ApI?si=sfi8FsP6h1l1KP3d" # Placeholder
 gallery:
-  - "/stalloni/ten-thirty/gallery1.jpg"
-  - "/stalloni/ten-thirty/gallery2.jpg"
   - "/stalloni/ten-thirty/gallery3.jpg"
   - "/stalloni/ten-thirty/gallery4.jpg"
   - "/stalloni/ten-thirty/gallery5.jpg"

@@ -16,11 +16,11 @@ height_en: "14.3 h"
 owner: "Schmersal / Thorsport"
 location: "Foals R Us (TX, USA)"
 logo: "/stalloni/no-smoking-required/logo.png"
-mainImage: "/stalloni/no-smoking-required/main.jpg"
+mainImage: "/stalloni/no-smoking-required/gallery10.jpg"
 cardImage: "/stalloni/no-smoking-required/card.jpg"
-heroImages: 
-  - "/stalloni/no-smoking-required/hero1.jpg"
-  - "/stalloni/no-smoking-required/hero2.jpg"
+heroImages:
+  - "/stalloni/no-smoking-required/gallery2.jpg"
+  - "/stalloni/no-smoking-required/gallery8.jpg"
 
 description_it: "No Smoking Required è entrato nella leggenda del reining come il primo co-campione dell'inaugurale The Run For A Million nel 2019, montato magistralmente da Craig Schmersal. Figlio del leggendario Gunner e della fattrice d'élite Icing Required, questo stallone sauro incarna la potenza e il carisma che hanno reso celebre la sua linea di sangue. Con vincite che superano il mezzo milione di dollari e una carriera costellata di successi nei principali eventi NRHA e NRBC, No Smoking Required è oggi uno dei riproduttori più richiesti a livello mondiale."
 description_en: "No Smoking Required became a reining legend as the first co-champion of the inaugural The Run For A Million in 2019, masterfully ridden by Craig Schmersal. Sired by the legendary Gunner and out of the elite mare Icing Required, this sorrel stallion embodies the power and charisma that made his bloodline famous. With earnings exceeding half a million dollars and a career filled with successes in major NRHA and NRBC events, No Smoking Required is now one of the most sought-after sires worldwide."
@@ -60,12 +60,8 @@ gallery:
   - "/stalloni/no-smoking-required/gallery1.jpg"
   - "/stalloni/no-smoking-required/gallery2.jpg"
   - "/stalloni/no-smoking-required/gallery3.jpg"
-  - "/stalloni/no-smoking-required/gallery4.jpg"
-  - "/stalloni/no-smoking-required/gallery5.jpg"
-  - "/stalloni/no-smoking-required/gallery6.jpg"
   - "/stalloni/no-smoking-required/gallery7.jpg"
   - "/stalloni/no-smoking-required/gallery8.jpg"
-  - "/stalloni/no-smoking-required/gallery9.jpg"
   - "/stalloni/no-smoking-required/gallery10.jpg"
 
 achievements:

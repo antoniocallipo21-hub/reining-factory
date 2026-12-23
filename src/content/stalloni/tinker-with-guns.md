@@ -64,7 +64,6 @@ gallery:
   - "/stalloni/tinker-with-guns/gallery4.jpg"
   - "/stalloni/tinker-with-guns/gallery5.jpg"
   - "/stalloni/tinker-with-guns/gallery6.jpg"
-  - "/stalloni/tinker-with-guns/gallery7.jpg"
   - "/stalloni/tinker-with-guns/gallery8.jpg"
 
 achievements:

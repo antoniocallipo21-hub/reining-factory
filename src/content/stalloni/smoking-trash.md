@@ -14,9 +14,9 @@ location: "Tom McCutcheon Reining Horses (Aubrey, TX)"
 logo: "/stalloni/smoking-trash/logo.png"
 mainImage: "/stalloni/smoking-trash/main.jpg"
 cardImage: "/stalloni/smoking-trash/card.jpg"
-heroImages: 
-  - "/stalloni/smoking-trash/hero1.jpg"
-  - "/stalloni/smoking-trash/hero2.jpg"
+heroImages:
+  - "/stalloni/smoking-trash/gallery2.jpg"
+  - "/stalloni/smoking-trash/gallery8.jpg"
 
 description_it: "Smoking Trash è uno dei figli più carismatici e talentuosi del leggendario Gunnatrashya. Con vincite che superano i $191.000, ha dimostrato di essere un atleta di altissimo livello nelle arene più competitive del mondo. Sotto la sella di Francesco Martinotti e successivamente di altri grandi professionisti, ha conquistato finali prestigiose, inclusa la Top 10 al 'The Run For A Million'. La sua struttura potente, unita a una mentalità eccezionale e a una genealogia che vanta Snip O Gun come madre, lo rendono una scelta d'eccellenza per gli allevatori che cercano atletismo, stop profondi e la genetica dei campioni."
 description_en: "Smoking Trash is one of the most charismatic and talented sons of the legendary Gunnatrashya. With earnings exceeding $191,000, he has proven to be a top-level athlete in the world's most competitive arenas. Under the saddle of Francesco Martinotti and later other top professionals, he has reached prestigious finals, including a Top 10 finish at 'The Run For A Million'. His powerful build, combined with an exceptional mindset and a pedigree featuring Snip O Gun as his dam, makes him a premier choice for breeders seeking athleticism, deep stops, and champion genetics."
@@ -54,10 +54,7 @@ videoUrl: "https://youtu.be/8LTaYWh94wE?si=N5y7jV1FEXo2k9St"
 gallery:
   - "/stalloni/smoking-trash/gallery1.jpg"
   - "/stalloni/smoking-trash/gallery2.jpg"
-  - "/stalloni/smoking-trash/gallery3.jpg"
-  - "/stalloni/smoking-trash/gallery4.jpg"
   - "/stalloni/smoking-trash/gallery5.jpg"
-  - "/stalloni/smoking-trash/gallery6.jpg"
   - "/stalloni/smoking-trash/gallery7.jpg"
   - "/stalloni/smoking-trash/gallery8.jpg"
   - "/stalloni/smoking-trash/gallery9.jpg"

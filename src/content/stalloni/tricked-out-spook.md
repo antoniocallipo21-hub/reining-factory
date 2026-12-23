@@ -13,7 +13,7 @@ height_en: "14.3 hands"
 owner: "TOS Partners"
 location: "Foals R Us (Whitesboro, TX)"
 logo: "/stalloni/tricked-out-spook/logo.png"
-mainImage: "/stalloni/tricked-out-spook/main.jpg"
+mainImage: "/stalloni/tricked-out-spook/card.jpg"
 cardImage: "/stalloni/tricked-out-spook/card.jpg"
 heroImages: 
   - "/stalloni/tricked-out-spook/hero1.jpg"
@@ -59,9 +59,6 @@ offspringUrl: "https://beta.allbreedpedigree.com/tricked-out-spook-lS1lP78j/offs
 videoUrl: "https://youtu.be/I9uFDcHg3M0?si=9daO3_M6kYZYuUhI"
 gallery:
   - "/stalloni/tricked-out-spook/gallery1.jpg"
-  - "/stalloni/tricked-out-spook/gallery2.jpg"
-  - "/stalloni/tricked-out-spook/gallery3.jpg"
-  - "/stalloni/tricked-out-spook/gallery4.jpg"
   - "/stalloni/tricked-out-spook/gallery5.jpg"
   - "/stalloni/tricked-out-spook/gallery6.jpg"
   - "/stalloni/tricked-out-spook/gallery7.jpg"

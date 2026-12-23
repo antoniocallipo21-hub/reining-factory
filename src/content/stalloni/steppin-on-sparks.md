@@ -59,7 +59,6 @@ offspringUrl: ""
 videoUrl: "https://youtu.be/vXd35Ljo3oE?si=5JjYVXOGHtKz_5_Z"
 gallery:
   - "/stalloni/steppin-on-sparks/gallery1.jpg"
-  - "/stalloni/steppin-on-sparks/gallery2.jpg"
   - "/stalloni/steppin-on-sparks/gallery3.jpg"
   - "/stalloni/steppin-on-sparks/gallery4.jpg"
   - "/stalloni/steppin-on-sparks/gallery5.jpg"

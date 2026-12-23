@@ -49,11 +49,6 @@ One note before the tables: QData's sire and money-earner lists include Paint Ho
 
 **Spooks Gotta Whiz** closes 2026 with **$4,513,966** earned by his offspring: 466 money-earners and close to $10,000 each on average. No. 2, **Gunnatrashya**, stops at $2,764,751. That 63% gap is the clearest read on the season: right now reining has one dominant sire and a pack chasing him.
 
-<figure style="--ar: 1600/1088">
-<img src="/blog/who-won-2026/gunnatrashya.jpg" alt="Gunnatrashya" width="1600" height="1088" loading="lazy" />
-<figcaption><span>Gunnatrashya · No. 2 sire of 2026</span></figcaption>
-</figure>
-
 Nearly half of Spooks Gotta Whiz's total, $2,047,262, came from 3-year-olds: 106 horses in their Futurity year. Gunnatrashya follows the same pattern: $998,005 from 3-year-olds, more than a third of his total. The young crops move the numbers.
 
 Two things further down. **Magnum Chic Dream**, foaled in 1996, is still fourth at age 30, with 281 money-earners. And **Spooks Gotta Gun** is ninth almost on the strength of one horse: Golden Coins earned $625,252 of his sire's $779,201, or 80%.

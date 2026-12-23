@@ -13,12 +13,10 @@ height_en: "14.3 hands"
 owner: "Arcese Quarter Horses USA"
 location: "Oswood Stallion Station (Weatherford, TX)"
 logo: "/stalloni/walla-walla-whiz/logo.png"
-mainImage: "/stalloni/walla-walla-whiz/main.jpg"
+mainImage: "/stalloni/walla-walla-whiz/gallery7.jpg"
 cardImage: "/stalloni/walla-walla-whiz/card.jpg"
-heroImages: 
-  - "/stalloni/walla-walla-whiz/hero1.jpg"
-  - "/stalloni/walla-walla-whiz/hero2.jpg"
-  - "/stalloni/walla-walla-whiz/hero3.jpg"
+heroImages:
+  - "/stalloni/walla-walla-whiz/gallery1.jpg"
 
 description_it: "Walla Walla Whiz è una vera leggenda vivente del reining mondiale. Figlio del 'Sire of Sires' Topsail Whiz e della straordinaria fattrice Shiney Walla Wanda (figlia di Shining Spark), ha segnato la storia della disciplina vincendo il NRHA Open Derby nel 2007 sotto la sella di Shawn Flarida. Di proprietà della prestigiosa Arcese Quarter Horses, questo stallone sauro ha dimostrato un'eccezionale longevità agonistica e una capacità riproduttiva fuori dal comune. Consacrato come NRHA Five Million Dollar Sire, i suoi figli sono celebri per la loro grande attitudine al lavoro, manovrabilità superiore e incredibile stop, caratteristiche che continuano a dominare i campi di gara più importanti al mondo."
 description_en: "Walla Walla Whiz is a true living legend of world reining. Sired by the 'Sire of Sires' Topsail Whiz and out of the extraordinary mare Shiney Walla Wanda (a daughter of Shining Spark), he made history by winning the 2007 NRHA Open Derby with Shawn Flarida in the saddle. Owned by the prestigious Arcese Quarter Horses, this chestnut stallion has demonstrated exceptional competitive longevity and extraordinary breeding capability. Recognized as an NRHA Five Million Dollar Sire, his offspring are famous for their great work ethic, superior maneuverability, and incredible stop—characteristics that continue to dominate the most important show arenas worldwide."
@@ -57,11 +55,6 @@ offspringUrl: "https://beta.allbreedpedigree.com/walla-walla-whiz-UABW56BU/offsp
 
 gallery:
   - "/stalloni/walla-walla-whiz/gallery1.jpg"
-  - "/stalloni/walla-walla-whiz/gallery2.jpg"
-  - "/stalloni/walla-walla-whiz/gallery3.jpg"
-  - "/stalloni/walla-walla-whiz/gallery4.jpg"
-  - "/stalloni/walla-walla-whiz/gallery5.jpg"
-  - "/stalloni/walla-walla-whiz/gallery6.jpg"
   - "/stalloni/walla-walla-whiz/gallery7.jpg"
 
 achievements:

@@ -12,8 +12,8 @@ height_en: "14.1 h"
 owner: "Arcese Quarter Horses USA"
 location: "Oswood Stallion Station (TX, USA)"
 logo: "/stalloni/gunnatrashya/logo.png"
-mainImage: "/stalloni/gunnatrashya/main.jpg"
-cardImage: "/stalloni/gunnatrashya/card.jpg"
+mainImage: "/stalloni/gunnatrashya/gallery10.jpg"
+cardImage: "/stalloni/gunnatrashya/gallery2.jpg"
 heroImages: 
   - "/stalloni/gunnatrashya/hero1.jpg"
   - "/stalloni/gunnatrashya/hero2.jpg"
@@ -53,15 +53,10 @@ offspringUrl: "https://beta.allbreedpedigree.com/gunnatrashya/offspring"
 
 videoUrl: "https://youtu.be/rXexTfa_I8I?si=hOjG16hItWirslqs"
 gallery:
-  - "/stalloni/gunnatrashya/gallery1.jpg"
   - "/stalloni/gunnatrashya/gallery2.jpg"
   - "/stalloni/gunnatrashya/gallery3.jpg"
   - "/stalloni/gunnatrashya/gallery4.jpg"
-  - "/stalloni/gunnatrashya/gallery5.jpg"
   - "/stalloni/gunnatrashya/gallery6.jpg"
-  - "/stalloni/gunnatrashya/gallery7.jpg"
-  - "/stalloni/gunnatrashya/gallery8.jpg"
-  - "/stalloni/gunnatrashya/gallery9.jpg"
 
 
 achievements:

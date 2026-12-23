@@ -59,8 +59,6 @@ offspringUrl: ""
 videoUrl: "https://youtu.be/YeFdGse1ZW0?si=8116uMMAvScS5f-G"
 gallery:
   - "/stalloni/a-vintage-smoke/gallery1.jpg"
-  - "/stalloni/a-vintage-smoke/gallery2.jpg"
-  - "/stalloni/a-vintage-smoke/gallery3.jpg"
   - "/stalloni/a-vintage-smoke/gallery4.jpg"
   - "/stalloni/a-vintage-smoke/gallery5.jpg"
   - "/stalloni/a-vintage-smoke/gallery6.jpg"

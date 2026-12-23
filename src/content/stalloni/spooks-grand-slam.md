@@ -15,10 +15,9 @@ location: "Oswood Stallion Station (Aubrey, TX)"
 logo: "/stalloni/spooks-grand-slam/logo.png"
 mainImage: "/stalloni/spooks-grand-slam/main.jpg"
 cardImage: "/stalloni/spooks-grand-slam/card.jpg"
-heroImages: 
-  - "/stalloni/spooks-grand-slam/hero1.jpg"
-  - "/stalloni/spooks-grand-slam/hero2.jpg"
-  - "/stalloni/spooks-grand-slam/hero3.jpg"
+heroImages:
+  - "/stalloni/spooks-grand-slam/gallery9.jpg"
+  - "/stalloni/spooks-grand-slam/gallery3.jpg"
 
 description_it: "Spooks Grand Slam è uno stallone buckskin di eccezionale talento e bellezza, figlio del leggendario NRHA 13 Million Dollar Sire Spooks Gotta Whiz e della fattrice Shiney Diamond Lady (figlia di Shining Spark). Con vincite in carriera che superano i $150,000, ha dimostrato una versatilità straordinaria sia nelle categorie Open che Non-Pro. Sotto la sella di Martin Mühlstätter e Kim Mühlstätter, ha conquistato titoli prestigiosi come il Best of the West L4 Open Derby e la riserva di campione al NRHA Derby L4 Non-Pro. La sua genetica regale, unita a una struttura impeccabile e a una mente da fuoriclasse, lo rende uno dei riproduttori più interessanti per chi cerca performance, attitudine e quel caratteristico colore buckskin."
 description_en: "Spooks Grand Slam is an exceptionally talented and beautiful buckskin stallion, sired by the legendary NRHA 13 Million Dollar Sire Spooks Gotta Whiz and out of the mare Shiney Diamond Lady (by Shining Spark). With lifetime earnings exceeding $150,000, he has shown extraordinary versatility in both Open and Non-Pro divisions. Ridden by Martin Mühlstätter and Kim Mühlstätter, he has captured prestigious titles such as the Best of the West L4 Open Derby and the NRHA Derby L4 Non-Pro Reserve Championship. His royal genetics, combined with flawless conformation and a champion's mindset, make him one of the most exciting sires for those seeking performance, attitude, and that distinctive buckskin color."
@@ -58,15 +57,9 @@ offspringUrl: "https://beta.allbreedpedigree.com/spooks-grand-slam-dzIrxmtE/offs
 videoUrl: "https://youtu.be/v2NT6BsriXg?si=TEETPLgjPfHmTT6A" # Placeholder
 gallery:
   - "/stalloni/spooks-grand-slam/gallery1.jpg"
-  - "/stalloni/spooks-grand-slam/gallery2.jpg"
   - "/stalloni/spooks-grand-slam/gallery3.jpg"
   - "/stalloni/spooks-grand-slam/gallery4.jpg"
-  - "/stalloni/spooks-grand-slam/gallery5.jpg"
-  - "/stalloni/spooks-grand-slam/gallery6.jpg"
-  - "/stalloni/spooks-grand-slam/gallery7.jpg"
-  - "/stalloni/spooks-grand-slam/gallery8.jpg"
   - "/stalloni/spooks-grand-slam/gallery9.jpg"
-  - "/stalloni/spooks-grand-slam/gallery10.jpg"
   - "/stalloni/spooks-grand-slam/gallery11.jpg"
 
 achievements:

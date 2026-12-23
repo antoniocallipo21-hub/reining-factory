@@ -15,12 +15,9 @@ height_en: "14.3 hands"
 owner: "Coin Toss LLC"
 location: "Capital Quarter Horses (USA)"
 logo: "/stalloni/golden-coins/logo.png"
-mainImage: "/stalloni/golden-coins/main.jpg"
-cardImage: "/stalloni/golden-coins/card.jpg"
-heroImages: 
-  - "/stalloni/golden-coins/hero1.jpg"
-  - "/stalloni/golden-coins/hero2.jpg"
-  - "/stalloni/golden-coins/hero3.jpg"
+mainImage: "/stalloni/golden-coins/gallery2.jpg"
+cardImage: "/stalloni/golden-coins/gallery2.jpg"
+heroImages: []
 
 description_it: "Golden Coins, conosciuto da tutti come 'Zeus', ha riscritto la storia del reining moderno. Questo stallone baio ha dominato le più grandi arene al mondo: Campione Open dell'NRBC per due anni consecutivi (2025 e 2026) e vincitore del The Run For A Million 2026 con un punteggio di 237.5 — il record assoluto nella storia del reining. Figlio di Spooks Gotta Gun e della grande fattrice Electric Cha Ching, Zeus combina una potenza esplosiva con una eleganza e precisione nei movimenti che lasciano il pubblico senza fiato. Con vincite che superano già i $350,000 in pochissimi anni di carriera, rappresenta il nuovo standard di eccellenza del Reining mondiale."
 description_en: "Golden Coins, known to everyone as 'Zeus,' has rewritten the history of modern reining. This bay stallion has dominated the world's greatest arenas: NRBC Open Champion for two consecutive years (2025 and 2026), and winner of The Run For A Million 2026 with a score of 237.5 — the all-time world record in reining history. Sired by Spooks Gotta Gun and out of the great mare Electric Cha Ching, Zeus combines explosive power with elegance and precision in movement that leaves the audience breathless. With earnings already exceeding $350,000 in just a few years of competition, he represents the new standard of excellence in world Reining."
@@ -58,12 +55,7 @@ offspringUrl: ""
 
 videoUrl: "https://youtu.be/VGb75gzW7yY?si=sG2BYPKn4-GgDrj6"
 gallery:
-  - "/stalloni/golden-coins/gallery1.jpg"
   - "/stalloni/golden-coins/gallery2.jpg"
-  - "/stalloni/golden-coins/gallery3.jpg"
-  - "/stalloni/golden-coins/gallery4.jpg"
-  - "/stalloni/golden-coins/gallery5.jpg"
-  - "/stalloni/golden-coins/gallery6.jpg"
   - "/stalloni/golden-coins/gallery7.jpg"
 
 achievements:

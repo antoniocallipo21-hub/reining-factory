@@ -207,6 +207,13 @@ const panelCount = geneticEntries.length;
       grid-row: 1 / 3;
     }
 
+    /* fewer than two side photos: the layout closes up instead of leaving empty cells */
+    .hero-gallery[data-sides="0"] { grid-template-columns: 1fr; }
+    .hero-gallery[data-sides="0"] .main-img { grid-column: 1; }
+    @media (min-width: 769px) {
+      .hero-gallery[data-sides="1"] .side-img { grid-row: 1 / 3; }
+    }
+
     .hero-gallery img {
       width: 100%;
       height: 100%;
@@ -1089,7 +1096,7 @@ const panelCount = geneticEntries.length;
   <div class="stallone-wrap">
     <!-- HERO -->
     <section class="hero">
-    <div class="hero-gallery">
+    <div class="hero-gallery" data-sides={Math.min(2, (horse.heroImages || []).filter(Boolean).length)}>
       <div class="main-img">
         <img src={horse.mainImage} alt={horse.name} loading="eager" fetchpriority="high">
       </div>

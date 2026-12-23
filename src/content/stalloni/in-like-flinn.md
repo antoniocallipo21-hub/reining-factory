@@ -10,7 +10,7 @@ height_en: "15.0 h"
 owner: "In Like Flinn Holdings LLC"
 location: "Cedar Ridge Stallion Station (Whitesboro, TX, USA)"
 logo: "/stalloni/in-like-flinn/logo.png"
-mainImage: "/stalloni/in-like-flinn/main.jpg"
+mainImage: "/stalloni/in-like-flinn/gallery2.jpg"
 cardImage: "/stalloni/in-like-flinn/card.jpg"
 heroImages:
   - "/stalloni/in-like-flinn/hero1.jpg"
@@ -60,13 +60,11 @@ videoUrl: "https://youtu.be/rbtUIvAVKCg?si=XRkswu1PE6hCptr9"
 gallery:
   - "/stalloni/in-like-flinn/gallery1.jpg"
   - "/stalloni/in-like-flinn/gallery2.jpg"
-  - "/stalloni/in-like-flinn/gallery3.jpg"
   - "/stalloni/in-like-flinn/gallery4.jpg"
   - "/stalloni/in-like-flinn/gallery5.jpg"
   - "/stalloni/in-like-flinn/gallery6.jpg"
   - "/stalloni/in-like-flinn/gallery7.jpg"
   - "/stalloni/in-like-flinn/gallery8.jpg"
-  - "/stalloni/in-like-flinn/gallery9.jpg"
 
 achievements:
   - year: "2016"

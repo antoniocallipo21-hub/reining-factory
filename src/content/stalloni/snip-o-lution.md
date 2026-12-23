@@ -13,7 +13,7 @@ owner: "XCS Ranch, LLC"
 location: "Oswood Stallion Station (Weatherford, TX)"
 logo: "/stalloni/snip-o-lution/logo.png"
 mainImage: "/stalloni/snip-o-lution/main.jpg"
-cardImage: "/stalloni/snip-o-lution/card.jpg"
+cardImage: "/stalloni/snip-o-lution/gallery3.jpg"
 heroImages: 
   - "/stalloni/snip-o-lution/hero1.jpg"
   - "/stalloni/snip-o-lution/hero2.jpg"
@@ -52,8 +52,6 @@ offspringUrl: "https://beta.allbreedpedigree.com/snip-o-lution-2b68IhbC/offsprin
 
 videoUrl: "https://youtu.be/79gj7t-ptXY?si=ST598ZTl-uZ1SimO"
 gallery:
-  - "/stalloni/snip-o-lution/gallery1.jpg"
-  - "/stalloni/snip-o-lution/gallery2.jpg"
   - "/stalloni/snip-o-lution/gallery3.jpg"
   - "/stalloni/snip-o-lution/gallery4.jpg"
   - "/stalloni/snip-o-lution/gallery5.jpg"

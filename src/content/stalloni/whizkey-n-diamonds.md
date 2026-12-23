@@ -15,10 +15,9 @@ location: "Oswood Stallion Station (Weatherford, TX)"
 logo: "/stalloni/whizkey-n-diamonds/logo.png"
 mainImage: "/stalloni/whizkey-n-diamonds/main.jpg"
 cardImage: "/stalloni/whizkey-n-diamonds/card.jpg"
-heroImages: 
-  - "/stalloni/whizkey-n-diamonds/hero1.jpg"
+heroImages:
+  - "/stalloni/whizkey-n-diamonds/gallery8.jpg"
   - "/stalloni/whizkey-n-diamonds/hero2.jpg"
-  - "/stalloni/whizkey-n-diamonds/hero3.jpg"
 
 description_it: "Whizkey N Diamonds è uno degli stalloni più completi e affascinanti della scena contemporanea. Figlio del leggendario Topsail Whiz e della straordinaria Princess In Diamonds (figlia di Shining Spark), questo maestoso stallone buckskin incarna l'incrocio perfetto tra potenza atletica e bellezza mozzafiato. Con vincite superiori a $224,000, tra cui il titolo di AQHA World Champion nel 2012, Whizkey N Diamonds si è consacrato come NRHA Three Million Dollar Sire. La sua produzione ha raggiunto l'apice nel 2023 con il trionfo del figlio Crystalized Whizkey al NRHA Open Futurity, confermando la sua capacità di trasmettere non solo un colore spettacolare, ma soprattutto la stoffa dei grandi campioni."
 description_en: "Whizkey N Diamonds is one of the most complete and fascinating stallions on the contemporary scene. Sired by the legendary Topsail Whiz and out of the extraordinary Princess In Diamonds (a daughter of Shining Spark), this majestic buckskin stallion embodies the perfect cross between athletic power and breathtaking beauty. With earnings exceeding $224,000, including the 2012 AQHA World Champion title, Whizkey N Diamonds has established himself as an NRHA Three Million Dollar Sire. His breeding career reached a pinnacle in 2023 with his son Crystalized Whizkey's triumph at the NRHA Open Futurity, confirming his ability to pass on not just a spectacular color, but above all the qualities of great champions."
@@ -57,12 +56,10 @@ offspringUrl: "https://beta.allbreedpedigree.com/whizkey-n-diamonds-UOW9o6vs/off
 videoUrl: "https://youtu.be/kZkPle9B1_U?si=pOT7OyGODd_wh1CY"
 gallery:
   - "/stalloni/whizkey-n-diamonds/gallery1.jpg"
-  - "/stalloni/whizkey-n-diamonds/gallery2.jpg"
   - "/stalloni/whizkey-n-diamonds/gallery3.jpg"
   - "/stalloni/whizkey-n-diamonds/gallery4.jpg"
   - "/stalloni/whizkey-n-diamonds/gallery5.jpg"
   - "/stalloni/whizkey-n-diamonds/gallery6.jpg"
-  - "/stalloni/whizkey-n-diamonds/gallery7.jpg"
   - "/stalloni/whizkey-n-diamonds/gallery8.jpg"
   - "/stalloni/whizkey-n-diamonds/gallery9.jpg"
 

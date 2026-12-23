@@ -15,10 +15,9 @@ location: "Oswood Stallion Station (USA)"
 logo: "/stalloni/electric-snow/logo.png"
 mainImage: "/stalloni/electric-snow/main.jpg"
 cardImage: "/stalloni/electric-snow/card.jpg"
-heroImages: 
+heroImages:
   - "/stalloni/electric-snow/hero1.jpg"
-  - "/stalloni/electric-snow/hero2.jpg"
-  - "/stalloni/electric-snow/hero3.jpg"
+  - "/stalloni/electric-snow/gallery9.jpg"
 
 description_it: "Electric Snow è uno stallone sorrel di straordinaria potenza e bellezza, figlio del leggendario Jacs Electric Spark e della fattrice d'élite Snow Gun. Con vincite superiori ai $100,000, ha dimostrato di essere un atleta d'eccezione, vincendo il Tulsa Reining Classic Open Derby e piazzandosi tra i finalisti dei più prestigiosi eventi NRHA, tra cui l'Open Futurity e l'Open Derby. La sua genealogia è garanzia di talento e attitudine, combinando la versatilità della linea Jacs Electric Spark con la forza di Gunner. Come riproduttore, Electric Snow sta già lasciando il segno con una progenie che ha superato i $690,000 di vincite, trasmettendo ai suoi figli la stessa atleticità e mente che lo hanno reso un campione."
 description_en: "Electric Snow is a powerful and stunning sorrel stallion, sired by the legendary Jacs Electric Spark and out of the elite mare Snow Gun. With earnings exceeding $100,000, he has proven himself as an exceptional athlete, winning the Tulsa Reining Classic Open Derby and placing as a finalist in the most prestigious NRHA events, including the Open Futurity and Open Derby. His pedigree is a guarantee of talent and mindset, combining the versatility of the Jacs Electric Spark line with the strength of Gunner. As a sire, Electric Snow is already making his mark with offspring earnings exceeding $690,000, passing on the same athleticism and mind that made him a champion."
@@ -57,12 +56,9 @@ offspringUrl: "https://beta.allbreedpedigree.com/electric+snow/offspring"
 videoUrl: "https://youtu.be/PeQOAEGuHLs?si=uhv9ZfY5tZLfIRRd"
 gallery:
   - "/stalloni/electric-snow/gallery1.jpg"
-  - "/stalloni/electric-snow/gallery2.jpg"
   - "/stalloni/electric-snow/gallery3.jpg"
-  - "/stalloni/electric-snow/gallery4.jpg"
   - "/stalloni/electric-snow/gallery5.jpg"
   - "/stalloni/electric-snow/gallery6.jpg"
-  - "/stalloni/electric-snow/gallery7.jpg"
   - "/stalloni/electric-snow/gallery8.jpg"
   - "/stalloni/electric-snow/gallery9.jpg"
 

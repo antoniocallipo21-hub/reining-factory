@@ -62,7 +62,6 @@ gallery:
   - "/stalloni/lil-joe-cash/gallery5.jpg"
   - "/stalloni/lil-joe-cash/gallery6.jpg"
   - "/stalloni/lil-joe-cash/gallery7.jpg"
-  - "/stalloni/lil-joe-cash/gallery8.jpg"
   - "/stalloni/lil-joe-cash/gallery9.jpg"
 
 achievements:

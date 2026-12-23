@@ -14,8 +14,7 @@ mainImage: "/stalloni/wimpys-little-colonel/main.jpg"
 cardImage: "/stalloni/wimpys-little-colonel/card.jpg"
 heroImages:
   - "/stalloni/wimpys-little-colonel/hero1.jpg"
-  - "/stalloni/wimpys-little-colonel/hero2.jpg"
-  - "/stalloni/wimpys-little-colonel/hero3.jpg"
+  - "/stalloni/wimpys-little-colonel/gallery10.jpg"
 
 badge_card: "NRBC OPEN DERBY RESERVE CHAMPION"
 badge_card_en: "NRBC OPEN DERBY RESERVE CHAMPION"
@@ -66,10 +65,8 @@ gallery:
   - "/stalloni/wimpys-little-colonel/gallery3.jpg"
   - "/stalloni/wimpys-little-colonel/gallery4.jpg"
   - "/stalloni/wimpys-little-colonel/gallery5.jpg"
-  - "/stalloni/wimpys-little-colonel/gallery6.jpg"
   - "/stalloni/wimpys-little-colonel/gallery7.jpg"
   - "/stalloni/wimpys-little-colonel/gallery8.jpg"
-  - "/stalloni/wimpys-little-colonel/gallery9.jpg"
   - "/stalloni/wimpys-little-colonel/gallery10.jpg"
 
 achievements:
