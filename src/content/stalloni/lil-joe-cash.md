@@ -1,10 +1,10 @@
 ---
 name: "LIL JOE CASH"
 slug: "lil-joe-cash"
-badge_card: "3 MILLION DOLLAR SIRE"
-badge_card_en: "3 MILLION DOLLAR SIRE"
-badge_hero: "3 MILLION DOLLAR SIRE · NRHA FUTURITY OPEN CHAMPION"
-badge_hero_en: "3 MILLION DOLLAR SIRE · NRHA FUTURITY OPEN CHAMPION"
+badge_card: "4 MILLION DOLLAR SIRE"
+badge_card_en: "4 MILLION DOLLAR SIRE"
+badge_hero: "4 MILLION DOLLAR SIRE · NRHA FUTURITY OPEN CHAMPION"
+badge_hero_en: "4 MILLION DOLLAR SIRE · NRHA FUTURITY OPEN CHAMPION"
 yearOfBirth: 2008
 breed: "AQHA"
 color: "Sorrel"
@@ -20,12 +20,12 @@ heroImages:
   - "/stalloni/lil-joe-cash/hero2.jpg"
   - "/stalloni/lil-joe-cash/hero3.jpg"
 
-description_it: "Lil Joe Cash è uno stallone che ha saputo conquistare il cuore degli appassionati di Reining fin dal suo debutto, culminato nella leggendaria vittoria del NRHA Open Futurity nel 2011. Figlio del celebre Nu Chex To Cash e di RS Lilly Starlight, incarna potenza, eleganza e una disponibilità al lavoro fuori dal comune. Recentemente consacrato come NRHA 3 Million Dollar Sire, ha dimostrato di essere un riproduttore di classe mondiale, capace di trasmettere ai suoi figli non solo le incredibili doti atletiche, ma anche una mente equilibrata e una grande attitudine agonistica. La sua impronta genetica è ormai un pilastro del reining moderno, rendendolo uno degli stalloni più ricercati e ammirati al mondo."
-description_en: "Lil Joe Cash is a stallion that has captured the hearts of Reining enthusiasts since his debut, highlighted by his legendary victory at the 2011 NRHA Open Futurity. Sired by the famous Nu Chex To Cash and out of RS Lilly Starlight, he embodies power, elegance, and an extraordinary willingness to work. Recently recognized as an NRHA 3 Million Dollar Sire, he has proven himself a world-class producer, capable of passing on not only incredible athletic ability but also a balanced mind and great competitive attitude to his offspring. His genetic footprint is now a pillar of modern reining, making him one of the most sought-after and admired stallions in the world."
+description_it: "Lil Joe Cash è uno stallone che ha saputo conquistare il cuore degli appassionati di Reining fin dal suo debutto, culminato nella leggendaria vittoria del NRHA Open Futurity nel 2011. Figlio del celebre Nu Chex To Cash e di RS Lilly Starlight, incarna potenza, eleganza e una disponibilità al lavoro fuori dal comune. Recentemente consacrato come NRHA 4 Million Dollar Sire, ha dimostrato di essere un riproduttore di classe mondiale, capace di trasmettere ai suoi figli non solo le incredibili doti atletiche, ma anche una mente equilibrata e una grande attitudine agonistica. La sua impronta genetica è ormai un pilastro del reining moderno, rendendolo uno degli stalloni più ricercati e ammirati al mondo."
+description_en: "Lil Joe Cash is a stallion that has captured the hearts of Reining enthusiasts since his debut, highlighted by his legendary victory at the 2011 NRHA Open Futurity. Sired by the famous Nu Chex To Cash and out of RS Lilly Starlight, he embodies power, elegance, and an extraordinary willingness to work. Recently recognized as an NRHA 4 Million Dollar Sire, he has proven himself a world-class producer, capable of passing on not only incredible athletic ability but also a balanced mind and great competitive attitude to his offspring. His genetic footprint is now a pillar of modern reining, making him one of the most sought-after and admired stallions in the world."
 
 stats:
   earnings: "$279,268+"
-  sireRecord: "$3M+"
+  sireRecord: "$4M+"
 
 geneticTest:
   HYPP: "N/N"

@@ -17,15 +17,15 @@ heroImages:
   - "/stalloni/in-like-flinn/hero2.jpg"
   - "/stalloni/in-like-flinn/hero3.jpg"
 
-badge: "1 MILLION DOLLAR SIRE · AQHA WORLD CHAMPION"
-badge_en: "1 MILLION DOLLAR SIRE · AQHA WORLD CHAMPION"
+badge: "2 MILLION DOLLAR SIRE · AQHA WORLD CHAMPION"
+badge_en: "2 MILLION DOLLAR SIRE · AQHA WORLD CHAMPION"
 
-description_it: "In Like Flinn è uno splendido e maestoso stallone palomino che rappresenta uno dei punti d'incontro più alti tra performance atletica ed eccellenza genetica nella storia moderna del reining. Due volte AQHA World Champion (Junior Reining nel 2015 e Senior Reining nel 2016) e finalista all'NRHA Futurity con vincite personali superiori a $188.000, ha dimostrato una consistenza in arena fuori dal comune. Figlio del leggendario Topsail Whiz e della straordinaria produttrice Nestle Quik Chic (da Chocolate Chic Olena), In Like Flinn ha trasmesso ai suoi figli una mente solida, un'estrema disponibilità all'addestramento e un'eleganza nei movimenti straordinaria, che lo hanno rapidamente consacrato come NRHA Million Dollar Sire. Testato interamente negativo al pannello genetico a 7 test, rappresenta una scelta d'élite per allevatori orientati alle massime performance."
-description_en: "In Like Flinn is a stunning and majestic palomino stallion representing one of the highest intersections of athletic performance and genetic excellence in modern reining history. A two-time AQHA World Champion (2015 Junior Reining and 2016 Senior Reining) and NRHA Futurity finalist with personal earnings exceeding $188,000, he proved an extraordinary consistency in the show pen. Sired by the legendary Topsail Whiz out of the outstanding producer Nestle Quik Chic (by Chocolate Chic Olena), In Like Flinn passes on a rock-solid mind, extreme trainability, and beautiful fluid movement to his foals, which quickly earned him the title of NRHA Million Dollar Sire. Testing completely negative across the 7-panel genetic test, he represents an elite breeding choice focused on top-tier performance."
+description_it: "In Like Flinn è uno splendido e maestoso stallone palomino che rappresenta uno dei punti d'incontro più alti tra performance atletica ed eccellenza genetica nella storia moderna del reining. Due volte AQHA World Champion (Junior Reining nel 2015 e Senior Reining nel 2016) e finalista all'NRHA Futurity con vincite personali superiori a $188.000, ha dimostrato una consistenza in arena fuori dal comune. Figlio del leggendario Topsail Whiz e della straordinaria produttrice Nestle Quik Chic (da Chocolate Chic Olena), In Like Flinn ha trasmesso ai suoi figli una mente solida, un'estrema disponibilità all'addestramento e un'eleganza nei movimenti straordinaria, che lo hanno rapidamente consacrato come NRHA 2 Million Dollar Sire. Testato interamente negativo al pannello genetico a 7 test, rappresenta una scelta d'élite per allevatori orientati alle massime performance."
+description_en: "In Like Flinn is a stunning and majestic palomino stallion representing one of the highest intersections of athletic performance and genetic excellence in modern reining history. A two-time AQHA World Champion (2015 Junior Reining and 2016 Senior Reining) and NRHA Futurity finalist with personal earnings exceeding $188,000, he proved an extraordinary consistency in the show pen. Sired by the legendary Topsail Whiz out of the outstanding producer Nestle Quik Chic (by Chocolate Chic Olena), In Like Flinn passes on a rock-solid mind, extreme trainability, and beautiful fluid movement to his foals, which quickly earned him the title of NRHA 2 Million Dollar Sire. Testing completely negative across the 7-panel genetic test, he represents an elite breeding choice focused on top-tier performance."
 
 stats:
   earnings: "$188,000+"
-  sireRecord: "$1M+"
+  sireRecord: "$2M+"
 
 geneticTest:
   HYPP: "N/N"
@@ -120,5 +120,5 @@ breedingLinks:
 origine: "USA"
 isElite: true
 isFeatured: false
-tags: ["1 Million Dollar Sire", "AQHA World Champion", "Futurity Champion"]
+tags: ["2 Million Dollar Sire", "AQHA World Champion", "Futurity Champion"]
 ---

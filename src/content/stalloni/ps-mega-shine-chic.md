@@ -25,7 +25,7 @@ description_en: "PS Mega Shine Chic, better known as 'Crush', is one of the most
 
 stats:
   earnings: "$239,655"
-  sireRecord: "$1M+"
+  sireRecord: "$2M+"
 
 geneticTest:
   HYP: "N/N"

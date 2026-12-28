@@ -17,15 +17,15 @@ heroImages:
   - "/stalloni/wimpys-little-step/hero2.jpg"
   - "/stalloni/wimpys-little-step/hero3.jpg"
 
-badge: "NRHA HALL OF FAME · 15 MILLION DOLLAR SIRE"
-badge_en: "NRHA HALL OF FAME · 15 MILLION DOLLAR SIRE"
+badge: "NRHA HALL OF FAME · 14 MILLION DOLLAR SIRE"
+badge_en: "NRHA HALL OF FAME · 14 MILLION DOLLAR SIRE"
 
-description_it: "Wimpys Little Step, affettuosamente noto come 'Wimpy', è una leggenda vivente, uno dei riproduttori più influenti e dominanti della storia del reining mondiale. Indotto nella NRHA Hall of Fame nel 2011 e consacrato come NRHA 15 Million Dollar Sire, Wimpy ha ridefinito gli standard agonistici e morfologici della disciplina. Con una carriera in arena fulminea ma leggendaria, ha vinto il Congress Open Reining Futurity e l'NRHA Open Futurity nel 2002, stabilendo il punteggio composito più alto nella storia dell'evento. Figlio del grande Nu Chex To Cash e di Leolita Step, ha trasmesso ai suoi figli una firma genetica inconfondibile: una eccezionale propensione all'addestramento, stop infiniti, garresi forti e una straordinaria armonia nei movimenti. Rappresenta la storia, il presente e il futuro del reining globale."
-description_en: "Wimpys Little Step, affectionately known as 'Wimpy', is a living legend and one of the most influential and dominant sires in global reining history. Inducted into the NRHA Hall of Fame in 2011 and crowned an NRHA 15 Million Dollar Sire, Wimpy redefined the competitive and conformational standards of the discipline. With a brief but legendary show career, he won the Congress Open Reining Futurity and the 2002 NRHA Open Futurity, marking the highest composite score in the history of the event. Sired by the great Nu Chex To Cash out of Leolita Step, he has passed on an unmistakable genetic signature to his progeny: exceptional trainability, endless stops, strong conformation, and beautiful fluid movements. He represents the history, present, and future of global reining."
+description_it: "Wimpys Little Step, affettuosamente noto come 'Wimpy', è una leggenda vivente, uno dei riproduttori più influenti e dominanti della storia del reining mondiale. Indotto nella NRHA Hall of Fame nel 2011 e consacrato come NRHA 14 Million Dollar Sire, Wimpy ha ridefinito gli standard agonistici e morfologici della disciplina. Con una carriera in arena fulminea ma leggendaria, ha vinto il Congress Open Reining Futurity e l'NRHA Open Futurity nel 2002, stabilendo il punteggio composito più alto nella storia dell'evento. Figlio del grande Nu Chex To Cash e di Leolita Step, ha trasmesso ai suoi figli una firma genetica inconfondibile: una eccezionale propensione all'addestramento, stop infiniti, garresi forti e una straordinaria armonia nei movimenti. Rappresenta la storia, il presente e il futuro del reining globale."
+description_en: "Wimpys Little Step, affectionately known as 'Wimpy', is a living legend and one of the most influential and dominant sires in global reining history. Inducted into the NRHA Hall of Fame in 2011 and crowned an NRHA 14 Million Dollar Sire, Wimpy redefined the competitive and conformational standards of the discipline. With a brief but legendary show career, he won the Congress Open Reining Futurity and the 2002 NRHA Open Futurity, marking the highest composite score in the history of the event. Sired by the great Nu Chex To Cash out of Leolita Step, he has passed on an unmistakable genetic signature to his progeny: exceptional trainability, endless stops, strong conformation, and beautiful fluid movements. He represents the history, present, and future of global reining."
 
 stats:
   earnings: "$185,757"
-  sireRecord: "$15M+"
+  sireRecord: "$14M+"
 
 geneticTest:
   HYPP: "N/N"
@@ -123,5 +123,5 @@ breedingLinks:
 origine: "USA"
 isElite: true
 isFeatured: false
-tags: ["NRHA Hall of Fame", "15 Million Dollar Sire", "Futurity Champion"]
+tags: ["NRHA Hall of Fame", "14 Million Dollar Sire", "Futurity Champion"]
 ---

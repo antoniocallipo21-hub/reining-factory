@@ -3,10 +3,10 @@ name: "GUNNERS SPECIAL NITE"
 nickname: "Bailey"
 nickname_en: "Bailey"
 slug: "gunners-special-nite"
-badge_card: "8 MILLION DOLLAR SIRE"
-badge_card_en: "8 MILLION DOLLAR SIRE"
-badge_hero: "8 MILLION DOLLAR SIRE · 2X WEG GOLD MEDALIST"
-badge_hero_en: "8 MILLION DOLLAR SIRE · 2X WEG GOLD MEDALIST"
+badge_card: "9 MILLION DOLLAR SIRE"
+badge_card_en: "9 MILLION DOLLAR SIRE"
+badge_hero: "9 MILLION DOLLAR SIRE · 2X WEG GOLD MEDALIST"
+badge_hero_en: "9 MILLION DOLLAR SIRE · 2X WEG GOLD MEDALIST"
 yearOfBirth: 2004
 breed: "AQHA"
 color: "Sorrel"
@@ -22,12 +22,12 @@ heroImages:
   - "/stalloni/gunners-special-nite/hero2.jpg"
   - "/stalloni/gunners-special-nite/hero3.jpg"
 
-description_it: "Gunners Special Nite, affettuosamente conosciuto come 'Bailey', è uno degli stalloni più decorati e influenti nella storia del Reining moderno. Recentemente consacrato come NRHA 8 Million Dollar Sire, la sua carriera è leggendaria: è stato il primo cavallo Western a vincere il titolo di USEF Horse of the Year dopo aver conquistato due medaglie d'oro (Individuale e a Squadre) ai World Equestrian Games del 2010. Figlio del grande Gunner e di Mifs Doll, trasmette ai suoi figli un'atleticità straordinaria, una mente solida e la tipica eleganza di movimento che lo ha reso celebre. È considerato il principale figlio riproduttore di Gunner, portando avanti con orgoglio l'eredità di una delle linee di sangue più dominanti di sempre."
-description_en: "Gunners Special Nite, affectionately known as 'Bailey,' is one of the most decorated and influential stallions in modern reining history. Recently recognized as an NRHA 8 Million Dollar Sire, his career is legendary: he was the first Western horse to be named USEF Horse of the Year after winning two gold medals (Individual and Team) at the 2010 World Equestrian Games. Sired by the great Gunner and out of Mifs Doll, he passes on to his offspring extraordinary athleticism, a solid mind, and the signature elegance of movement that made him famous. He is considered the leading siring son of Gunner, proudly carrying forward the legacy of one of the most dominant bloodlines of all time."
+description_it: "Gunners Special Nite, affettuosamente conosciuto come 'Bailey', è uno degli stalloni più decorati e influenti nella storia del Reining moderno. Recentemente consacrato come NRHA 9 Million Dollar Sire, la sua carriera è leggendaria: è stato il primo cavallo Western a vincere il titolo di USEF Horse of the Year dopo aver conquistato due medaglie d'oro (Individuale e a Squadre) ai World Equestrian Games del 2010. Figlio del grande Gunner e di Mifs Doll, trasmette ai suoi figli un'atleticità straordinaria, una mente solida e la tipica eleganza di movimento che lo ha reso celebre. È considerato il principale figlio riproduttore di Gunner, portando avanti con orgoglio l'eredità di una delle linee di sangue più dominanti di sempre."
+description_en: "Gunners Special Nite, affectionately known as 'Bailey,' is one of the most decorated and influential stallions in modern reining history. Recently recognized as an NRHA 9 Million Dollar Sire, his career is legendary: he was the first Western horse to be named USEF Horse of the Year after winning two gold medals (Individual and Team) at the 2010 World Equestrian Games. Sired by the great Gunner and out of Mifs Doll, he passes on to his offspring extraordinary athleticism, a solid mind, and the signature elegance of movement that made him famous. He is considered the leading siring son of Gunner, proudly carrying forward the legacy of one of the most dominant bloodlines of all time."
 
 stats:
   earnings: "$219,737+"
-  sireRecord: "$8M+"
+  sireRecord: "$9M+"
 
 geneticTest:
   HYPP: "N/N"

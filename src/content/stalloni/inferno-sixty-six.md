@@ -2,8 +2,8 @@
 name: "INFERNO SIXTY SIX"
 nickname: "Inferno"
 nickname_en: "Inferno"
-badge: "5 MILLION DOLLAR SIRE"
-badge_en: "5 MILLION DOLLAR SIRE"
+badge: "6 MILLION DOLLAR SIRE"
+badge_en: "6 MILLION DOLLAR SIRE"
 yearOfBirth: 2012
 breed: "AQHA"
 color: "Sorrel"
@@ -18,12 +18,12 @@ heroImages:
   - "/stalloni/inferno-sixty-six/hero1.jpg"
   - "/stalloni/inferno-sixty-six/hero2.webp"
 
-description_it: "Inferno Sixty Six è l'incrocio perfetto tra due leggende del reining: Gunnatrashya e l'immensa fattrice Snip O Gun. Ha dimostrato il suo immenso talento in arena accumulando oltre 208.000 dollari in vincite e laureandosi NRHA Open Futurity Reserve Champion nel 2015 dopo uno storico run-off. Come riproduttore ha bruciato le tappe: i suoi primi puledri hanno dominato fin da subito, portandolo a diventare un NRHA 5 Million Dollar Sire in tempi record. Trasmette ai suoi figli un look inconfondibile, potenza esplosiva e grande mente."
-description_en: "Inferno Sixty Six represents the perfect cross between two reining legends: Gunnatrashya and the immortal mare Snip O Gun. He proved his immense talent in the show pen, accumulating over $208,000 in lifetime earnings and earning the title of 2015 NRHA Open Futurity Reserve Champion after a historic run-off. As a sire, he shattered expectations: his very first foal crops dominated the arenas, propelling him to become an NRHA 5 Million Dollar Sire in record time. He consistently passes on his unmistakable look, explosive power, and great mind to his offspring."
+description_it: "Inferno Sixty Six è l'incrocio perfetto tra due leggende del reining: Gunnatrashya e l'immensa fattrice Snip O Gun. Ha dimostrato il suo immenso talento in arena accumulando oltre 208.000 dollari in vincite e laureandosi NRHA Open Futurity Reserve Champion nel 2015 dopo uno storico run-off. Come riproduttore ha bruciato le tappe: i suoi primi puledri hanno dominato fin da subito, portandolo a diventare un NRHA 6 Million Dollar Sire in tempi record. Trasmette ai suoi figli un look inconfondibile, potenza esplosiva e grande mente."
+description_en: "Inferno Sixty Six represents the perfect cross between two reining legends: Gunnatrashya and the immortal mare Snip O Gun. He proved his immense talent in the show pen, accumulating over $208,000 in lifetime earnings and earning the title of 2015 NRHA Open Futurity Reserve Champion after a historic run-off. As a sire, he shattered expectations: his very first foal crops dominated the arenas, propelling him to become an NRHA 6 Million Dollar Sire in record time. He consistently passes on his unmistakable look, explosive power, and great mind to his offspring."
 
 stats:
   earnings: "$220,000+"
-  sireRecord: "$5M+"
+  sireRecord: "$6M+"
 
 geneticTest:
   HYP: "N/N"
@@ -122,5 +122,5 @@ breedingLinks:
 origine: "USA"
 isElite: true
 isFeatured: false
-tags: ["5-million-sire"]
+tags: ["6-million-sire"]
 ---

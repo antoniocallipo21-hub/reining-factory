@@ -1,10 +1,10 @@
 ---
 name: "WALLA WALLA WHIZ"
 slug: "walla-walla-whiz"
-badge_card: "5 MILLION DOLLAR SIRE · NRHA OPEN DERBY CHAMPION"
-badge_card_en: "5 MILLION DOLLAR SIRE · NRHA OPEN DERBY CHAMPION"
-badge_hero: "5 MILLION DOLLAR SIRE · 2007 NRHA OPEN DERBY CHAMPION"
-badge_hero_en: "5 MILLION DOLLAR SIRE · 2007 NRHA OPEN DERBY CHAMPION"
+badge_card: "6 MILLION DOLLAR SIRE · NRHA OPEN DERBY CHAMPION"
+badge_card_en: "6 MILLION DOLLAR SIRE · NRHA OPEN DERBY CHAMPION"
+badge_hero: "6 MILLION DOLLAR SIRE · 2007 NRHA OPEN DERBY CHAMPION"
+badge_hero_en: "6 MILLION DOLLAR SIRE · 2007 NRHA OPEN DERBY CHAMPION"
 yearOfBirth: 2003
 breed: "AQHA"
 color: "Chestnut"
@@ -18,12 +18,12 @@ cardImage: "/stalloni/walla-walla-whiz/card.jpg"
 heroImages:
   - "/stalloni/walla-walla-whiz/gallery1.jpg"
 
-description_it: "Walla Walla Whiz è una vera leggenda vivente del reining mondiale. Figlio del 'Sire of Sires' Topsail Whiz e della straordinaria fattrice Shiney Walla Wanda (figlia di Shining Spark), ha segnato la storia della disciplina vincendo il NRHA Open Derby nel 2007 sotto la sella di Shawn Flarida. Di proprietà della prestigiosa Arcese Quarter Horses, questo stallone sauro ha dimostrato un'eccezionale longevità agonistica e una capacità riproduttiva fuori dal comune. Consacrato come NRHA Five Million Dollar Sire, i suoi figli sono celebri per la loro grande attitudine al lavoro, manovrabilità superiore e incredibile stop, caratteristiche che continuano a dominare i campi di gara più importanti al mondo."
-description_en: "Walla Walla Whiz is a true living legend of world reining. Sired by the 'Sire of Sires' Topsail Whiz and out of the extraordinary mare Shiney Walla Wanda (a daughter of Shining Spark), he made history by winning the 2007 NRHA Open Derby with Shawn Flarida in the saddle. Owned by the prestigious Arcese Quarter Horses, this chestnut stallion has demonstrated exceptional competitive longevity and extraordinary breeding capability. Recognized as an NRHA Five Million Dollar Sire, his offspring are famous for their great work ethic, superior maneuverability, and incredible stop—characteristics that continue to dominate the most important show arenas worldwide."
+description_it: "Walla Walla Whiz è una vera leggenda vivente del reining mondiale. Figlio del 'Sire of Sires' Topsail Whiz e della straordinaria fattrice Shiney Walla Wanda (figlia di Shining Spark), ha segnato la storia della disciplina vincendo il NRHA Open Derby nel 2007 sotto la sella di Shawn Flarida. Di proprietà della prestigiosa Arcese Quarter Horses, questo stallone sauro ha dimostrato un'eccezionale longevità agonistica e una capacità riproduttiva fuori dal comune. Consacrato come NRHA Six Million Dollar Sire, i suoi figli sono celebri per la loro grande attitudine al lavoro, manovrabilità superiore e incredibile stop, caratteristiche che continuano a dominare i campi di gara più importanti al mondo."
+description_en: "Walla Walla Whiz is a true living legend of world reining. Sired by the 'Sire of Sires' Topsail Whiz and out of the extraordinary mare Shiney Walla Wanda (a daughter of Shining Spark), he made history by winning the 2007 NRHA Open Derby with Shawn Flarida in the saddle. Owned by the prestigious Arcese Quarter Horses, this chestnut stallion has demonstrated exceptional competitive longevity and extraordinary breeding capability. Recognized as an NRHA Six Million Dollar Sire, his offspring are famous for their great work ethic, superior maneuverability, and incredible stop—characteristics that continue to dominate the most important show arenas worldwide."
 
 stats:
   earnings: "$187,820"
-  sireRecord: "$5M+"
+  sireRecord: "$6M+"
 
 geneticTest:
   HYPP: "N/N"
