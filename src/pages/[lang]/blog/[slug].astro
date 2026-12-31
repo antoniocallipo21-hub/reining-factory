@@ -49,16 +49,21 @@ const horses = (
   publishedTime={d.date.toISOString()}
 >
   <article>
-    <PageHero image={d.cover} alt={d.coverAlt ?? d.title} position={d.coverPosition}>{d.title}</PageHero>
+    {/* desktop: full-screen hero, then subtitle and date. Phones: title on paper, subtitle, date,
+        whole photo, credit (same elements, reordered in the styles below) */}
+    <div class="ba-top">
+      <PageHero image={d.cover} alt={d.coverAlt ?? d.title} position={d.coverPosition}>{d.title}</PageHero>
 
-    <header class="b-wrap ba-head">
-      <p class="ba-sub">{d.subtitle.split(' × ').map((part, i) => <>{i > 0 && <span class="b-x"> × </span>}{part}</>)}</p>
-      <p class="b-label b-meta ba-date">
-        <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel}</time>
-        {hasOther && <a class="b-lang" href={otherHref} hreflang={otherLang}>{t('blog.otherLang')}</a>}
-        <span>{d.coverCredit}</span>
-      </p>
-    </header>
+      <header class="b-wrap ba-head">
+        <p class="ba-sub">{d.subtitle.split(' × ').map((part, i) => <>{i > 0 && <span class="b-x"> × </span>}{part}</>)}</p>
+        <p class="b-label b-meta ba-date">
+          <time datetime={d.date.toISOString().slice(0, 10)}>{dateLabel}</time>
+          {hasOther && <a class="b-lang" href={otherHref} hreflang={otherLang}>{t('blog.otherLang')}</a>}
+          <span class="ba-credit-row">{d.coverCredit}</span>
+        </p>
+      </header>
+      <p class="b-credit ba-credit">{d.coverCredit}</p>
+    </div>
 
     {d.highlights.length > 0 && (
       <dl class="b-wrap ba-stats" style={`--n: ${d.highlights.length}`}>
@@ -125,7 +130,54 @@ const horses = (
     color: var(--b-cream);
   }
   .ba-date { margin-top: 20px; }
+  .ba-credit { display: none; }
 
+  /* phones: no hero. PageHero's boxes dissolve (display: contents) so its title and photo
+     line up with subtitle, date and credit in one column */
+  @media (max-width: 720px) {
+    .ba-top {
+      display: flex;
+      flex-direction: column;
+      width: calc(100% - 2 * var(--b-pad));
+      margin: 0 auto 40px;
+      padding-top: calc(var(--nav-h) + 48px);
+    }
+    :global(body[data-live-banner="1"]) .ba-top { padding-top: calc(var(--nav-h) + 81px); }
+    .ba-top :global(.bh),
+    .ba-top :global(.bh-body) { display: contents; }
+    .ba-top :global(.bh-shade),
+    .ba-top :global(.bh-scroll),
+    .ba-credit-row { display: none; }
+
+    .ba-top :global(.bh-title) {
+      order: 1;
+      margin: 0 0 18px -0.02em;
+      max-width: none;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--b-cream);
+      text-wrap: wrap;
+    }
+    .ba-head { order: 2; width: 100%; margin: 0; padding-bottom: 32px; border-bottom: 0; }
+    .ba-sub { font-size: 18px; }
+    .ba-top :global(.bh-img) {
+      order: 3;
+      position: static;
+      align-self: flex-start;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 82vh;
+    }
+    .ba-credit { order: 4; display: flex; }
+
+    /* no photo behind the menu here: dark from the start, as on the other pages once scrolled */
+    :global(body:has(.ba-top) #navbar) {
+      background: rgba(13, 11, 4, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  }
 
   .ba-stats {
     display: grid;
